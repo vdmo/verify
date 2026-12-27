@@ -20,14 +20,47 @@
       <nav class="nav-links">
         <a href="../index.html#verify">Live Demo</a>
         <div class="nav-dd">
-          <button type="button" class="nav-dd-trigger" style="color:var(--ink);">Products ▾</button>
-          <div class="nav-dd-menu">
-            <a class="nav-dd-item" href="./wasm-kernel.html"><strong>797-Byte WASM Kernel</strong><span>Pure formally proven math checkpoint (0 imports)</span></a>
-            <a class="nav-dd-item" href="./medusa.html"><strong>ONLY for MedusaJS v2</strong><span>Drop-in B2B governance, RFQ &amp; Admin UI</span></a>
-            <a class="nav-dd-item" href="./vendure.html"><strong>ONLY for Vendure v2 / v3</strong><span>Zero-sidecar wasmOnly OrderProcess plugin</span></a>
-            <a class="nav-dd-item" href="./widget.html"><strong>Embeddable Trust Widget</strong><span>2-line Shadow DOM SHA-256 badge for any site</span></a>
-            <div class="nav-dd-sep"></div>
-            <a class="nav-dd-item" href="./enterprise-pchi.html"><strong style="color:#c9b7ef;">Enterprise VPC + ProgressEntity PCHI</strong><span>Desired / Observed / Runtime state triple &amp; ERP drift</span></a>
+          <button type="button" class="nav-dd-trigger" style="color:var(--ink);" aria-haspopup="true" aria-expanded="false">
+            <span>Products</span>
+            <svg class="nav-dd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dd-menu" role="menu">
+            <div class="nav-dd-grid">
+              <div class="nav-dd-col">
+                <div class="nav-dd-label">Core Engine &amp; Adapters</div>
+                <a class="nav-dd-item" href="/products/wasm-kernel.html">
+                  <span class="nav-dd-tile" style="border-color:rgba(129,111,246,0.4); background:rgba(101,79,240,0.12);"><img src="/assets/wasm-icon.png" alt="WASM" /></span>
+                  <span class="nav-dd-copy"><strong>797-Byte WASM Kernel <span class="dd-arr">→</span></strong><span>Pure 2⁶⁴-proven checkpoint · 0 imports</span></span>
+                </a>
+                <a class="nav-dd-item" href="/products/medusa.html">
+                  <span class="nav-dd-tile" style="color:#a8b4e8;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V7.5a2 2 0 0 1 3.3-1.5L12 10.2l4.7-4.2A2 2 0 0 1 20 7.5V18"/><path d="M8.5 18v-5.5L12 15.5l3.5-3V18"/></svg></span>
+                  <span class="nav-dd-copy"><strong>ONLY for MedusaJS v2 <span class="dd-arr">→</span></strong><span>Draft Orders, RFQ intake &amp; Admin UI</span></span>
+                </a>
+                <a class="nav-dd-item" href="/products/vendure.html">
+                  <span class="nav-dd-tile" style="color:#7fb7dc;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5L12 20l8.5-14.5"/><path d="M7.8 5.5L12 12.8l4.2-7.3"/></svg></span>
+                  <span class="nav-dd-copy"><strong>ONLY for Vendure v2 / v3 <span class="dd-arr">→</span></strong><span>Zero-sidecar wasmOnly OrderProcess</span></span>
+                </a>
+                <a class="nav-dd-item" href="/products/widget.html">
+                  <span class="nav-dd-tile" style="color:#c2ade6;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 10L7 12l2.5 2"/><path d="M14.5 10L17 12l-2.5 2"/></svg></span>
+                  <span class="nav-dd-copy"><strong>Embeddable Trust Widget <span class="dd-arr">→</span></strong><span>2-line Shadow DOM badge for any site</span></span>
+                </a>
+              </div>
+              <div class="nav-dd-col">
+                <div class="nav-dd-label">Flagship Enterprise</div>
+                <a class="nav-dd-feature" href="/products/enterprise-pchi.html">
+                  <div>
+                    <span class="feat-pill">ProgressEntity + PCHI</span>
+                    <strong>Enterprise VPC &amp; Mission Control</strong>
+                    <p style="margin-top:6px;">Separates Desired, Observed &amp; Committed state with live drift alerts, ERP Shadow-Drift &amp; Rust 8.60 ns core.</p>
+                  </div>
+                  <span class="feat-cta">Explore Enterprise PCHI <span class="dd-arr">→</span></span>
+                </a>
+              </div>
+            </div>
+            <div class="nav-dd-footer">
+              <a href="/index.html#pricing">Compare All Plans &amp; ROI →</a>
+              <a class="dd-f50" href="/index.html#pricing">FOUNDER50 · 50% Off Lifetime</a>
+            </div>
           </div>
         </div>
         <a href="../index.html#pricing">Pricing</a>
