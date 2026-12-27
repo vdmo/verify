@@ -893,6 +893,10 @@ let pendingSandboxCheckoutId = null;
 let lastIssuedKey = "";
 let pendingPdfTarget = { href: "", docName: "" };
 
+function formatUsd(val) {
+  return Number.isInteger(val) ? `$${val.toLocaleString()}` : `$${val.toFixed(2)}`;
+}
+
 function refreshPricingDisplay() {
   document.querySelectorAll("[data-price-tier]").forEach((el) => {
     const tid = el.getAttribute("data-price-tier");
@@ -900,11 +904,11 @@ function refreshPricingDisplay() {
     if (!spec) return;
     const isOneTime = Boolean(spec.one_time);
     const baseAmt = isOneTime ? spec.one_time : activeBilling === "annual" ? spec.annual : spec.monthly;
-    const finalAmt = applyFounder50 ? Math.round(baseAmt * 0.5) : baseAmt;
-    el.textContent = `$${finalAmt.toLocaleString()}`;
+    const finalAmt = applyFounder50 ? baseAmt * 0.5 : baseAmt;
+    el.textContent = formatUsd(finalAmt);
     const strikeEl = document.querySelector(`[data-strike-tier="${tid}"]`);
     if (strikeEl) {
-      strikeEl.textContent = `$${baseAmt.toLocaleString()}`;
+      strikeEl.textContent = formatUsd(baseAmt);
       strikeEl.style.display = applyFounder50 ? "inline" : "none";
     }
   });

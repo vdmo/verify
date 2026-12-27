@@ -1310,18 +1310,20 @@ footer {
   gap: 9px;
 }
 .spec-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
+  position: relative;
+  padding-left: 20px;
   font-size: 13.5px;
   color: var(--ink-secondary);
+  line-height: 1.55;
 }
 .spec-list li::before {
   content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
   color: var(--sage);
   font-family: var(--mono);
   font-weight: 700;
-  flex-shrink: 0;
 }
 .prod-pill-nav {
   display: flex;
