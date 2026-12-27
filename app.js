@@ -313,56 +313,66 @@ function setTag(id, ok, passTxt = "Passed", failTxt = "Blocked") {
 }
 
 let motionRaf = null;
-function animateMotionTrack({ eqOk, mfOk, dcOk, allOk, subNum, totNum, marginPct, floorPct, discPct, capPct }) {
+let currentPresetKey = null;
+
+const NEXT_SUGGESTIONS = {
+  valid: { next: "coupon", label: "⚡ Next: Attack with 200% Coupon Bug →", cls: "btn btn-sm btn-clay" },
+  coupon: { next: "margin", label: "⚡ Next: Drop Below 25% Profit Floor →", cls: "btn btn-sm btn-clay" },
+  margin: { next: "tamper", label: "⚡ Next: Tamper Checkout Total to $100 →", cls: "btn btn-sm btn-clay" },
+  tamper: { next: "valid", label: "▶ Next: Send a Healthy B2B Order →", cls: "btn btn-sm btn-sage" },
+  custom: { next: "coupon", label: "⚡ Try Attack: Fire 200% Coupon Bug →", cls: "btn btn-sm btn-clay" },
+};
+
+function setStandbyState() {
+  const DIM = "#3c3c48";
+  ["seg-1", "seg-2", "seg-3", "seg-4"].forEach((id) => {
+    const el = $(id);
+    if (el) { el.setAttribute("stroke", DIM); el.setAttribute("opacity", "0.22"); }
+  });
+  [1, 2, 3].forEach((idx) => {
+    const ring = $(`node-${idx}-ring`);
+    const icon = $(`node-${idx}-icon`);
+    if (ring) ring.setAttribute("stroke", DIM);
+    if (icon) { icon.setAttribute("fill", "#8b92a3"); icon.textContent = String(idx); }
+    const card = $(`gcard-${idx}`);
+    if (card) card.className = "gate-card";
+  });
+  ["c-eq", "c-mf", "c-dc"].forEach((id) => {
+    const el = $(id);
+    if (el) { el.className = "tag"; el.textContent = "Waiting"; }
+  });
+  const endRing = $("node-end-ring");
+  const endIcon = $("node-end-icon");
+  if (endRing) endRing.setAttribute("stroke", DIM);
+  if (endIcon) { endIcon.setAttribute("fill", "#8b92a3"); endIcon.textContent = "?"; }
+  $("svg-order-sub").textContent = "Waiting to launch";
+  $("svg-g1-sub").textContent = "Exact balance";
+  $("svg-g2-sub").textContent = "Min 25% floor";
+  $("svg-g3-sub").textContent = "Max 20% cap";
+  $("svg-end-title").textContent = "Final Verdict";
+  $("svg-end-sub").textContent = "Standby";
+
+  $("traveler-group")?.setAttribute("transform", "translate(88, 54)");
+  $("traveler-dot")?.setAttribute("stroke", "#9ba5b8");
+  const halo = $("traveler-halo");
+  if (halo) {
+    halo.setAttribute("fill", "#9ba5b8");
+    halo.setAttribute("opacity", "0.26");
+    halo.classList.add("standby-halo");
+  }
+}
+
+function animateMotionTrack({ eqOk, mfOk, dcOk, allOk, subNum, totNum, marginPct, floorPct, discPct, capPct, instant = false, onComplete }) {
   const stops = [88, 290, 495, 700, 872];
-  // Determine where the moving point reaches: stops & bounces at the FIRST failed gate!
   let failGate = 0;
   if (!eqOk) failGate = 1;
   else if (!mfOk) failGate = 2;
   else if (!dcOk) failGate = 3;
 
-  const targetX = failGate === 0 ? stops[4] : stops[failGate] - 24;
+  const targetX = failGate === 0 ? stops[4] : stops[failGate] - 22;
   const SAGE = "#67a98c";
   const CLAY = "#c57178";
   const DIM = "#3c3c48";
-
-  // Update SVG sub-labels in plain English
-  $("svg-order-sub").textContent = `$${subNum.toFixed(0)} → $${totNum.toFixed(0)}`;
-  $("svg-g1-sub").textContent = eqOk ? "Balanced ✓" : "Mismatch ✕";
-  $("svg-g2-sub").textContent = `${marginPct.toFixed(1)}% vs ${floorPct}%`;
-  $("svg-g3-sub").textContent = `${discPct.toFixed(0)}% vs ${capPct}% max`;
-  $("svg-end-title").textContent = allOk ? "Safe to Settle" : "Order Stopped";
-  $("svg-end-sub").textContent = allOk ? "Approved ✓" : "Blocked fail-closed";
-
-  // Style each checkpoint node & track segment
-  const styleNode = (idx, ok, reached) => {
-    const ring = $(`node-${idx}-ring`);
-    const icon = $(`node-${idx}-icon`);
-    if (!ring || !icon) return;
-    if (!reached) {
-      ring.setAttribute("stroke", DIM);
-      icon.setAttribute("fill", "#6c6c77");
-      icon.textContent = String(idx);
-    } else if (ok) {
-      ring.setAttribute("stroke", SAGE);
-      icon.setAttribute("fill", "#a9d5c0");
-      icon.textContent = "✓";
-    } else {
-      ring.setAttribute("stroke", CLAY);
-      icon.setAttribute("fill", "#e2a5aa");
-      icon.textContent = "✕";
-    }
-  };
-
-  styleNode(1, eqOk, true);
-  styleNode(2, mfOk, failGate === 0 || failGate >= 2);
-  styleNode(3, dcOk, failGate === 0 || failGate >= 3);
-
-  const endRing = $("node-end-ring");
-  const endIcon = $("node-end-icon");
-  endRing.setAttribute("stroke", allOk ? SAGE : CLAY);
-  endIcon.setAttribute("fill", allOk ? "#a9d5c0" : "#e2a5aa");
-  endIcon.textContent = allOk ? "✓" : "✕";
 
   const setSeg = (id, color, op) => {
     const el = $(id);
@@ -370,30 +380,133 @@ function animateMotionTrack({ eqOk, mfOk, dcOk, allOk, subNum, totNum, marginPct
     el.setAttribute("stroke", color);
     el.setAttribute("opacity", String(op));
   };
-  setSeg("seg-1", eqOk ? SAGE : CLAY, 0.85);
-  setSeg("seg-2", failGate === 1 ? DIM : mfOk ? SAGE : CLAY, failGate === 1 ? 0.2 : 0.85);
-  setSeg("seg-3", failGate === 1 || failGate === 2 ? DIM : dcOk ? SAGE : CLAY, failGate === 1 || failGate === 2 ? 0.2 : 0.85);
-  setSeg("seg-4", allOk ? SAGE : DIM, allOk ? 0.85 : 0.2);
 
-  // Smoothly animate the glowing traveler point along the rail (with rebound if blocked!)
+  const resolveGateNode = (idx, ok, subTxt, cardId, tagId, passLbl, failLbl) => {
+    const ring = $(`node-${idx}-ring`);
+    const icon = $(`node-${idx}-icon`);
+    if (ring) ring.setAttribute("stroke", ok ? SAGE : CLAY);
+    if (icon) {
+      icon.setAttribute("fill", ok ? "#a9d5c0" : "#e2a5aa");
+      icon.textContent = ok ? "✓" : "✕";
+    }
+    const sub = $(`svg-g${idx}-sub`);
+    if (sub) sub.textContent = subTxt;
+    const card = $(cardId);
+    if (card) card.className = `gate-card ${ok ? "is-pass" : "is-fail"}`;
+    setTag(tagId, ok, passLbl, failLbl);
+  };
+
+  const resolveEnd = () => {
+    const endRing = $("node-end-ring");
+    const endIcon = $("node-end-icon");
+    if (endRing) endRing.setAttribute("stroke", allOk ? SAGE : CLAY);
+    if (endIcon) {
+      endIcon.setAttribute("fill", allOk ? "#a9d5c0" : "#e2a5aa");
+      endIcon.textContent = allOk ? "✓" : "✕";
+    }
+    $("svg-end-title").textContent = allOk ? "Safe to Settle" : "Order Stopped";
+    $("svg-end-sub").textContent = allOk ? "Approved ✓" : `Blocked at Gate ${failGate}`;
+    if (typeof onComplete === "function") onComplete();
+  };
+
+  $("svg-order-sub").textContent = `$${subNum.toFixed(0)} → $${totNum.toFixed(0)}`;
+  const halo = $("traveler-halo");
+  if (halo) halo.classList.remove("standby-halo");
+
+  // Reset all gates to neutral standby before sequential inspection begins
+  if (!instant) {
+    ["seg-1", "seg-2", "seg-3", "seg-4"].forEach((id) => setSeg(id, DIM, 0.22));
+    [1, 2, 3].forEach((idx) => {
+      const ring = $(`node-${idx}-ring`);
+      const icon = $(`node-${idx}-icon`);
+      if (ring) ring.setAttribute("stroke", DIM);
+      if (icon) { icon.setAttribute("fill", "#8b92a3"); icon.textContent = String(idx); }
+      const card = $(`gcard-${idx}`);
+      if (card) card.className = "gate-card";
+    });
+    ["c-eq", "c-mf", "c-dc"].forEach((id) => {
+      const el = $(id);
+      if (el) { el.className = "tag"; el.textContent = "Checking…"; }
+    });
+    $("node-end-ring")?.setAttribute("stroke", DIM);
+    const ei = $("node-end-icon");
+    if (ei) { ei.setAttribute("fill", "#8b92a3"); ei.textContent = "…"; }
+    $("svg-end-title").textContent = "Inspecting…";
+    $("svg-end-sub").textContent = "Running WASM";
+  }
+
+  if (instant) {
+    if (motionRaf) cancelAnimationFrame(motionRaf);
+    resolveGateNode(1, eqOk, eqOk ? "Balanced ✓" : "Mismatch ✕", "gcard-1", "c-eq", "Balanced ✓", "Mismatch ✕");
+    setSeg("seg-1", eqOk ? SAGE : CLAY, 0.85);
+    if (failGate === 0 || failGate >= 2) {
+      resolveGateNode(2, mfOk, `${marginPct.toFixed(1)}% vs ${floorPct}%`, "gcard-2", "c-mf", "Safe ✓", "Too Low ✕");
+      setSeg("seg-2", mfOk ? SAGE : CLAY, 0.85);
+    } else {
+      $("gcard-2").className = "gate-card";
+      $("c-mf").className = "tag"; $("c-mf").textContent = "Skipped";
+      setSeg("seg-2", DIM, 0.2);
+    }
+    if (failGate === 0 || failGate >= 3) {
+      resolveGateNode(3, dcOk, `${discPct.toFixed(0)}% vs ${capPct}% max`, "gcard-3", "c-dc", "Allowed ✓", "Over Limit ✕");
+      setSeg("seg-3", dcOk ? SAGE : CLAY, 0.85);
+    } else {
+      $("gcard-3").className = "gate-card";
+      $("c-dc").className = "tag"; $("c-dc").textContent = "Skipped";
+      setSeg("seg-3", DIM, 0.2);
+    }
+    setSeg("seg-4", allOk ? SAGE : DIM, allOk ? 0.85 : 0.2);
+    $("traveler-group")?.setAttribute("transform", `translate(${targetX.toFixed(1)}, 54)`);
+    $("traveler-dot")?.setAttribute("stroke", allOk ? SAGE : CLAY);
+    if (halo) { halo.setAttribute("fill", allOk ? SAGE : CLAY); halo.setAttribute("opacity", "0.24"); }
+    resolveEnd();
+    return;
+  }
+
+  // Smooth sequential inspection: each gate lights up ONLY when the order packet arrives!
   if (motionRaf) cancelAnimationFrame(motionRaf);
   const traveler = $("traveler-group");
   const dot = $("traveler-dot");
-  const halo = $("traveler-halo");
   const startX = stops[0];
-  const duration = allOk ? 900 : 620;
+  const duration = failGate === 0 ? 1280 : failGate === 1 ? 640 : failGate === 2 ? 920 : 1140;
   const t0 = performance.now();
+  let g1Done = false;
+  let g2Done = false;
+  let g3Done = false;
 
   function tick(now) {
     const p = Math.min(1, (now - t0) / duration);
-    const ease = 1 - Math.pow(1 - p, 3);
+    // Smooth linear-eased cruise so arrival at each gate feels deliberate & legible
+    const ease = p < 0.85 ? (p / 0.85) * 0.96 : 0.96 + ((p - 0.85) / 0.15) * 0.04;
     let x = startX + (targetX - startX) * ease;
     let color = SAGE;
 
+    if (!g1Done && x >= stops[1] - 26) {
+      g1Done = true;
+      resolveGateNode(1, eqOk, eqOk ? "Balanced ✓" : "Mismatch ✕", "gcard-1", "c-eq", "Balanced ✓", "Mismatch ✕");
+      setSeg("seg-1", eqOk ? SAGE : CLAY, 0.85);
+      if (failGate === 1) {
+        $("c-mf").className = "tag"; $("c-mf").textContent = "Halted";
+        $("c-dc").className = "tag"; $("c-dc").textContent = "Halted";
+      }
+    }
+    if (g1Done && (failGate === 0 || failGate >= 2) && !g2Done && x >= stops[2] - 26) {
+      g2Done = true;
+      resolveGateNode(2, mfOk, `${marginPct.toFixed(1)}% vs ${floorPct}%`, "gcard-2", "c-mf", "Safe ✓", "Too Low ✕");
+      setSeg("seg-2", mfOk ? SAGE : CLAY, 0.85);
+      if (failGate === 2) {
+        $("c-dc").className = "tag"; $("c-dc").textContent = "Halted";
+      }
+    }
+    if (g2Done && (failGate === 0 || failGate >= 3) && !g3Done && x >= stops[3] - 26) {
+      g3Done = true;
+      resolveGateNode(3, dcOk, `${discPct.toFixed(0)}% vs ${capPct}% max`, "gcard-3", "c-dc", "Allowed ✓", "Over Limit ✕");
+      setSeg("seg-3", dcOk ? SAGE : CLAY, 0.85);
+    }
+
     if (failGate > 0 && p > 0.78) {
       color = CLAY;
-      // Gentle visual rebound off the blocking checkpoint
-      const bounce = Math.sin(((p - 0.78) / 0.22) * Math.PI) * 14;
+      const bounce = Math.sin(((p - 0.78) / 0.22) * Math.PI) * 16;
       x = targetX - bounce;
     } else if (failGate > 0 && x >= stops[failGate] - 42) {
       color = CLAY;
@@ -401,17 +514,27 @@ function animateMotionTrack({ eqOk, mfOk, dcOk, allOk, subNum, totNum, marginPct
 
     traveler.setAttribute("transform", `translate(${x.toFixed(1)}, 54)`);
     dot.setAttribute("stroke", color);
-    halo.setAttribute("fill", color);
-    halo.setAttribute("opacity", String(p < 1 ? 0.34 : 0.22));
+    if (halo) {
+      halo.setAttribute("fill", color);
+      halo.setAttribute("opacity", String(p < 1 ? 0.36 : 0.24));
+    }
+
     if (p < 1) {
       motionRaf = requestAnimationFrame(tick);
+    } else {
+      if (allOk) setSeg("seg-4", SAGE, 0.85);
+      resolveEnd();
     }
   }
   motionRaf = requestAnimationFrame(tick);
 }
 
-function evaluate() {
+function evaluate(opts = {}) {
   if (!wasm) return;
+  const instant = Boolean(opts.instant);
+  const presetKey = opts.presetKey || currentPresetKey || "custom";
+  currentPresetKey = presetKey;
+
   const subNum = Number($("in-sub").value) || 0;
   const taxNum = Number($("in-tax").value) || 0;
   const discNum = Number($("in-disc").value) || 0;
@@ -434,14 +557,6 @@ function evaluate() {
   const dcOk = wasm.verifyDiscountCap(sub, disc, dc) === 1;
   const allOk = wasm.gateOrder(sub, tax, disc, tot, cost, mf, dc) === 1;
   const dt = (performance.now() - t0).toFixed(3);
-
-  setTag("c-eq", eqOk, "Balanced ✓", "Mismatch ✕");
-  setTag("c-mf", mfOk, "Safe ✓", "Too Low ✕");
-  setTag("c-dc", dcOk, "Allowed ✓", "Over Limit ✕");
-
-  $("gcard-1").className = `gate-card ${eqOk ? "is-pass" : "is-fail"}`;
-  $("gcard-2").className = `gate-card ${mfOk ? "is-pass" : "is-fail"}`;
-  $("gcard-3").className = `gate-card ${dcOk ? "is-pass" : "is-fail"}`;
 
   const marginPct = totNum > 0 ? ((totNum - costNum) / totNum) * 100 : 0;
   const discPct = subNum > 0 ? (discNum / subNum) * 100 : 0;
@@ -467,25 +582,60 @@ function evaluate() {
   pin.style.left = `${clampedFloor}%`;
   pin.setAttribute("data-label", `${floorPct}% Floor`);
 
-  const box = $("verdict-box");
-  box.className = `verdict ${allOk ? "pass" : "deny"}`;
-  $("verdict-title").textContent = allOk ? "Approved — Safe to Process" : "Blocked — Stopped Before Checkout";
-  $("verdict-ms").textContent = `797 B WASM · ${dt} ms`;
-
-  const humanReasons = [];
-  if (!eqOk) humanReasons.push("the order numbers do not add up");
-  if (!mfOk) humanReasons.push(`profit (${marginPct.toFixed(1)}%) falls below your ${floorPct}% floor`);
-  if (!dcOk) humanReasons.push(`the ${discPct.toFixed(0)}% discount exceeds your ${capPct}% limit`);
-  $("verdict-reason").textContent = allOk
-    ? `Every checkpoint passed. Your ${marginPct.toFixed(1)}% profit margin is protected and the order is safe to settle.`
-    : `Stopped automatically because ${humanReasons.join(" and ")}. Zero bad orders touch your store.`;
-
   // Sync slider labels
   $("lbl-sub").textContent = `$${Math.round(subNum).toLocaleString()}`;
   $("lbl-cost").textContent = `$${Math.round(costNum).toLocaleString()}`;
   $("lbl-disc").textContent = `${Math.round(discPct)}% ($${Math.round(discNum).toLocaleString()})`;
 
-  animateMotionTrack({ eqOk, mfOk, dcOk, allOk, subNum, totNum, marginPct, floorPct, discPct, capPct });
+  const box = $("verdict-box");
+  const badge = $("verdict-badge");
+  const replayLbl = $("btn-replay-gate")?.querySelector(".btn-label");
+  if (replayLbl) replayLbl.textContent = "Replay Inspection";
+
+  const showFinalVerdict = () => {
+    box.className = `verdict ${allOk ? "pass" : "deny"}`;
+    if (badge) {
+      badge.className = `tag ${allOk ? "tag-sage" : "tag-clay"}`;
+      badge.textContent = allOk ? "PERMIT · ALL 3 GATES PASSED" : "BLOCKED FAIL-CLOSED";
+    }
+    $("verdict-title").textContent = allOk ? "Approved — Safe to Process" : "Blocked — Stopped Before Checkout";
+    $("verdict-ms").textContent = `797 B WASM · ${dt} ms`;
+
+    const humanReasons = [];
+    if (!eqOk) humanReasons.push("the order numbers do not add up");
+    if (!mfOk) humanReasons.push(`profit (${marginPct.toFixed(1)}%) falls below your ${floorPct}% floor`);
+    if (!dcOk) humanReasons.push(`the ${discPct.toFixed(0)}% discount exceeds your ${capPct}% limit`);
+    $("verdict-reason").textContent = allOk
+      ? `Every checkpoint passed. Your ${marginPct.toFixed(1)}% profit margin is protected and the order is safe to settle.`
+      : `Stopped automatically because ${humanReasons.join(" and ")}. Zero bad orders touch your store.`;
+
+    const hint = $("track-status-hint");
+    if (hint) {
+      hint.innerHTML = allOk
+        ? `<span class="step-cue-num">✓</span> Order cleared all 3 checkpoints — now try firing an attack above`
+        : `<span class="step-cue-num">✕</span> Exploit stopped fail-closed — try another scenario or drag sliders below`;
+    }
+
+    const nextBtn = $("btn-next-action");
+    const sug = NEXT_SUGGESTIONS[presetKey] || NEXT_SUGGESTIONS.custom;
+    if (nextBtn && sug) {
+      nextBtn.setAttribute("data-next-preset", sug.next);
+      nextBtn.className = sug.cls;
+      nextBtn.textContent = sug.label;
+    }
+  };
+
+  if (!instant) {
+    box.className = "verdict checking";
+    if (badge) { badge.className = "tag tag-sand"; badge.textContent = "INSPECTING ORDER…"; }
+    $("verdict-title").textContent = "Checking 3 Safety Gates in WASM…";
+    $("verdict-reason").textContent = "Watch the order packet travel across each checkpoint above.";
+  }
+
+  animateMotionTrack({
+    eqOk, mfOk, dcOk, allOk, subNum, totNum, marginPct, floorPct, discPct, capPct, instant,
+    onComplete: showFinalVerdict,
+  });
 }
 
 async function boot() {
@@ -514,7 +664,7 @@ async function boot() {
   $("receipt-summary").textContent = `${liveSha} · verdict=${receipt?.verdict} · verified=${verified}`;
   $("footer-sha").textContent = `${liveSha.slice(0, 30)}… (${verified ? "verified" : "mismatch"})`;
 
-  evaluate();
+  setStandbyState();
   renderInstallTab("medusa");
   startHeroWordRotator();
   initHero3dFlow();
@@ -595,25 +745,44 @@ function startHeroWordRotator() {
 const PRESETS = {
   coupon: { sub: 1000, tax: 100, disc: 2000, tot: 0, cost: 600, mf: 25, dc: 20 },
   margin: { sub: 115, tax: 0, disc: 0, tot: 115, cost: 100, mf: 25, dc: 20 },
-  tamper: { sub: 1000, tax: 100, disc: 100, tot: 500, cost: 600, mf: 25, dc: 20 },
+  tamper: { sub: 1000, tax: 100, disc: 150, tot: 100, cost: 600, mf: 25, dc: 20 },
   valid: { sub: 1000, tax: 100, disc: 150, tot: 950, cost: 600, mf: 25, dc: 20 },
 };
 
-document.querySelectorAll("[data-preset]").forEach((b) => {
-  b.addEventListener("click", () => {
-    const p = PRESETS[b.getAttribute("data-preset")];
-    $("in-sub").value = p.sub;
-    $("in-tax").value = p.tax;
-    $("in-disc").value = p.disc;
-    $("in-tot").value = p.tot;
-    $("in-cost").value = p.cost;
-    $("in-mf").value = p.mf;
-    $("in-dc").value = p.dc;
-    $("sl-sub").value = Math.min(2000, Math.max(100, p.sub));
-    $("sl-cost").value = Math.min(1500, Math.max(50, p.cost));
-    $("sl-disc").value = p.sub > 0 ? Math.min(100, Math.round((p.disc / p.sub) * 100)) : 0;
-    evaluate();
+function runPreset(key) {
+  const p = PRESETS[key];
+  if (!p) return;
+  $("in-sub").value = p.sub;
+  $("in-tax").value = p.tax;
+  $("in-disc").value = p.disc;
+  $("in-tot").value = p.tot;
+  $("in-cost").value = p.cost;
+  $("in-mf").value = p.mf;
+  $("in-dc").value = p.dc;
+  $("sl-sub").value = Math.min(2000, Math.max(100, p.sub));
+  $("sl-cost").value = Math.min(1500, Math.max(50, p.cost));
+  $("sl-disc").value = p.sub > 0 ? Math.min(100, Math.round((p.disc / p.sub) * 100)) : 0;
+  document.querySelectorAll(".scenario-btn[data-preset]").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.getAttribute("data-preset") === key);
   });
+  evaluate({ presetKey: key, instant: false });
+}
+
+document.querySelectorAll("[data-preset]").forEach((b) => {
+  b.addEventListener("click", () => runPreset(b.getAttribute("data-preset")));
+});
+
+$("btn-next-action")?.addEventListener("click", () => {
+  const next = $("btn-next-action").getAttribute("data-next-preset") || "valid";
+  runPreset(next);
+});
+
+$("btn-replay-gate")?.addEventListener("click", () => {
+  if (!currentPresetKey) {
+    runPreset("valid");
+  } else {
+    evaluate({ presetKey: currentPresetKey, instant: false });
+  }
 });
 
 function syncFromSliders() {
@@ -628,15 +797,16 @@ function syncFromSliders() {
   $("in-disc").value = disc.toFixed(2);
   $("in-tax").value = tax.toFixed(2);
   $("in-tot").value = tot.toFixed(2);
-  evaluate();
+  document.querySelectorAll(".scenario-btn[data-preset]").forEach((btn) => btn.classList.remove("is-active"));
+  evaluate({ presetKey: "custom", instant: true });
 }
 ["sl-sub", "sl-cost", "sl-disc"].forEach((id) => {
   $(id)?.addEventListener("input", syncFromSliders);
 });
 
-$("btn-eval").addEventListener("click", evaluate);
+$("btn-eval").addEventListener("click", () => evaluate({ presetKey: "custom", instant: false }));
 ["in-sub", "in-tax", "in-disc", "in-tot", "in-cost", "in-mf", "in-dc"].forEach((id) => {
-  $(id).addEventListener("input", evaluate);
+  $(id).addEventListener("input", () => evaluate({ presetKey: "custom", instant: true }));
 });
 
 $("btn-bench").addEventListener("click", () => {

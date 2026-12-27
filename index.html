@@ -152,72 +152,129 @@
       </div>
 
       <div class="stage-card">
-        <!-- Plain-English Story Scenario Buttons -->
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button class="btn btn-sm btn-sage" data-preset="valid">Normal B2B Order</button>
-            <button class="btn btn-sm btn-clay" data-preset="coupon">Stacked 200% Coupon Bug</button>
-            <button class="btn btn-sm btn-clay" data-preset="margin">Below Profit Floor (13%)</button>
-            <button class="btn btn-sm btn-clay" data-preset="tamper">Tampered Checkout Total</button>
+        <!-- STEP 1: Expressive Scenario Action Cards -->
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <span class="step-cue"><span class="step-cue-num">1</span> Pick a real order or fire an attack to test the 797-byte gate</span>
+            <span id="verdict-ms" class="tag">797 B WASM · Ready to test</span>
           </div>
-          <span id="verdict-ms" class="tag">797 B WASM · Ready</span>
+
+          <div class="scenario-grid">
+            <button type="button" class="scenario-btn sc-safe" data-preset="valid">
+              <div class="sc-top">
+                <span class="sc-kind">▶ Safe Order</span>
+                <span style="font-family:var(--mono); font-size:10.5px; color:#9ad3b7;">Pass</span>
+              </div>
+              <span class="sc-title">Send Healthy B2B Order</span>
+              <span class="sc-sub">$1,000 order · 15% discount · 37% profit margin</span>
+            </button>
+
+            <button type="button" class="scenario-btn sc-attack" data-preset="coupon">
+              <div class="sc-top">
+                <span class="sc-kind">⚡ Attack</span>
+                <span style="font-family:var(--mono); font-size:10.5px; color:#e2a5aa;">Gate 1 &amp; 3</span>
+              </div>
+              <span class="sc-title">Fire 200% Coupon Bug</span>
+              <span class="sc-sub">Prompt-injected AI stacks promos &amp; wipes total to $0</span>
+            </button>
+
+            <button type="button" class="scenario-btn sc-attack" data-preset="margin">
+              <div class="sc-top">
+                <span class="sc-kind">⚡ Attack</span>
+                <span style="font-family:var(--mono); font-size:10.5px; color:#e2a5aa;">Gate 2</span>
+              </div>
+              <span class="sc-title">Drop Below 25% Profit</span>
+              <span class="sc-sub">Deep discount pushes margin to 13% (below CFO floor)</span>
+            </button>
+
+            <button type="button" class="scenario-btn sc-attack" data-preset="tamper">
+              <div class="sc-top">
+                <span class="sc-kind">⚡ Attack</span>
+                <span style="font-family:var(--mono); font-size:10.5px; color:#e2a5aa;">Gate 1</span>
+              </div>
+              <span class="sc-title">Tamper Total to $100</span>
+              <span class="sc-sub">Checkout payload altered from $950 down to $100</span>
+            </button>
+          </div>
         </div>
 
         <!-- Animated Illustrative Points-in-Motion SVG Track -->
         <div class="motion-track">
+          <div class="track-header">
+            <span id="track-status-hint" class="step-cue">
+              <span class="step-cue-num">2</span> Live 3-Gate Inspection Rail — click any card above to launch an order
+            </span>
+            <button type="button" id="btn-replay-gate" class="btn btn-sm btn-elevated" style="padding:4px 10px; font-size:11.5px;">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span class="btn-label">Run Inspection</span>
+            </button>
+          </div>
+
           <svg class="motion-svg" viewBox="0 0 960 118" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Order verification flow diagram">
             <!-- Base subtle rail -->
             <line x1="88" y1="54" x2="872" y2="54" stroke="#26262f" stroke-width="2" stroke-dasharray="4 5" />
             <!-- Active animated progress segments -->
-            <line id="seg-1" x1="88" y1="54" x2="290" y2="54" stroke="#67a98c" stroke-width="2.2" opacity="0.3" />
-            <line id="seg-2" x1="290" y1="54" x2="495" y2="54" stroke="#67a98c" stroke-width="2.2" opacity="0.3" />
-            <line id="seg-3" x1="495" y1="54" x2="700" y2="54" stroke="#67a98c" stroke-width="2.2" opacity="0.3" />
-            <line id="seg-4" x1="700" y1="54" x2="872" y2="54" stroke="#67a98c" stroke-width="2.2" opacity="0.3" />
+            <line id="seg-1" x1="88" y1="54" x2="290" y2="54" stroke="#3c3c48" stroke-width="2.2" opacity="0.22" />
+            <line id="seg-2" x1="290" y1="54" x2="495" y2="54" stroke="#3c3c48" stroke-width="2.2" opacity="0.22" />
+            <line id="seg-3" x1="495" y1="54" x2="700" y2="54" stroke="#3c3c48" stroke-width="2.2" opacity="0.22" />
+            <line id="seg-4" x1="700" y1="54" x2="872" y2="54" stroke="#3c3c48" stroke-width="2.2" opacity="0.22" />
 
             <!-- Nodes -->
             <!-- Start: Order -->
-            <circle cx="88" cy="54" r="14" fill="#141418" stroke="#525260" stroke-width="1.6" />
-            <circle cx="88" cy="54" r="4" fill="#d4d4dc" />
+            <circle cx="88" cy="54" r="14" fill="#141418" stroke="#5c6478" stroke-width="1.6" />
+            <circle cx="88" cy="54" r="4" fill="#e5e8f0" />
             <text x="88" y="90" text-anchor="middle" fill="#ededf0" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Incoming Order</text>
-            <text id="svg-order-sub" x="88" y="106" text-anchor="middle" fill="#8b8b96" font-family="IBM Plex Mono, monospace" font-size="10">$1,000 → $950</text>
+            <text id="svg-order-sub" x="88" y="106" text-anchor="middle" fill="#8b8b96" font-family="IBM Plex Mono, monospace" font-size="10">Waiting to launch</text>
 
             <!-- Gate 1: Math Adds Up -->
             <circle id="node-1-ring" cx="290" cy="54" r="18" fill="#141418" stroke="#3c3c48" stroke-width="1.8" />
-            <text id="node-1-icon" x="290" y="59" text-anchor="middle" fill="#a1a1aa" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">1</text>
+            <text id="node-1-icon" x="290" y="59" text-anchor="middle" fill="#8b92a3" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">1</text>
             <text x="290" y="90" text-anchor="middle" fill="#ededf0" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Numbers Add Up?</text>
             <text id="svg-g1-sub" x="290" y="106" text-anchor="middle" fill="#8b8b96" font-family="IBM Plex Mono, monospace" font-size="10">Exact balance</text>
 
             <!-- Gate 2: Profit Safe -->
             <circle id="node-2-ring" cx="495" cy="54" r="18" fill="#141418" stroke="#3c3c48" stroke-width="1.8" />
-            <text id="node-2-icon" x="495" y="59" text-anchor="middle" fill="#a1a1aa" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">2</text>
+            <text id="node-2-icon" x="495" y="59" text-anchor="middle" fill="#8b92a3" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">2</text>
             <text x="495" y="90" text-anchor="middle" fill="#ededf0" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Profit Protected?</text>
-            <text id="svg-g2-sub" x="495" y="106" text-anchor="middle" fill="#8b8b96" font-family="IBM Plex Mono, monospace" font-size="10">Above 25% floor</text>
+            <text id="svg-g2-sub" x="495" y="106" text-anchor="middle" fill="#8b8b96" font-family="IBM Plex Mono, monospace" font-size="10">Min 25% floor</text>
 
             <!-- Gate 3: Discount Allowed -->
             <circle id="node-3-ring" cx="700" cy="54" r="18" fill="#141418" stroke="#3c3c48" stroke-width="1.8" />
-            <text id="node-3-icon" x="700" y="59" text-anchor="middle" fill="#a1a1aa" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">3</text>
+            <text id="node-3-icon" x="700" y="59" text-anchor="middle" fill="#8b92a3" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">3</text>
             <text x="700" y="90" text-anchor="middle" fill="#ededf0" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Discount Allowed?</text>
             <text id="svg-g3-sub" x="700" y="106" text-anchor="middle" fill="#8b8b96" font-family="IBM Plex Mono, monospace" font-size="10">Max 20% cap</text>
 
             <!-- End: Outcome -->
             <circle id="node-end-ring" cx="872" cy="54" r="18" fill="#141418" stroke="#3c3c48" stroke-width="1.8" />
-            <text id="node-end-icon" x="872" y="59" text-anchor="middle" fill="#a1a1aa" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">✓</text>
-            <text id="svg-end-title" x="872" y="90" text-anchor="middle" fill="#ededf0" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Safe to Settle</text>
-            <text id="svg-end-sub" x="872" y="106" text-anchor="middle" fill="#8b8b96" font-family="IBM Plex Mono, monospace" font-size="10">Verified</text>
+            <text id="node-end-icon" x="872" y="59" text-anchor="middle" fill="#8b92a3" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">?</text>
+            <text id="svg-end-title" x="872" y="90" text-anchor="middle" fill="#ededf0" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Final Verdict</text>
+            <text id="svg-end-sub" x="872" y="106" text-anchor="middle" fill="#8b8b96" font-family="IBM Plex Mono, monospace" font-size="10">Standby</text>
 
             <!-- Moving Luminous Traveler Point + Halo -->
             <g id="traveler-group" transform="translate(88, 54)">
-              <circle id="traveler-halo" cx="0" cy="0" r="13" fill="#67a98c" opacity="0.22" />
-              <circle id="traveler-dot" cx="0" cy="0" r="5.5" fill="#e6f6ee" stroke="#67a98c" stroke-width="1.5" />
+              <circle id="traveler-halo" class="standby-halo" cx="0" cy="0" r="15" fill="#9ba5b8" opacity="0.26" />
+              <circle id="traveler-dot" cx="0" cy="0" r="5.5" fill="#f1f4fa" stroke="#9ba5b8" stroke-width="1.5" />
             </g>
           </svg>
         </div>
 
-        <!-- Human-Readable Verdict + Visual Profit Floor Meter -->
+        <!-- Human-Readable Decision + Contextual Next Action + Visual Profit Floor Meter -->
         <div class="grid-2" style="align-items:stretch;">
-          <div id="verdict-box" class="verdict pass" style="display:flex; flex-direction:column; justify-content:center; gap:6px;">
-            <strong id="verdict-title" style="font-size:16.5px;">Approved — Safe to Process</strong>
-            <p id="verdict-reason" style="font-size:13.5px; color:var(--ink-secondary); margin:0;">Checking inside the 797-byte WASM gate…</p>
+          <div id="verdict-box" class="verdict standby" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+            <div style="display:flex; flex-direction:column; gap:5px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <span id="verdict-badge" class="tag">STANDBY · PICK A TEST ABOVE</span>
+              </div>
+              <strong id="verdict-title" style="font-size:16.5px; color:#f4f5f8;">Ready to Inspect an Order</strong>
+              <p id="verdict-reason" style="font-size:13px; color:var(--ink-secondary); margin:0; line-height:1.5;">
+                Choose a test scenario above—or press <strong>Send Healthy Order</strong> below—to watch the 797-byte WebAssembly kernel inspect all three rules step-by-step.
+              </p>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="btn-next-action" class="btn btn-sm btn-primary" data-next-preset="valid">
+                ▶ Try First: Send Healthy Order →
+              </button>
+            </div>
           </div>
 
           <div class="margin-meter">
@@ -238,35 +295,38 @@
           </div>
         </div>
 
-        <!-- 3 Simple Plain-English Checkpoint Cards -->
+        <!-- 3 Simple Plain-English Checkpoint Cards (Light up sequentially as packet passes!) -->
         <div class="gate-cards">
           <div id="gcard-1" class="gate-card">
-            <div class="g-head"><span>1. Numbers Add Up</span><span id="c-eq" class="tag">—</span></div>
+            <div class="g-head"><span>1. Numbers Add Up</span><span id="c-eq" class="tag">Waiting</span></div>
             <div id="gdesc-1" class="g-desc">Confirms subtotal + tax − discount equals the final total to the exact cent.</div>
           </div>
           <div id="gcard-2" class="gate-card">
-            <div class="g-head"><span>2. Profit Protected</span><span id="c-mf" class="tag">—</span></div>
-            <div id="gdesc-2" class="g-desc">Blocks any price override or AI quote that drops profit below your floor.</div>
+            <div class="g-head"><span>2. Profit Protected</span><span id="c-mf" class="tag">Waiting</span></div>
+            <div id="gdesc-2" class="g-desc">Blocks any price override or AI quote that drops profit below your 25% floor.</div>
           </div>
           <div id="gcard-3" class="gate-card">
-            <div class="g-head"><span>3. Discount Within Limit</span><span id="c-dc" class="tag">—</span></div>
-            <div id="gdesc-3" class="g-desc">Stops stackable coupon bugs and prompt-injected mega-discounts automatically.</div>
+            <div class="g-head"><span>3. Discount Within Limit</span><span id="c-dc" class="tag">Waiting</span></div>
+            <div id="gdesc-3" class="g-desc">Stops stackable coupon bugs and prompt-injected discounts over your 20% cap.</div>
           </div>
         </div>
 
-        <!-- Interactive Visual Sliders (Move them and watch the points move!) -->
-        <div class="slider-row">
-          <div class="slider-box">
-            <div class="s-top"><span>Order Price</span><strong id="lbl-sub">$1,000</strong></div>
-            <input id="sl-sub" type="range" min="100" max="2000" step="10" value="1000" />
-          </div>
-          <div class="slider-box">
-            <div class="s-top"><span>Product Cost</span><strong id="lbl-cost">$600</strong></div>
-            <input id="sl-cost" type="range" min="50" max="1500" step="10" value="600" />
-          </div>
-          <div class="slider-box">
-            <div class="s-top"><span>Discount Applied</span><strong id="lbl-disc">15% ($150)</strong></div>
-            <input id="sl-disc" type="range" min="0" max="100" step="1" value="15" />
+        <!-- STEP 3: Interactive Visual Sliders -->
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <span class="step-cue"><span class="step-cue-num">3</span> Or try breaking the rules yourself — drag any slider live</span>
+          <div class="slider-row">
+            <div class="slider-box">
+              <div class="s-top"><span>Order Price</span><strong id="lbl-sub">$1,000</strong></div>
+              <input id="sl-sub" type="range" min="100" max="2000" step="10" value="1000" />
+            </div>
+            <div class="slider-box">
+              <div class="s-top"><span>Product Cost</span><strong id="lbl-cost">$600</strong></div>
+              <input id="sl-cost" type="range" min="50" max="1500" step="10" value="600" />
+            </div>
+            <div class="slider-box">
+              <div class="s-top"><span>Discount Applied <span style="color:var(--ink-muted); font-size:11px;">(20% cap)</span></span><strong id="lbl-disc">15% ($150)</strong></div>
+              <input id="sl-disc" type="range" min="0" max="100" step="1" value="15" />
+            </div>
           </div>
         </div>
 
