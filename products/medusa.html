@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONLY for MedusaJS v2 — B2B Governance &amp; 797B WASM Plugin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">
+        <svg width="26" height="20" viewBox="0 0 40 31" fill="none" xmlns="http://www.w3.org/2000/svg"><g transform="matrix(1.0154,0.00530994,-0.00530994,1.0154,-89.8239,-37.2964)"><path d="M88.729,51.05C88.73,48.27 90.079,45.811 92.142,44.324C93.376,43.338 95.055,42.561 97.341,42.29C105.702,41.302 108.2,36.165 108.2,36.165C108.2,36.165 110.699,41.302 119.059,42.29C121.345,42.561 123.025,43.338 124.259,44.324C126.321,45.811 127.671,48.27 127.672,51.05L127.672,51.053C127.672,53.869 126.287,56.357 124.179,57.837C122.953,58.794 121.296,59.544 119.059,59.809C110.699,60.798 108.2,65.934 108.2,65.934C108.2,65.934 105.702,60.798 97.341,59.809C95.104,59.544 93.448,58.794 92.221,57.837C90.113,56.357 88.729,53.869 88.729,51.053L88.729,51.05Z" fill="#ffffff"/></g></svg>
+        <span>ONLY</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./wasm-kernel.html">797B WASM</a>
+        <a href="./medusa.html" style="color:var(--ink);">MedusaJS v2</a>
+        <a href="./vendure.html">Vendure v2/v3</a>
+        <a href="./widget.html">Embeddable Widget</a>
+        <a href="./enterprise-pchi.html">Enterprise + PCHI</a>
+      </nav>
+      <div style="display:flex; gap:8px;">
+        <a class="btn btn-sm" href="../index.html#pricing">Compare Tiers</a>
+        <button class="btn btn-sm btn-primary" data-p-buy="MEDUSA_V2_PLUGIN">Buy Medusa Plugin</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="prod-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="../index.html">ONLY</a> <span>/</span> <span>Products</span> <span>/</span> <span style="color:#a8b4e8;">MedusaJS v2</span></div>
+      <div class="tag" style="color:#a8b4e8; border-color:rgba(168,180,232,0.38); background:rgba(168,180,232,0.08);">MedusaJS v2.23+ · 5-Minute Production Governance</div>
+      <h1>ONLY for <span style="font-family:var(--serif); font-style:italic; color:#b5c4f0;">MedusaJS v2.</span></h1>
+      <p class="lead">
+        Don't spend 6 weeks wiring raw WASM into carts, Draft Orders, Promotions, and compliance exports. ONLY for MedusaJS v2 drops straight into your Medusa backend &amp; Admin UI—protecting every B2B quote, promotion, and autonomous agent action fail-closed.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:24px;">
+        <button class="btn btn-primary" data-p-buy="MEDUSA_V2_PLUGIN">1 Store · <span data-p-price="MEDUSA_V2_PLUGIN">$245</span><span data-p-period>/mo</span> (FOUNDER50)</button>
+        <button class="btn btn-sage" data-p-buy="AGENCY_PARTNER">Agency 10 Stores · <span data-p-price="AGENCY_PARTNER">$345</span><span data-p-period>/mo</span> ($34.50/store)</button>
+        <a class="btn btn-doc" href="../docs/ONLYOS-Enterprise-B2B-Capabilities-Brief.pdf" target="_blank" data-pdf-doc="Enterprise B2B Capabilities Brief">5-Page Capabilities Brief</a>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:18px;">
+        <div class="billing-switch">
+          <button type="button" class="billing-opt active" data-p-billing="monthly">Monthly</button>
+          <button type="button" class="billing-opt" data-p-billing="annual">Annual · Save 2 Mo</button>
+        </div>
+        <label class="founder-toggle">
+          <input id="p-founder50" type="checkbox" checked />
+          <span><code>FOUNDER50</code> (−50% Lifetime) · Single Store <span class="price-strike" data-p-strike="MEDUSA_V2_PLUGIN">$490</span><strong class="price-live" data-p-price="MEDUSA_V2_PLUGIN">$245</strong><span data-p-period>/mo</span> · Agency 10 Stores <span class="price-strike" data-p-strike="AGENCY_PARTNER">$690</span><strong class="price-live" data-p-price="AGENCY_PARTNER">$345</strong><span data-p-period>/mo</span></span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-smoke">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card">
+          <span class="step-num">BUILT FOR MEDUSA V2</span>
+          <h3>Everything Pre-Wired Inside Medusa Admin</h3>
+          <ul class="spec-list" style="margin-top:12px;">
+            <li><strong>Native Checkout Gate Middleware:</strong> Hooks directly into <code>POST /store/carts/:id/complete</code>—rejecting any cart with <code>R ≠ 0.0</code>, margin breach, or stacked coupon exploit.</li>
+            <li><strong>Messy Email &amp; CSV RFQ → Native Draft Orders:</strong> Parses unstructured customer emails into Medusa Draft Orders routed cleanly to CFO sign-off above spend caps.</li>
+            <li><strong>Verified AI Promotions:</strong> Runs 100-cart fuzzing + 797B WASM proofs before publishing a single promotion to <code>/app/promotions</code>.</li>
+            <li><strong>Cross-Tool CFO Margin Firewall &amp; MCP Endpoint:</strong> Exposes <code>/onlyos-mcp</code> for customer buying bots while blocking prompt-injected discounts across Zendesk, Intercom, and agents.</li>
+            <li><strong>1-Click EU AI Act / ISO 42001 / SOC 2 Auditor Packet:</strong> Downloads a signed SHA-256 compliance bundle right from <code>/app/onlyos</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="step-num">FOR MEDUSA AGENCIES</span>
+          <h3>Turn AI Governance Into Recurring Agency Margin</h3>
+          <p style="margin-top:8px; line-height:1.65;">
+            84% of agency MSAs hold implementation partners liable for AI output errors. With the <strong>Agency Partner Founding Rate ($345/mo lifetime for up to 10 client stores)</strong>:
+          </p>
+          <ul class="spec-list" style="margin-top:12px;">
+            <li><strong>$34.50 per client store/month</strong> — bill clients $250–$500/mo for verified AI governance &amp; EU AI Act readiness.</li>
+            <li><strong>Multi-Store Themes Studio &amp; Commercial Resell Rights</strong> included out of the box.</li>
+            <li><strong>Zero GMV tax &amp; 0-day data retention:</strong> Runs 100% inside each client's own PostgreSQL &amp; VPC.</li>
+            <li><strong>14-Day Free B2B Catalog Pilot:</strong> Prove measurable value on 1 client catalog before paying a cent.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <span>ONLY · MedusaJS v2 Governance Plugin</span>
+      <a href="../index.html#pricing" style="color:var(--ink-secondary);">← Back to Full Pricing &amp; Comparison Tables</a>
+    </div>
+  </footer>
+  <script type="module">import { initProductPage } from "./product-page.js"; initProductPage();</script>
+</body>
+</html>

@@ -24,11 +24,10 @@
       </a>
       <nav class="nav-links">
         <a href="#verify">See It Live</a>
-        <a href="#problem">What We Solved</a>
-        <a href="#solutions">Solutions</a>
+        <a href="#solutions">Products</a>
+        <a href="#pricing">Pricing &amp; Compare</a>
         <a href="#glossary">Terminology</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#adopt">Install &amp; Adopt</a>
+        <a href="#adopt">Install</a>
       </nav>
       <div style="display:flex; gap:8px; align-items:center;">
         <button id="btn-open-portal" class="btn btn-sm btn-elevated" type="button">
@@ -487,15 +486,35 @@
         </div>
       </div>
 
+      <!-- Founding Partner 50%-Off Lifetime Campaign Banner -->
+      <div class="founder-banner">
+        <div style="display:flex; flex-direction:column; gap:3px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-sage">FOUNDER50 · 50% Off Lifetime</span>
+            <strong id="founder-seats-text" style="font-size:13.5px; color:#f2f5f9;">Early Adopter Founding Cohort — First 15 Teams Only</strong>
+          </div>
+          <span style="font-size:12.5px; color:var(--ink-secondary);">
+            Lock in <strong>50% off forever</strong> across every paid tier, plugin, widget, and custom kernel—or start free with a 14-Day Pilot to reserve your seat.
+          </span>
+        </div>
+        <label class="founder-toggle">
+          <input id="founder50-toggle" type="checkbox" checked />
+          <span>Apply <code>FOUNDER50</code> (−50% Lifetime)</span>
+        </label>
+      </div>
+
       <div class="grid-4">
         <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
           <div>
             <span class="tag tag-sage" style="margin-bottom:10px;">Instant Online Key</span>
             <h3>14-Day Pilot</h3>
             <div style="font-family:var(--mono); font-size:24px; font-weight:700; margin:6px 0 8px;">$0</div>
-            <p style="font-size:12.5px;">1 catalog &amp; workflow, up to 3 staging stores, full 797B WASM gate + Auditor Packet. Auto-expires Day 14.</p>
+            <p style="font-size:12.5px;">1 catalog &amp; workflow, up to 3 staging stores, full 797B WASM gate + sample Auditor Packet. Reserves a Founding 50% seat for 14 days.</p>
           </div>
-          <button class="btn btn-sm btn-primary" data-pick-tier="PILOT_14D">Generate 14-Day Key ↓</button>
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            <button class="btn btn-sm btn-primary" data-pick-tier="PILOT_14D">Generate 14-Day Key ↓</button>
+            <a class="product-details-link" href="./products/wasm-kernel.html">Explore 797B WASM Kernel →</a>
+          </div>
         </div>
 
         <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
@@ -503,52 +522,61 @@
             <span class="tag" style="margin-bottom:10px;">Single B2B Store</span>
             <h3>Starter</h3>
             <div style="font-family:var(--mono); font-size:24px; font-weight:700; margin:6px 0 8px;">
-              <span data-price-tier="STARTER">$490</span><span data-period-label style="font-size:12px;color:var(--ink-muted);font-weight:400;">/mo</span>
+              <span class="price-strike" data-strike-tier="STARTER">$490</span><span class="price-live" data-price-tier="STARTER">$245</span><span data-period-label style="font-size:12px;color:var(--ink-muted);font-weight:400;">/mo</span>
             </div>
-            <p style="font-size:12.5px;">1 production Medusa, Vendure, or RustCommerce store. Offline Ed25519 key, RFQ → Draft Orders, CFO sign-off.</p>
+            <p style="font-size:12.5px;">1 production store (MedusaJS v2, Vendure v2/v3, or standalone WASM SDK). Offline Ed25519 key, RFQ → Draft Orders, CFO sign-off.</p>
           </div>
-          <button class="btn btn-sm btn-elevated" data-buy-tier="STARTER">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-            Buy Starter with Stripe →
-          </button>
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            <button class="btn btn-sm btn-elevated" data-buy-tier="STARTER">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              Buy Starter with Stripe →
+            </button>
+            <a class="product-details-link" href="./products/wasm-kernel.html">View full WASM &amp; Starter specs →</a>
+          </div>
         </div>
 
-        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px; border-color:rgba(103,169,140,0.44);">
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px; border-color:rgba(103,169,140,0.48);">
           <div>
-            <span class="tag tag-sand" style="margin-bottom:10px;">For Agencies · Popular</span>
+            <span class="tag tag-sand" style="margin-bottom:10px;">For Agencies · Best Value</span>
             <h3>Agency Partner</h3>
             <div style="font-family:var(--mono); font-size:24px; font-weight:700; margin:6px 0 8px;">
-              <span data-price-tier="AGENCY_PARTNER">$690</span><span data-period-label style="font-size:12px;color:var(--ink-muted);font-weight:400;">/mo</span>
+              <span class="price-strike" data-strike-tier="AGENCY_PARTNER">$690</span><span class="price-live" data-price-tier="AGENCY_PARTNER">$345</span><span data-period-label style="font-size:12px;color:var(--ink-muted);font-weight:400;">/mo</span>
             </div>
-            <p style="font-size:12.5px;">Up to 10 client stores with full commercial resell rights, Multi-Store Themes, CFO Firewall, Auditor Packets.</p>
+            <p style="font-size:12.5px;">Up to 10 client stores (<strong>$34.50/store</strong> founding!) · All adapters + Embeddable Widget + commercial resell rights + CFO Firewall.</p>
           </div>
-          <button class="btn btn-sm btn-sage" data-buy-tier="AGENCY_PARTNER">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-            Buy Agency Partner →
-          </button>
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            <button class="btn btn-sm btn-sage" data-buy-tier="AGENCY_PARTNER">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              Claim Agency Founding Rate →
+            </button>
+            <a class="product-details-link" href="./products/medusa.html">Explore Agency &amp; Medusa suite →</a>
+          </div>
         </div>
 
-        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px; border-color:rgba(192,174,230,0.34);">
           <div>
-            <span class="tag" style="margin-bottom:10px;">High-Volume / Regulated</span>
+            <span class="tag" style="margin-bottom:10px; color:#c9b7ef; border-color:rgba(192,174,230,0.38); background:rgba(192,174,230,0.08);">ProgressEntity + PCHI</span>
             <h3>Enterprise VPC</h3>
             <div style="font-family:var(--mono); font-size:24px; font-weight:700; margin:6px 0 8px;">
-              <span data-price-tier="ENTERPRISE_VPC">$2,000</span><span data-period-label style="font-size:12px;color:var(--ink-muted);font-weight:400;">/mo</span>
+              <span class="price-strike" data-strike-tier="ENTERPRISE_VPC">$2,000</span><span class="price-live" data-price-tier="ENTERPRISE_VPC">$1,000</span><span data-period-label style="font-size:12px;color:var(--ink-muted);font-weight:400;">/mo</span>
             </div>
-            <p style="font-size:12.5px;">Unlimited stores, Rust <code>only-core</code> Hyperscale Engine (8.60 ns), ERP Shadow-Drift (SAP/NetSuite/Odoo), SLA.</p>
+            <p style="font-size:12.5px;">Unlimited air-gapped stores, <strong>ProgressEntity PCHI Mission Control</strong> (Desired / Observed / Runtime drift), Rust <code>only-core</code> (8.60 ns), ERP Drift.</p>
           </div>
-          <button class="btn btn-sm btn-elevated" data-buy-tier="ENTERPRISE_VPC">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-            Buy Enterprise VPC →
-          </button>
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            <button class="btn btn-sm btn-elevated" data-buy-tier="ENTERPRISE_VPC">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              Buy Enterprise VPC →
+            </button>
+            <a class="product-details-link" style="color:#c9b7ef;" href="./products/enterprise-pchi.html">Explore ProgressEntity + PCHI →</a>
+          </div>
         </div>
       </div>
 
       <!-- Standalone Stack Plugin & Widget Products (MedusaJS v2, Vendure v2/v3, Embeddable Widget) -->
-      <div style="margin-top:22px;">
+      <div style="margin-top:24px;">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
-          <span class="eyebrow" style="margin-bottom:0;">Standalone Stack Plugins &amp; Embeddable Products</span>
-          <span style="font-size:12px; color:var(--ink-muted);">Buy just the adapter or widget for your existing stack · Instant Ed25519 key via Stripe</span>
+          <span class="eyebrow" style="margin-bottom:0;">Dedicated Stack Products &amp; Product Pages</span>
+          <span style="font-size:12px; color:var(--ink-muted);">Click any product to see exact specs, architecture &amp; what's included</span>
         </div>
         <div class="grid-3">
           <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
@@ -556,19 +584,22 @@
               <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
                 <span class="tag" style="color:#a8b4e8; border-color:rgba(168,180,232,0.34); background:rgba(168,180,232,0.08);">
                   <svg class="ico" style="width:13px; height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V7.5a2 2 0 0 1 3.3-1.5L12 10.2l4.7-4.2A2 2 0 0 1 20 7.5V18"/><path d="M8.5 18v-5.5L12 15.5l3.5-3V18"/></svg>
-                  MedusaJS v2 Plugin
+                  MedusaJS v2
                 </span>
-                <span style="font-family:var(--mono); font-size:16px; font-weight:700; color:#f2f4f8;">
-                  <span data-price-tier="MEDUSA_V2_PLUGIN">$490</span><span data-period-label style="font-size:11px; color:var(--ink-muted); font-weight:400;">/mo</span>
+                <span style="font-family:var(--mono); font-size:15px; font-weight:700;">
+                  <span class="price-strike" data-strike-tier="MEDUSA_V2_PLUGIN">$490</span><span class="price-live" data-price-tier="MEDUSA_V2_PLUGIN">$245</span><span data-period-label style="font-size:11px; color:var(--ink-muted); font-weight:400;">/mo</span>
                 </span>
               </div>
               <h3>ONLY for MedusaJS v2</h3>
-              <p style="font-size:12.5px;">Full B2B governance plugin: 797B WASM gate, RFQ → Draft Orders, Promotions verification, CFO Firewall &amp; Admin UI.</p>
+              <p style="font-size:12.5px;">Skip 6 weeks of custom glue: native Draft Orders, Promotions verification, RFQ intake, CFO Firewall &amp; Medusa Admin UI out of the box.</p>
             </div>
-            <button class="btn btn-sm btn-elevated" data-buy-tier="MEDUSA_V2_PLUGIN">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-              Buy MedusaJS v2 Plugin →
-            </button>
+            <div style="display:flex; flex-direction:column; gap:7px;">
+              <button class="btn btn-sm btn-elevated" data-buy-tier="MEDUSA_V2_PLUGIN">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                Buy MedusaJS v2 Plugin →
+              </button>
+              <a class="product-details-link" href="./products/medusa.html">View MedusaJS v2 product page →</a>
+            </div>
           </div>
 
           <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
@@ -576,19 +607,22 @@
               <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
                 <span class="tag" style="color:#7fb7dc; border-color:rgba(127,183,220,0.34); background:rgba(127,183,220,0.08);">
                   <svg class="ico" style="width:13px; height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5L12 20l8.5-14.5"/><path d="M7.8 5.5L12 12.8l4.2-7.3"/></svg>
-                  Vendure v2 / v3 Plugin
+                  Vendure v2 / v3
                 </span>
-                <span style="font-family:var(--mono); font-size:16px; font-weight:700; color:#f2f4f8;">
-                  <span data-price-tier="VENDURE_PLUGIN">$490</span><span data-period-label style="font-size:11px; color:var(--ink-muted); font-weight:400;">/mo</span>
+                <span style="font-family:var(--mono); font-size:15px; font-weight:700;">
+                  <span class="price-strike" data-strike-tier="VENDURE_PLUGIN">$490</span><span class="price-live" data-price-tier="VENDURE_PLUGIN">$245</span><span data-period-label style="font-size:11px; color:var(--ink-muted); font-weight:400;">/mo</span>
                 </span>
               </div>
               <h3>ONLY for Vendure v2 / v3</h3>
-              <p style="font-size:12.5px;">Zero-sidecar <code>vendure-plugin-onlyos</code> (<code>wasmOnly: true</code>) running the 797B WASM OrderProcess &amp; NestJS receipt in-process.</p>
+              <p style="font-size:12.5px;">Zero-sidecar <code>vendure-plugin-onlyos</code> (<code>wasmOnly: true</code>) running the 797B WASM OrderProcess &amp; NestJS GovernanceService in-process.</p>
             </div>
-            <button class="btn btn-sm btn-elevated" data-buy-tier="VENDURE_PLUGIN">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-              Buy Vendure Plugin →
-            </button>
+            <div style="display:flex; flex-direction:column; gap:7px;">
+              <button class="btn btn-sm btn-elevated" data-buy-tier="VENDURE_PLUGIN">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                Buy Vendure Plugin →
+              </button>
+              <a class="product-details-link" href="./products/vendure.html">View Vendure v2/v3 product page →</a>
+            </div>
           </div>
 
           <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
@@ -598,17 +632,20 @@
                   <svg class="ico" style="width:13px; height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 10L7 12l2.5 2"/><path d="M14.5 10L17 12l-2.5 2"/><path d="M12.8 9.2l-1.6 5.6"/></svg>
                   Embeddable Widget
                 </span>
-                <span style="font-family:var(--mono); font-size:16px; font-weight:700; color:#f2f4f8;">
-                  <span data-price-tier="EMBED_WIDGET">$99</span><span data-period-label style="font-size:11px; color:var(--ink-muted); font-weight:400;">/mo</span>
+                <span style="font-family:var(--mono); font-size:15px; font-weight:700;">
+                  <span class="price-strike" data-strike-tier="EMBED_WIDGET">$99</span><span class="price-live" data-price-tier="EMBED_WIDGET">$49</span><span data-period-label style="font-size:11px; color:var(--ink-muted); font-weight:400;">/mo</span>
                 </span>
               </div>
               <h3>Embeddable Trust Widget</h3>
-              <p style="font-size:12.5px;">2-line Shadow DOM <code>&lt;onlyos-gate-widget&gt;</code> live SHA-256 Trust Badge &amp; Attack Sandbox for up to 10 storefronts or agency sites.</p>
+              <p style="font-size:12.5px;">2-line Shadow DOM <code>&lt;onlyos-gate-widget&gt;</code> live SHA-256 Trust Badge &amp; Attack Sandbox for Shopify, Webflow, Next.js, or agency sites.</p>
             </div>
-            <button class="btn btn-sm btn-elevated" data-buy-tier="EMBED_WIDGET">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-              Buy Embeddable Widget →
-            </button>
+            <div style="display:flex; flex-direction:column; gap:7px;">
+              <button class="btn btn-sm btn-elevated" data-buy-tier="EMBED_WIDGET">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                Buy Embeddable Widget →
+              </button>
+              <a class="product-details-link" href="./products/widget.html">View Embeddable Widget product page →</a>
+            </div>
           </div>
         </div>
       </div>
@@ -625,8 +662,188 @@
           </div>
         </div>
         <div style="display:flex; align-items:center; gap:10px;">
-          <span style="font-family:var(--mono); font-size:15px; font-weight:600; color:#ece9ff;">$2,500 <span style="font-size:11px; color:var(--ink-muted); font-weight:400;">one-time</span></span>
+          <span style="font-family:var(--mono); font-size:15px; font-weight:600; color:#ece9ff;">
+            <span class="price-strike" data-strike-tier="CUSTOM_CLVR_KERNEL">$2,500</span><span class="price-live" data-price-tier="CUSTOM_CLVR_KERNEL">$1,250</span>
+            <span style="font-size:11px; color:var(--ink-muted); font-weight:400;">one-time</span>
+          </span>
           <button class="btn btn-sm btn-wasm" data-buy-tier="CUSTOM_CLVR_KERNEL">Order Custom Kernel →</button>
+        </div>
+      </div>
+
+      <!-- Full Tier-by-Tier Comparison Matrix (Starting from 14-Day Pilot) -->
+      <div style="margin-top:34px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:10px;">
+          <div>
+            <div class="eyebrow">Exact Feature Comparison · Starting From 14-Day Trial</div>
+            <h3 style="font-size:21px; font-weight:500; color:#f4f5f8;">What You Get in Every Tier</h3>
+          </div>
+          <a class="product-details-link" href="./products/enterprise-pchi.html">Why Enterprise upgrades to ProgressEntity + PCHI →</a>
+        </div>
+        <div class="cmp-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th style="width:30%;">Capability</th>
+                <th>14-Day Pilot<br/><span style="font-weight:400; color:var(--ink-muted);">$0 · 14 days</span></th>
+                <th>Starter / Stack Plugin<br/><span style="font-weight:400; color:#9ad3b7;">$245/mo Founding</span></th>
+                <th class="col-hl">Agency Partner<br/><span style="font-weight:400; color:#9ad3b7;">$345/mo Founding</span></th>
+                <th>Enterprise VPC + PCHI<br/><span style="font-weight:400; color:#c9b7ef;">$1,000/mo Founding</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Store / Tenant Allowance</td>
+                <td>Up to 3 staging</td>
+                <td>1 production store</td>
+                <td class="col-hl"><span class="cmp-yes">Up to 10 client stores</span></td>
+                <td><span class="cmp-ent">Unlimited (air-gapped VPC)</span></td>
+              </tr>
+              <tr>
+                <td>797-Byte Proven WASM Gate (5/5 bitvector laws)</td>
+                <td><span class="cmp-yes">✓ Full kernel</span></td>
+                <td><span class="cmp-yes">✓ Full kernel</span></td>
+                <td class="col-hl"><span class="cmp-yes">✓ Full kernel</span></td>
+                <td><span class="cmp-ent">✓ WASM + Rust only-core (8.60 ns)</span></td>
+              </tr>
+              <tr>
+                <td>Adapters (MedusaJS v2, Vendure v2/v3, WASM SDK)</td>
+                <td>Any adapter</td>
+                <td>Pick 1 stack</td>
+                <td class="col-hl"><span class="cmp-yes">✓ All stacks + Resell Rights</span></td>
+                <td><span class="cmp-ent">✓ All stacks + Native C/Rust FFI</span></td>
+              </tr>
+              <tr>
+                <td>Offline Ed25519 License (0-Day Retention, 0% GMV Tax)</td>
+                <td><span class="cmp-yes">✓ (14 days)</span></td>
+                <td><span class="cmp-yes">✓</span></td>
+                <td class="col-hl"><span class="cmp-yes">✓</span></td>
+                <td><span class="cmp-yes">✓</span></td>
+              </tr>
+              <tr>
+                <td>Embeddable Trust Widget (<code>&lt;onlyos-gate-widget&gt;</code>)</td>
+                <td>1 staging domain</td>
+                <td>Add-on ($49/mo Founding)</td>
+                <td class="col-hl"><span class="cmp-yes">✓ Included (10 domains)</span></td>
+                <td><span class="cmp-ent">✓ Unlimited + White-Label</span></td>
+              </tr>
+              <tr>
+                <td>Messy Email / CSV RFQ → Draft Order + CFO Caps</td>
+                <td><span class="cmp-yes">✓ (1 workflow)</span></td>
+                <td><span class="cmp-yes">✓ Unlimited</span></td>
+                <td class="col-hl"><span class="cmp-yes">✓ Multi-client</span></td>
+                <td><span class="cmp-yes">✓ Multi-entity + Custom rules</span></td>
+              </tr>
+              <tr>
+                <td>EU AI Act / ISO 42001 / SOC 2 Auditor Packet</td>
+                <td>Sample packet</td>
+                <td><span class="cmp-yes">✓ Full SHA-256 export</span></td>
+                <td class="col-hl"><span class="cmp-yes">✓ Per-client packets</span></td>
+                <td><span class="cmp-ent">✓ Full + Auditor SLA</span></td>
+              </tr>
+              <tr>
+                <td>Cross-Tool CFO Margin Firewall &amp; MCP/UCP Endpoint</td>
+                <td><span class="cmp-no">—</span></td>
+                <td><span class="cmp-no">—</span></td>
+                <td class="col-hl"><span class="cmp-yes">✓ Included</span></td>
+                <td><span class="cmp-yes">✓ Included</span></td>
+              </tr>
+              <tr>
+                <td>Multi-Store Themes Studio &amp; Agency Resell Rights</td>
+                <td><span class="cmp-no">—</span></td>
+                <td><span class="cmp-no">—</span></td>
+                <td class="col-hl"><span class="cmp-yes">✓ Commercial resell</span></td>
+                <td><span class="cmp-yes">✓ Unlimited</span></td>
+              </tr>
+              <tr>
+                <td>ERP Shadow-Drift Reconciler (SAP / NetSuite / Odoo)</td>
+                <td><span class="cmp-no">—</span></td>
+                <td><span class="cmp-no">—</span></td>
+                <td class="col-hl"><span class="cmp-no">—</span></td>
+                <td><span class="cmp-ent">✓ Auto-locks drifted SKUs</span></td>
+              </tr>
+              <tr>
+                <td>ProgressEntity + PCHI Mission Control Runtime</td>
+                <td><span class="cmp-no">—</span></td>
+                <td>Basic audit trail</td>
+                <td class="col-hl">Approval workflow log</td>
+                <td><span class="cmp-ent">✓ Full State Triple (Desired / Observed / Runtime) &amp; Belief Gates</span></td>
+              </tr>
+              <tr>
+                <td>Custom Formally Proven <code>.clvr</code> Laws</td>
+                <td><span class="cmp-no">—</span></td>
+                <td>$1,250 Founding add-on</td>
+                <td class="col-hl">$1,250 Founding add-on</td>
+                <td><span class="cmp-ent">✓ Dedicated Formal Proof SLA</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- What Other Options Cost (TCO & Risk Comparison Table) -->
+      <div style="margin-top:34px;">
+        <div>
+          <div class="eyebrow">Total Cost &amp; Risk Reality Check</div>
+          <h3 style="font-size:21px; font-weight:500; color:#f4f5f8;">What Other Options Actually Cost Your Team</h3>
+          <p style="font-size:13.5px; color:var(--ink-secondary); margin-top:4px; max-width:740px;">
+            Before evaluating license pricing, compare ONLY against building deterministic guardrails in-house, paying enterprise SaaS GMV taxes, hiring compliance consultants, or absorbing a single AI pricing exploit.
+          </p>
+        </div>
+        <div class="cmp-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th style="width:24%;">Approach</th>
+                <th>Typical Year-1 Cost</th>
+                <th>Hidden &amp; Ongoing Costs</th>
+                <th>2<sup>64</sup> Formal Proof?</th>
+                <th>0-Day Retention?</th>
+                <th>Time to Live</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Build In-House (DIY Engineers)</td>
+                <td><strong style="color:#f0f1f5;">$65,000 – $140,000</strong></td>
+                <td>2 senior engineers × 2–4 mo + $8k–$15k/mo maintenance</td>
+                <td><span class="cmp-bad">✕ Unit tests only</span></td>
+                <td><span class="cmp-yes">✓ Self-hosted</span></td>
+                <td>3 – 6 months</td>
+              </tr>
+              <tr>
+                <td>Enterprise SaaS + GMV Tax<br/><span style="font-size:11px; color:var(--ink-muted);">e.g. Shopify Plus + Risk/AI add-ons</span></td>
+                <td><strong style="color:#f0f1f5;">$48,000 – $120,000+</strong></td>
+                <td>$2,300/mo base + 0.25%–0.5% GMV take-rate + AI tool fees</td>
+                <td><span class="cmp-bad">✕ Policy PDFs only</span></td>
+                <td><span class="cmp-bad">✕ Cloud SaaS logs</span></td>
+                <td>4 – 12 weeks</td>
+              </tr>
+              <tr>
+                <td>External AI &amp; SOC 2 Audit Consultants</td>
+                <td><strong style="color:#f0f1f5;">$35,000 – $90,000</strong></td>
+                <td>Manual point-in-time evidence collection every 12 months</td>
+                <td><span class="cmp-bad">✕ Point-in-time</span></td>
+                <td>Partial</td>
+                <td>8 – 16 weeks</td>
+              </tr>
+              <tr>
+                <td>1 Unprotected AI / Coupon Exploit</td>
+                <td><strong class="cmp-bad">$15,000 – $250,000+</strong></td>
+                <td>Stacked promo bug, prompt-injected quote, or agency MSA liability (84% of MSAs)</td>
+                <td><span class="cmp-bad">✕ None</span></td>
+                <td><span class="cmp-bad">✕ Exposed</span></td>
+                <td>Instant loss</td>
+              </tr>
+              <tr class="row-only">
+                <td>ONLY Founding Partner<br/><span style="font-size:11px; color:#9ad3b7;">Starter or 10-Store Agency</span></td>
+                <td><strong style="font-family:var(--mono); font-size:14px;">$2,450 – $3,450 / yr</strong><br/><span style="font-size:11px; color:#9ad3b7;">Standard: $4,900 – $6,900/yr</span></td>
+                <td><strong>$0 GMV tax · $0 token markup · Offline Ed25519</strong></td>
+                <td><strong>✓ 5/5 bitvector laws</strong></td>
+                <td><strong>✓ 0-import WASM + VPC</strong></td>
+                <td><strong>5 minutes</strong></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

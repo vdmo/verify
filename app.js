@@ -887,10 +887,31 @@ const TIER_CATALOG = {
 };
 
 let activeBilling = "monthly";
+let applyFounder50 = true;
 let activeCheckoutTier = "STARTER";
 let pendingSandboxCheckoutId = null;
 let lastIssuedKey = "";
 let pendingPdfTarget = { href: "", docName: "" };
+
+function refreshPricingDisplay() {
+  document.querySelectorAll("[data-price-tier]").forEach((el) => {
+    const tid = el.getAttribute("data-price-tier");
+    const spec = TIER_CATALOG[tid];
+    if (!spec) return;
+    const isOneTime = Boolean(spec.one_time);
+    const baseAmt = isOneTime ? spec.one_time : activeBilling === "annual" ? spec.annual : spec.monthly;
+    const finalAmt = applyFounder50 ? Math.round(baseAmt * 0.5) : baseAmt;
+    el.textContent = `$${finalAmt.toLocaleString()}`;
+    const strikeEl = document.querySelector(`[data-strike-tier="${tid}"]`);
+    if (strikeEl) {
+      strikeEl.textContent = `$${baseAmt.toLocaleString()}`;
+      strikeEl.style.display = applyFounder50 ? "inline" : "none";
+    }
+  });
+  document.querySelectorAll("[data-period-label]").forEach((el) => {
+    el.textContent = activeBilling === "annual" ? "/yr" : "/mo";
+  });
+}
 
 const PDF_UNLOCK_STORAGE_KEY = "only_pdf_unlocked_v1";
 
@@ -941,30 +962,34 @@ document.addEventListener("keydown", (e) => {
         data.stripe_mode === "live" ? "Stripe Live · MedusaJS" : "Stripe Sandbox · MedusaJS";
       pill.className = `tag ${data.stripe_mode === "live" ? "tag-sage" : "tag-sand"}`;
     }
+    const seatsEl = $("founder-seats-text");
+    if (seatsEl && data?.founding_campaign) {
+      const fc = data.founding_campaign;
+      seatsEl.textContent = `Early Adopter Founding Cohort — ${fc.seats_remaining} of ${fc.seats_total} Lifetime Seats Remaining`;
+    }
   } catch {
     // keep default pill
   }
 })();
 
-// 2. Monthly / Annual Billing Switch
+// 2. Monthly / Annual Billing Switch + Founding 50% Lifetime Toggle
 document.querySelectorAll("#billing-switch .billing-opt").forEach((btn) => {
   btn.addEventListener("click", () => {
     activeBilling = btn.getAttribute("data-billing") || "monthly";
     document.querySelectorAll("#billing-switch .billing-opt").forEach((b) => {
       b.classList.toggle("active", b === btn);
     });
-    document.querySelectorAll("[data-price-tier]").forEach((el) => {
-      const tid = el.getAttribute("data-price-tier");
-      const spec = TIER_CATALOG[tid];
-      if (!spec) return;
-      const amt = activeBilling === "annual" ? spec.annual : spec.monthly;
-      el.textContent = `$${amt.toLocaleString()}`;
-    });
-    document.querySelectorAll("[data-period-label]").forEach((el) => {
-      el.textContent = activeBilling === "annual" ? "/yr" : "/mo";
-    });
+    refreshPricingDisplay();
   });
 });
+
+if ($("founder50-toggle")) {
+  $("founder50-toggle").addEventListener("change", (e) => {
+    applyFounder50 = Boolean(e.target.checked);
+    refreshPricingDisplay();
+  });
+}
+refreshPricingDisplay();
 
 // 3. Stripe / Medusa Checkout Modal Flow
 function openCheckoutForTier(tierId) {
@@ -974,13 +999,18 @@ function openCheckoutForTier(tierId) {
   pendingSandboxCheckoutId = null;
 
   const isOneTime = Boolean(spec.one_time);
-  const amt = isOneTime ? spec.one_time : activeBilling === "annual" ? spec.annual : spec.monthly;
+  const baseAmt = isOneTime ? spec.one_time : activeBilling === "annual" ? spec.annual : spec.monthly;
+  const amt = applyFounder50 ? Math.round(baseAmt * 0.5) : baseAmt;
   const suffix = isOneTime ? "one-time" : activeBilling === "annual" ? "/ yr (2 mo free)" : "/ mo";
 
   $("co-title").textContent = `Purchase ${spec.name}`;
-  $("co-subtitle").textContent = "Creates a MedusaJS order & mints your offline Ed25519 license key immediately.";
+  $("co-subtitle").textContent = applyFounder50
+    ? "FOUNDER50 applied (50% off lifetime) · Creates MedusaJS order & mints your Ed25519 key."
+    : "Creates a MedusaJS order & mints your offline Ed25519 license key immediately.";
   $("co-tier-name").textContent = `ONLY WASM — ${spec.name}`;
-  $("co-price-display").textContent = `$${amt.toLocaleString()} ${suffix}`;
+  $("co-price-display").textContent = applyFounder50
+    ? `$${amt.toLocaleString()} ${suffix} (50% Off · was $${baseAmt.toLocaleString()})`
+    : `$${amt.toLocaleString()} ${suffix}`;
   $("co-tier-meta").textContent = spec.meta;
 
   // Prefill from saved PDF lead or license form if available
@@ -1042,6 +1072,7 @@ $("btn-co-start").addEventListener("click", async () => {
       body: JSON.stringify({
         tier: activeCheckoutTier,
         billing_cycle: spec?.one_time ? "one_time" : activeBilling,
+        promo_code: applyFounder50 ? "FOUNDER50" : undefined,
         name,
         company,
         email,
