@@ -23,11 +23,21 @@
         <span>ONLY</span>
       </a>
       <nav class="nav-links">
-        <a href="#verify">See It Live</a>
-        <a href="#solutions">Products</a>
-        <a href="#pricing">Pricing &amp; Compare</a>
-        <a href="#glossary">Terminology</a>
+        <a href="#verify">Live Demo</a>
+        <div class="nav-dd">
+          <button type="button" class="nav-dd-trigger">Products ▾</button>
+          <div class="nav-dd-menu">
+            <a class="nav-dd-item" href="./products/wasm-kernel.html"><strong>797-Byte WASM Kernel</strong><span>Pure formally proven math checkpoint (0 imports)</span></a>
+            <a class="nav-dd-item" href="./products/medusa.html"><strong>ONLY for MedusaJS v2</strong><span>Drop-in B2B governance, RFQ &amp; Admin UI</span></a>
+            <a class="nav-dd-item" href="./products/vendure.html"><strong>ONLY for Vendure v2 / v3</strong><span>Zero-sidecar wasmOnly OrderProcess plugin</span></a>
+            <a class="nav-dd-item" href="./products/widget.html"><strong>Embeddable Trust Widget</strong><span>2-line Shadow DOM SHA-256 badge for any site</span></a>
+            <div class="nav-dd-sep"></div>
+            <a class="nav-dd-item" href="./products/enterprise-pchi.html"><strong style="color:#c9b7ef;">Enterprise VPC + ProgressEntity PCHI</strong><span>Desired / Observed / Runtime state triple &amp; ERP drift</span></a>
+          </div>
+        </div>
+        <a href="#pricing">Pricing</a>
         <a href="#adopt">Install</a>
+        <a href="./insights.html">Briefs &amp; Insights</a>
       </nav>
       <div style="display:flex; gap:8px; align-items:center;">
         <button id="btn-open-portal" class="btn btn-sm btn-elevated" type="button">
@@ -370,167 +380,12 @@
     </div>
   </section>
 
-  <!-- 2. What We Solved -->
-  <section id="problem" class="band">
-    <div class="container">
-      <div class="band-head">
-        <div>
-          <div class="eyebrow">02 · What We Solved</div>
-          <h2>Why B2B Commerce &amp; Agencies Hit a Wall With AI</h2>
-          <p>
-            Teams want AI to automate repeat quoting, promotions, and catalog operations—yet CFOs, CISOs, and legal
-            counsel block deployment because paper contracts and prompt guardrails cannot prevent financial mistakes.
-          </p>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <span class="tag tag-clay" style="margin-bottom:10px;">Contract Liability Gap</span>
-          <h3>84% of Agency MSAs Hold Partners Liable for AI Breaches</h3>
-          <p>
-            59% of SaaS contracts now enforce AI clauses, yet only 2% cover AI output errors and only 1% name
-            unauthorized agent actions. 68% mandate 0-day data retention and prior consent before swapping models.
-          </p>
-        </div>
-        <div class="card">
-          <span class="tag tag-sand" style="margin-bottom:10px;">Revenue &amp; Margin Leakage</span>
-          <h3>ERP Shadow Drift &amp; Manual Email RFQs</h3>
-          <p>
-            60–70% of B2B orders still arrive as unstructured emails or CSV sheets. Meanwhile, silent price, tax, and
-            stock drift between SAP/NetSuite/Odoo and headless checkout creates costly month-end credit memos.
-          </p>
-        </div>
-        <div class="card">
-          <span class="tag tag-clay" style="margin-bottom:10px;">Agentic Security Exposure</span>
-          <h3>Customer Buying Bots &amp; Prompt-Injection Exploits</h3>
-          <p>
-            External procurement bots are beginning to request quotes automatically. Unprotected storefronts face
-            stackable coupon exploits, negative totals, and prompt-injected 95%-off orders.
-          </p>
-        </div>
-        <div class="card">
-          <span class="tag" style="margin-bottom:10px;">Regulatory Procurement Gates</span>
-          <h3>EU AI Act, ISO 42001 &amp; SOC 2 Demand Runtime Proof</h3>
-          <p>
-            Enterprise InfoSec no longer accepts static policy PDFs. Buyers require cryptographic proof of pinned
-            models, human sign-off, zero retention, and tamper-evident execution logs.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. Solutions -->
-  <section id="solutions" class="band band-smoke">
-    <div class="container">
-      <div class="band-head">
-        <div>
-          <div class="eyebrow">03 · The ONLY Solution</div>
-          <h2>One Verified Core. Five Enterprise B2B Capabilities.</h2>
-          <p>
-            Start with a 5-minute <code>npm install</code> powered by our 797-byte WASM kernel—no extra servers
-            required—and scale to our Rust <code>only-core</code> hyperscale engine when needed.
-          </p>
-        </div>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <span class="step-num">MODULE 01</span>
-          <h3>Messy Email / CSV RFQ → Draft Order</h3>
-          <p>Parses unstructured emails or spreadsheets into SKUs, Net-30/60 terms, and native Medusa/Vendure Draft Orders gated by CFO spend caps.</p>
-        </div>
-        <div class="card">
-          <span class="step-num">MODULE 02</span>
-          <h3>ERP Shadow-Drift Reconciler</h3>
-          <p>Compares SAP, NetSuite, Odoo, or Dynamics snapshots against storefront price, tax, and stock—locking drifted SKUs to <code>PENDING_RECONCILIATION</code>.</p>
-        </div>
-        <div class="card">
-          <span class="step-num">MODULE 03</span>
-          <h3>MCP / UCP Agentic B2B Endpoint</h3>
-          <p>Machine-readable JSON-RPC 2.0 endpoint (<code>/onlyos-mcp</code>) letting customer buying bots fetch tiers and submit RFQs safely.</p>
-        </div>
-        <div class="card">
-          <span class="step-num">MODULE 04</span>
-          <h3>Cross-Tool CFO Margin Firewall</h3>
-          <p>Enforces hard gross-margin floors, autonomous refund caps, and a global kill-switch across Zendesk, Intercom, and custom AI bots.</p>
-        </div>
-        <div class="card">
-          <span class="step-num">MODULE 05</span>
-          <h3>EU AI Act / ISO 42001 / SOC 2 Packet</h3>
-          <p>1-click SHA-256 signed Auditor Packet embedding <code>clever-trust-receipt/1</code>, 5-rule playbooks, and cryptographic CFO sign-offs.</p>
-        </div>
-        <div class="card">
-          <span class="step-num">LICENSING</span>
-          <h3>Offline Ed25519 WASM-Bound Keys</h3>
-          <p>100% air-gap friendly license verification (&lt; 0.1 ms, zero phone-home) cryptographically bound to the live WASM SHA-256 digest.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Plain-English Terminology Glossary -->
-  <section id="glossary" class="band">
-    <div class="container">
-      <div class="band-head">
-        <div>
-          <div class="eyebrow">04 · Plain-English Terminology</div>
-          <h2>Core Concepts Explained Without Jargon</h2>
-          <p>
-            Whether you are an engineering lead, agency partner, CFO, or InfoSec auditor, here is exactly what every
-            term in ONLY means in practice.
-          </p>
-        </div>
-      </div>
-
-      <div class="grid-3">
-        <div class="term-card">
-          <div class="term">Equilibrium Residual (R = 0.0)</div>
-          <div class="plain">An exact accounting balance check: <code>subtotal + tax == total + discount</code>. If even one cent is unaccounted for, <code>R &gt; 0</code> and the transaction is rejected.</div>
-        </div>
-        <div class="term-card">
-          <div class="term">Fail-Closed</div>
-          <div class="plain">If anything is uncertain—a dropped payment webhook, an unreachable gate, or a tampered total—the system pauses or denies instead of guessing or letting a bad order through.</div>
-        </div>
-        <div class="term-card">
-          <div class="term">Bitvector Formal Proof</div>
-          <div class="plain">Unlike unit tests that check 50 sample inputs, a bitvector prover mathematically verifies our rules across every possible 64-bit integer (<code>2<sup>64</sup></code> combinations).</div>
-        </div>
-        <div class="term-card">
-          <div class="term">Zero Ambient Authority (0 Imports)</div>
-          <div class="plain">Our 797-byte WASM binary imports zero host functions. It physically cannot make network requests, read files, or leak customer data—enforcing 0-day retention by construction.</div>
-        </div>
-        <div class="term-card">
-          <div class="term">ProgressEntity</div>
-          <div class="plain">A durable PostgreSQL state record that tracks every autonomous action step-by-step—from RFQ intake through Rust/WASM verification to CFO approval and SHA-256 filing.</div>
-        </div>
-        <div class="term-card">
-          <div class="term">PrimeSwarm</div>
-          <div class="plain">Specialized commerce agents (Pricing, B2B Procurement, ERP Reconciliation, Catalog) that propose actions—never touching live checkout until the deterministic gate signs off.</div>
-        </div>
-        <div class="term-card">
-          <div class="term">ERP Shadow Drift</div>
-          <div class="plain">Silent mismatches in price, tax rate, or inventory between an ERP (SAP, NetSuite, Odoo) and a storefront. ONLY locks drifted SKUs into <code>PENDING_RECONCILIATION</code>.</div>
-        </div>
-        <div class="term-card">
-          <div class="term">clever-trust-receipt/1</div>
-          <div class="plain">A signed JSON manifest linking the exact SHA-256 of the source code, compiler, 5 proven laws, and compiled 797-byte WASM binary—verified live at runtime.</div>
-        </div>
-        <div class="term-card">
-          <div class="term">Offline Ed25519 License</div>
-          <div class="plain">A cryptographically signed license key verified in &lt; 0.1 ms with zero phone-home servers, bound to the WASM SHA-256 hash—safe for air-gapped VPCs.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Transparent Pricing & Stripe WASM License Storefront -->
+  <!-- 2. Transparent Pricing & Stripe WASM License Storefront -->
   <section id="pricing" class="band">
     <div class="container">
       <div class="band-head">
         <div>
-          <div class="eyebrow">05 · Flat, Predictable WASM Licensing (MedusaJS + Stripe)</div>
+          <div class="eyebrow">02 · Choose Your Product &amp; Tier (MedusaJS + Stripe)</div>
           <h2>Choose Your 797-Byte WASM Tier</h2>
           <p>
             Start with an instant, zero-obligation 14-day pilot key issued online—or purchase a production license via
@@ -730,16 +585,18 @@
         </div>
       </div>
 
-      <!-- Full Tier-by-Tier Comparison Matrix (Starting from 14-Day Pilot) -->
+      <!-- Clean 2-Tab Comparison Drawer (Tier Features | What Other Options Cost) -->
       <div style="margin-top:34px;">
-        <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:10px;">
-          <div>
-            <div class="eyebrow">Exact Feature Comparison · Starting From 14-Day Trial</div>
-            <h3 style="font-size:21px; font-weight:500; color:#f4f5f8;">What You Get in Every Tier</h3>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+          <div class="cmp-tabs" id="cmp-tabs">
+            <button type="button" class="cmp-tab active" data-cmp-tab="tiers">What You Get in Every Tier</button>
+            <button type="button" class="cmp-tab" data-cmp-tab="tco">What Other Options Cost (ROI)</button>
           </div>
           <a class="product-details-link" href="./products/enterprise-pchi.html">Why Enterprise upgrades to ProgressEntity + PCHI →</a>
         </div>
-        <div class="cmp-wrap">
+
+        <div class="cmp-panel active" data-cmp-panel="tiers">
+        <div class="cmp-wrap" style="margin-top:14px;">
           <table class="cmp-table">
             <thead>
               <tr>
@@ -838,18 +695,11 @@
             </tbody>
           </table>
         </div>
-      </div>
-
-      <!-- What Other Options Cost (TCO & Risk Comparison Table) -->
-      <div style="margin-top:34px;">
-        <div>
-          <div class="eyebrow">Total Cost &amp; Risk Reality Check</div>
-          <h3 style="font-size:21px; font-weight:500; color:#f4f5f8;">What Other Options Actually Cost Your Team</h3>
-          <p style="font-size:13.5px; color:var(--ink-secondary); margin-top:4px; max-width:740px;">
-            Before evaluating license pricing, compare ONLY against building deterministic guardrails in-house, paying enterprise SaaS GMV taxes, hiring compliance consultants, or absorbing a single AI pricing exploit.
-          </p>
         </div>
-        <div class="cmp-wrap">
+
+        <!-- TAB 2: What Other Options Cost (TCO & Risk Comparison Table) -->
+        <div class="cmp-panel" data-cmp-panel="tco">
+        <div class="cmp-wrap" style="margin-top:14px;">
           <table class="cmp-table">
             <thead>
               <tr>
@@ -914,7 +764,7 @@
     <div class="container">
       <div class="band-head">
         <div>
-          <div class="eyebrow">06 · Adopt &amp; Install in 5 Minutes</div>
+          <div class="eyebrow">03 · Adopt &amp; Install in 5 Minutes</div>
           <h2>Clear Step-by-Step Adoption Guide</h2>
           <p>
             Pick your stack below. Need instructions translated into another language or adapted to your exact codebase?
@@ -1160,6 +1010,21 @@
           <span class="tag">&lt;onlyos-gate-widget mode="badge"&gt;</span>
         </div>
         <onlyos-gate-widget mode="badge"></onlyos-gate-widget>
+      </div>
+      <!-- Compact Editorial Bridge to Briefs & Insights Page -->
+      <div class="card" style="margin-top:18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:4px;">Research, Capabilities &amp; Plain-English Reference</div>
+          <strong style="font-size:15px; color:#f4f5f8;">Need the deep dive for your CFO, Legal, or InfoSec team?</strong>
+          <p style="font-size:12.5px; color:var(--ink-secondary); margin-top:2px;">
+            Read our full breakdown of the 84% agency MSA liability gap, five enterprise capabilities, plain-English glossary, and shareable PDF briefs.
+          </p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn btn-sm btn-elevated" href="./insights.html?tab=problem">What We Solved →</a>
+          <a class="btn btn-sm btn-elevated" href="./insights.html?tab=capabilities">5 Capabilities →</a>
+          <a class="btn btn-sm btn-elevated" href="./insights.html?tab=glossary">Glossary →</a>
+        </div>
       </div>
     </div>
   </section>

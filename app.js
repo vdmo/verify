@@ -1152,7 +1152,30 @@ document.addEventListener("keydown", (e) => {
   }
 })();
 
-// 2. Monthly / Annual Billing Switch + Founding 50% Lifetime Toggle
+// 2. Comparison Tabs (Tier Matrix vs What Other Options Cost) & Mobile Nav Dropdown
+document.querySelectorAll("#cmp-tabs .cmp-tab").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const key = btn.getAttribute("data-cmp-tab");
+    document.querySelectorAll("#cmp-tabs .cmp-tab").forEach((b) =>
+      b.classList.toggle("active", b === btn)
+    );
+    document.querySelectorAll("[data-cmp-panel]").forEach((p) =>
+      p.classList.toggle("active", p.getAttribute("data-cmp-panel") === key)
+    );
+  });
+});
+
+document.querySelectorAll(".nav-dd-trigger").forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    btn.closest(".nav-dd")?.classList.toggle("open");
+  });
+});
+document.addEventListener("click", () => {
+  document.querySelectorAll(".nav-dd.open").forEach((d) => d.classList.remove("open"));
+});
+
+// 2b. Monthly / Annual Billing Switch + Founding 50% Lifetime Toggle
 document.querySelectorAll("#billing-switch .billing-opt").forEach((btn) => {
   btn.addEventListener("click", () => {
     activeBilling = btn.getAttribute("data-billing") || "monthly";

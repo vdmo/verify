@@ -263,6 +263,15 @@ function openProductCheckout(tierId) {
 
 export function initProductPage() {
   injectModals();
+  document.querySelectorAll(".nav-dd-trigger").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      btn.closest(".nav-dd")?.classList.toggle("open");
+    });
+  });
+  document.addEventListener("click", () => {
+    document.querySelectorAll(".nav-dd.open").forEach((d) => d.classList.remove("open"));
+  });
   document.querySelectorAll("[data-p-billing]").forEach((b) =>
     b.addEventListener("click", () => {
       billing = b.getAttribute("data-p-billing");
