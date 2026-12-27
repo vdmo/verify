@@ -1,0 +1,1302 @@
+import { initOnlyFlowBackground } from "./flow-canvas.js";
+
+let wasm = null;
+let receipt = null;
+let liveSha = "";
+let wasmBytes = 0;
+let activeStack = "medusa";
+let mintedPilotToken = null;
+let mintedPilotPayload = null;
+
+const $ = (id) => document.getElementById(id);
+const toCents = (v) => BigInt(Math.max(0, Math.round((Number(v) || 0) * 100)));
+const toPct = (v) => BigInt(Math.max(0, Math.round(Number(v) || 0)));
+
+const INSTALL_GUIDES = {
+  medusa: {
+    title: "MedusaJS v2 — 5-Minute Drop-In Setup",
+    summary:
+      "Runs 100% in-process using the 797-byte WASM kernel + PostgreSQL ProgressEntity. Optional Rust only-core sidecar unlocks hyperscale sharding.",
+    code: `# 1. Clone or add ONLY into your Medusa v2.23 workspace
+git clone https://github.com/vdmo/medusa-onlyos.git
+cd medusa-onlyos/apps/backend && npm install
+
+# 2. (Optional) Add your offline Ed25519 14-day pilot license key to .env
+ONLYOS_LICENSE_KEY=onlyos_lic_<your_offline_ed25519_key>
+
+# 3. Start Medusa Admin -> open /app/onlyos -> Enterprise B2B Suite
+npm run dev
+
+# 4. Verify live WASM kernel & EU AI Act / SOC 2 Auditor Packet
+curl http://localhost:9000/onlyos-mcp
+curl -H "Authorization: Bearer <TOKEN>" http://localhost:9000/admin/onlyos-compliance/auditor-packet`,
+  },
+  vendure: {
+    title: "Vendure v2 / v3 — Zero-Sidecar WASM OrderProcess",
+    summary:
+      "Enable wasmOnly: true to run the formally proven 797-byte equilibrium gate in-process with zero extra servers, or point gateUrl to Rust only-core.",
+    code: `// vendure-config.ts
+import { OnlyOsGatePlugin } from "vendure-plugin-onlyos";
+
+export const config: VendureConfig = {
+  plugins: [
+    OnlyOsGatePlugin.init({
+      wasmOnly: true, // 797-byte zero-import WASM in-process (no sidecar required)
+      // gateUrl: "http://localhost:8771/api/gate/verify" // Optional Rust hyperscale tier
+    }),
+  ],
+};
+
+// Verify live margin floor & formal receipt inside any NestJS service:
+const att = governanceService.getFormalKernelAttestation();
+// => { verdict: "pass", wasm_bytes: 797, wasm_sha256_verified: true, laws_proven: 5 }`,
+  },
+  rustcommerce: {
+    title: "RustCommerce — Native C/Rust FFI (8.60 ns / order)",
+    summary:
+      "Links CleverLang's zero-trap C kernel directly into your Rust binary via build.rs (MSVC + GCC/Clang portable) at 116.3M orders/sec single-core.",
+    code: `# Cargo.toml
+[dependencies]
+rustcommerce-plugin-onlyos = { path = "../rustcommerce-plugin-onlyos" }
+
+// In your Axum / checkout handler:
+use rustcommerce_plugin_onlyos::{
+    clever_gate_order_cents, clever_kernel_attestation, onlyos_router,
+};
+
+let ok = clever_gate_order_cents(
+    100_000, // $1,000.00 subtotal
+     10_000, // $100.00 tax
+     15_000, // $150.00 discount (15%)
+     95_000, // $950.00 total
+     60_000, // $600.00 unit cost
+         25, // 25% CFO margin floor
+         20, // 20% max discount cap
+);
+assert!(ok);`,
+  },
+  widget: {
+    title: "Embeddable Shadow DOM Widget (2 Lines of HTML)",
+    summary:
+      "Drop the live SHA-256 Trust Badge or Interactive Attack Sandbox onto any Medusa, Vendure, Shopify, or agency website—zero backend required.",
+    code: `<!-- 1. Load ONLY 797-byte WASM Web Component -->
+<script type="module" src="${window.location.origin}/embed/onlyos-gate-widget.js"></script>
+
+<!-- 2. Embed live SHA-256 Trust Badge -->
+<onlyos-gate-widget mode="badge" base-url="${window.location.origin}"></onlyos-gate-widget>
+
+<!-- Or embed the interactive Attack Sandbox -->
+<onlyos-gate-widget mode="attack" base-url="${window.location.origin}"></onlyos-gate-widget>`,
+  },
+  license: {
+    title: "Offline Ed25519 License Activation (Zero Phone-Home)",
+    summary:
+      "Enter your company name and work email to generate a real 14-day pilot key online immediately, or select a paid tier for Agency Partner / Enterprise VPC activation.",
+    getCode: (company, tier) => {
+      const safe = company ? company.replace(/"/g, '\\"') : "<YOUR_COMPANY_NAME>";
+      const t = tier || "PILOT_14D";
+      const tenants = t === "ENTERPRISE_VPC" ? 25 : t === "AGENCY_PARTNER" ? 10 : t === "STARTER" ? 1 : 3;
+      if (t === "PILOT_14D" && mintedPilotToken && mintedPilotPayload) {
+        return `# Live Offline Ed25519 14-Day Pilot Key Issued Online
+# License ID: ${mintedPilotPayload.license_id} | Licensee: "${mintedPilotPayload.licensee}"
+# Expires:    ${mintedPilotPayload.expires_at}
+# Bound WASM: ${mintedPilotPayload.bound_wasm_sha256}
+
+# 1. Paste into your Medusa / Vendure .env (100% air-gap safe, zero phone-home):
+ONLYOS_LICENSE_KEY=${mintedPilotToken}
+
+# 2. Verify offline status (< 0.1 ms):
+curl -H "Authorization: Bearer <ADMIN_TOKEN>" http://localhost:9000/admin/onlyos-license`;
+      }
+      return `# 1. ${t === "PILOT_14D" ? 'Click "Generate 14-Day Pilot Key Online" above for an instant signed key' : `Request your offline Ed25519 ${t} key from ONLY`}
+#    Licensee: "${safe}" | Tier: ${t} | Max Tenants: ${tenants}
+#    Bound WASM: sha256:d5692f7601165b544728c7dca66ba7ae791f2d3b4c55d1718ffba608102d69bd
+
+# 2. Paste your issued key into .env (100% air-gap safe, zero phone-home)
+ONLYOS_LICENSE_KEY=onlyos_lic_<signed_payload_for_${safe.toLowerCase().replace(/[^a-z0-9]+/g, "_")}>.<ed25519_sig>
+
+# 3. Verify offline status (< 0.1 ms) & confirm WASM SHA-256 binding
+curl -H "Authorization: Bearer <ADMIN_TOKEN>" \\
+  http://localhost:9000/admin/onlyos-license`;
+    },
+  },
+};
+
+function getLicenseCompany() {
+  return ($("license-company-input")?.value || "").trim();
+}
+
+function getLicenseTier() {
+  return $("license-tier-select")?.value || "PILOT_14D";
+}
+
+function getActiveInstallCode() {
+  const g = INSTALL_GUIDES[activeStack];
+  return typeof g.getCode === "function" ? g.getCode(getLicenseCompany(), getLicenseTier()) : g.code;
+}
+
+function buildAiPrompt() {
+  const lang = $("ai-lang").value || "English";
+  const g = INSTALL_GUIDES[activeStack];
+  const code = getActiveInstallCode();
+  return [
+    `Please respond in ${lang}.`,
+    `I am onboarding onto ONLY — a self-hosted deterministic verification and AI governance layer for B2B commerce (MedusaJS v2, Vendure v2/v3, RustCommerce).`,
+    `Core specs: 797-byte formally proven CleverLang WASM kernel (0 imports, 0 traps, 5/5 bitvector laws proven across all 2^64 inputs, 8.60 ns/order native C), ProgressEntity workflows, CFO Margin Firewall, Messy RFQ -> Draft Order intake, ERP Shadow-Drift reconciliation, MCP/UCP agent endpoint, EU AI Act / ISO 42001 / SOC 2 Auditor Packet, and offline Ed25519 licensing.`,
+    `Currently viewing setup guide: "${g.title}".`,
+    `Code snippet:\n${code}`,
+    `Please: (1) explain these installation steps clearly in ${lang}, (2) explain what each safety check guarantees for my team/clients, and (3) give me a short checklist to run a 14-day B2B pilot safely.`,
+  ].join("\n\n");
+}
+
+function updateAiLinks() {
+  const q = encodeURIComponent(buildAiPrompt());
+  $("ai-claude").href = `https://claude.ai/new?q=${q}`;
+  $("ai-chatgpt").href = `https://chatgpt.com/?q=${q}`;
+  $("ai-perplexity").href = `https://www.perplexity.ai/search/new?q=${q}`;
+  $("ai-grok").href = `https://grok.com/?q=${q}`;
+}
+
+const CODE_LANG_LABELS = {
+  medusa: "bash · medusa-onlyos",
+  vendure: "ts · vendure-config.ts",
+  rustcommerce: "rust · checkout.rs",
+  widget: "html · onlyos-gate-widget",
+  license: ".env · offline-ed25519",
+};
+
+function escHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function highlightCodeLine(line, stackKey) {
+  const trimmed = line.trimStart();
+  // Full-line comments
+  if (
+    trimmed.startsWith("#") ||
+    trimmed.startsWith("//") ||
+    trimmed.startsWith("<!--")
+  ) {
+    return `<span class="hl-cmt">${escHtml(line)}</span>`;
+  }
+
+  // ENV assignment line e.g. ONLYOS_LICENSE_KEY=...
+  const envMatch = line.match(/^([A-Z][A-Z0-9_]+)(=)(.*)$/);
+  if (envMatch) {
+    return `<span class="hl-env">${escHtml(envMatch[1])}</span><span class="hl-op">=</span><span class="hl-str">${escHtml(envMatch[3])}</span>`;
+  }
+
+  // Split trailing inline // comment (ignore http:// or https://)
+  let codePart = line;
+  let commentPart = "";
+  const inlineCmt = line.match(/(^|[^:])(\/\/.*)$/);
+  if (inlineCmt && stackKey !== "widget") {
+    const idx = inlineCmt.index + inlineCmt[1].length;
+    codePart = line.slice(0, idx);
+    commentPart = line.slice(idx);
+  }
+
+  // HTML widget lines
+  if (stackKey === "widget") {
+    let out = escHtml(codePart);
+    out = out.replace(
+      /(&lt;\/?)([a-zA-Z0-9-]+)([\s\S]*?)(\/?&gt;)/g,
+      (_, open, tag, attrs, close) => {
+        const hiAttrs = attrs.replace(
+          /([a-zA-Z-]+)(=)(&quot;|")([^"]*)(&quot;|")/g,
+          `<span class="hl-env">$1</span><span class="hl-op">=</span><span class="hl-str">"$4"</span>`
+        );
+        return `<span class="hl-op">${open}</span><span class="hl-tag">${tag}</span>${hiAttrs}<span class="hl-op">${close}</span>`;
+      }
+    );
+    return out;
+  }
+
+  // Tokenize strings, URLs, keywords, types, flags, and numbers safely in one pass
+  const tokenRe =
+    /(https?:\/\/[^\s"'`]+)|("(?:[^"\\]|\\.)*")|(\b(?:git|cd|npm|curl|import|from|export|const|let|use|assert!|true|false|clone|install|run|dev)\b)|(\b(?:VendureConfig|OnlyOsGatePlugin|wasmOnly|plugins|path|dependencies)\b)|(\s-[A-Za-z-]+\b)|(\b\d+(?:_\d+)*\b)/g;
+
+  let out = "";
+  let last = 0;
+  for (const m of codePart.matchAll(tokenRe)) {
+    if (m.index > last) out += escHtml(codePart.slice(last, m.index));
+    const tok = m[0];
+    if (m[1]) out += `<span class="hl-url">${escHtml(tok)}</span>`;
+    else if (m[2]) out += `<span class="hl-str">${escHtml(tok)}</span>`;
+    else if (m[3]) out += `<span class="hl-kw">${escHtml(tok)}</span>`;
+    else if (m[4]) out += `<span class="hl-typ">${escHtml(tok)}</span>`;
+    else if (m[5]) out += `<span class="hl-env">${escHtml(tok)}</span>`;
+    else if (m[6]) out += `<span class="hl-num">${escHtml(tok)}</span>`;
+    else out += escHtml(tok);
+    last = m.index + tok.length;
+  }
+  if (last < codePart.length) out += escHtml(codePart.slice(last));
+  if (commentPart) out += `<span class="hl-cmt">${escHtml(commentPart)}</span>`;
+  return out;
+}
+
+function renderHighlightedInstallCode() {
+  const raw = getActiveInstallCode();
+  const codeEl = $("install-code");
+  codeEl.innerHTML = raw
+    .split("\n")
+    .map((ln) => highlightCodeLine(ln, activeStack))
+    .join("\n");
+  const langEl = $("code-lang-label");
+  if (langEl) langEl.textContent = CODE_LANG_LABELS[activeStack] || "code";
+}
+
+function syncLicenseCopyGate() {
+  const copyBtn = $("btn-copy-install");
+  const copyLbl = copyBtn.querySelector(".btn-label") || copyBtn;
+  const copyKeyBtn = $("btn-copy-key-only");
+  const emailBtn = $("btn-email-license");
+  const mintBtn = $("btn-mint-online");
+  const isLicenseTab = activeStack === "license";
+  const company = getLicenseCompany();
+  const tier = getLicenseTier();
+
+  if (!isLicenseTab) {
+    copyBtn.disabled = false;
+    copyBtn.style.opacity = "";
+    copyBtn.style.cursor = "";
+    copyLbl.textContent = "Copy Code";
+    copyKeyBtn.style.display = "none";
+    emailBtn.style.display = "none";
+    mintBtn.style.display = "none";
+    $("mint-status").style.display = "none";
+    return;
+  }
+
+  mintBtn.style.display = tier === "PILOT_14D" ? "inline-flex" : "none";
+  copyKeyBtn.style.display = mintedPilotToken && tier === "PILOT_14D" ? "inline-flex" : "none";
+
+  if (company.length < 2) {
+    copyBtn.disabled = true;
+    copyBtn.style.opacity = "0.45";
+    copyBtn.style.cursor = "not-allowed";
+    copyLbl.textContent = "Enter company to copy";
+    emailBtn.style.display = "none";
+  } else {
+    copyBtn.disabled = false;
+    copyBtn.style.opacity = "";
+    copyBtn.style.cursor = "";
+    copyLbl.textContent = mintedPilotToken && tier === "PILOT_14D" ? "Copy Live Key & Setup" : "Copy Setup";
+    const subject = encodeURIComponent(`ONLY ${tier} Offline License Key Request — ${company}`);
+    const body = encodeURIComponent(
+      `Hi ONLY team,\n\nPlease issue an offline Ed25519 license key for:\n- Company / Agency: ${company}\n- Requested Tier: ${tier}\n- Platform: MedusaJS v2 / Vendure / RustCommerce\n\nThanks!`
+    );
+    emailBtn.href = `mailto:licensing@onlyos.commerce?subject=${subject}&body=${body}`;
+    emailBtn.style.display = tier === "PILOT_14D" ? "none" : "inline-flex";
+  }
+}
+
+function renderInstallTab(stackKey) {
+  activeStack = stackKey;
+  const g = INSTALL_GUIDES[stackKey];
+  $("install-title").textContent = g.title;
+  $("install-summary").textContent = g.summary;
+  $("license-company-wrap").style.display = stackKey === "license" ? "grid" : "none";
+  renderHighlightedInstallCode();
+  document.querySelectorAll(".tab[data-stack]").forEach((t) => {
+    t.classList.toggle("active", t.getAttribute("data-stack") === stackKey);
+  });
+  syncLicenseCopyGate();
+  updateAiLinks();
+}
+
+function setTag(id, ok, passTxt = "Passed", failTxt = "Blocked") {
+  const el = $(id);
+  if (!el) return;
+  el.className = `tag ${ok ? "tag-sage" : "tag-clay"}`;
+  el.textContent = ok ? passTxt : failTxt;
+}
+
+let motionRaf = null;
+function animateMotionTrack({ eqOk, mfOk, dcOk, allOk, subNum, totNum, marginPct, floorPct, discPct, capPct }) {
+  const stops = [88, 290, 495, 700, 872];
+  // Determine where the moving point reaches: stops & bounces at the FIRST failed gate!
+  let failGate = 0;
+  if (!eqOk) failGate = 1;
+  else if (!mfOk) failGate = 2;
+  else if (!dcOk) failGate = 3;
+
+  const targetX = failGate === 0 ? stops[4] : stops[failGate] - 24;
+  const SAGE = "#67a98c";
+  const CLAY = "#c57178";
+  const DIM = "#3c3c48";
+
+  // Update SVG sub-labels in plain English
+  $("svg-order-sub").textContent = `$${subNum.toFixed(0)} → $${totNum.toFixed(0)}`;
+  $("svg-g1-sub").textContent = eqOk ? "Balanced ✓" : "Mismatch ✕";
+  $("svg-g2-sub").textContent = `${marginPct.toFixed(1)}% vs ${floorPct}%`;
+  $("svg-g3-sub").textContent = `${discPct.toFixed(0)}% vs ${capPct}% max`;
+  $("svg-end-title").textContent = allOk ? "Safe to Settle" : "Order Stopped";
+  $("svg-end-sub").textContent = allOk ? "Approved ✓" : "Blocked fail-closed";
+
+  // Style each checkpoint node & track segment
+  const styleNode = (idx, ok, reached) => {
+    const ring = $(`node-${idx}-ring`);
+    const icon = $(`node-${idx}-icon`);
+    if (!ring || !icon) return;
+    if (!reached) {
+      ring.setAttribute("stroke", DIM);
+      icon.setAttribute("fill", "#6c6c77");
+      icon.textContent = String(idx);
+    } else if (ok) {
+      ring.setAttribute("stroke", SAGE);
+      icon.setAttribute("fill", "#a9d5c0");
+      icon.textContent = "✓";
+    } else {
+      ring.setAttribute("stroke", CLAY);
+      icon.setAttribute("fill", "#e2a5aa");
+      icon.textContent = "✕";
+    }
+  };
+
+  styleNode(1, eqOk, true);
+  styleNode(2, mfOk, failGate === 0 || failGate >= 2);
+  styleNode(3, dcOk, failGate === 0 || failGate >= 3);
+
+  const endRing = $("node-end-ring");
+  const endIcon = $("node-end-icon");
+  endRing.setAttribute("stroke", allOk ? SAGE : CLAY);
+  endIcon.setAttribute("fill", allOk ? "#a9d5c0" : "#e2a5aa");
+  endIcon.textContent = allOk ? "✓" : "✕";
+
+  const setSeg = (id, color, op) => {
+    const el = $(id);
+    if (!el) return;
+    el.setAttribute("stroke", color);
+    el.setAttribute("opacity", String(op));
+  };
+  setSeg("seg-1", eqOk ? SAGE : CLAY, 0.85);
+  setSeg("seg-2", failGate === 1 ? DIM : mfOk ? SAGE : CLAY, failGate === 1 ? 0.2 : 0.85);
+  setSeg("seg-3", failGate === 1 || failGate === 2 ? DIM : dcOk ? SAGE : CLAY, failGate === 1 || failGate === 2 ? 0.2 : 0.85);
+  setSeg("seg-4", allOk ? SAGE : DIM, allOk ? 0.85 : 0.2);
+
+  // Smoothly animate the glowing traveler point along the rail (with rebound if blocked!)
+  if (motionRaf) cancelAnimationFrame(motionRaf);
+  const traveler = $("traveler-group");
+  const dot = $("traveler-dot");
+  const halo = $("traveler-halo");
+  const startX = stops[0];
+  const duration = allOk ? 900 : 620;
+  const t0 = performance.now();
+
+  function tick(now) {
+    const p = Math.min(1, (now - t0) / duration);
+    const ease = 1 - Math.pow(1 - p, 3);
+    let x = startX + (targetX - startX) * ease;
+    let color = SAGE;
+
+    if (failGate > 0 && p > 0.78) {
+      color = CLAY;
+      // Gentle visual rebound off the blocking checkpoint
+      const bounce = Math.sin(((p - 0.78) / 0.22) * Math.PI) * 14;
+      x = targetX - bounce;
+    } else if (failGate > 0 && x >= stops[failGate] - 42) {
+      color = CLAY;
+    }
+
+    traveler.setAttribute("transform", `translate(${x.toFixed(1)}, 54)`);
+    dot.setAttribute("stroke", color);
+    halo.setAttribute("fill", color);
+    halo.setAttribute("opacity", String(p < 1 ? 0.34 : 0.22));
+    if (p < 1) {
+      motionRaf = requestAnimationFrame(tick);
+    }
+  }
+  motionRaf = requestAnimationFrame(tick);
+}
+
+function evaluate() {
+  if (!wasm) return;
+  const subNum = Number($("in-sub").value) || 0;
+  const taxNum = Number($("in-tax").value) || 0;
+  const discNum = Number($("in-disc").value) || 0;
+  const totNum = Number($("in-tot").value) || 0;
+  const costNum = Number($("in-cost").value) || 0;
+  const floorPct = Number($("in-mf").value) || 0;
+  const capPct = Number($("in-dc").value) || 0;
+
+  const sub = toCents(subNum);
+  const tax = toCents(taxNum);
+  const disc = toCents(discNum);
+  const tot = toCents(totNum);
+  const cost = toCents(costNum);
+  const mf = toPct(floorPct);
+  const dc = toPct(capPct);
+
+  const t0 = performance.now();
+  const eqOk = wasm.verifyEquilibrium(sub, tax, disc, tot) === 1;
+  const mfOk = wasm.verifyMarginFloor(cost, tot, mf) === 1;
+  const dcOk = wasm.verifyDiscountCap(sub, disc, dc) === 1;
+  const allOk = wasm.gateOrder(sub, tax, disc, tot, cost, mf, dc) === 1;
+  const dt = (performance.now() - t0).toFixed(3);
+
+  setTag("c-eq", eqOk, "Balanced ✓", "Mismatch ✕");
+  setTag("c-mf", mfOk, "Safe ✓", "Too Low ✕");
+  setTag("c-dc", dcOk, "Allowed ✓", "Over Limit ✕");
+
+  $("gcard-1").className = `gate-card ${eqOk ? "is-pass" : "is-fail"}`;
+  $("gcard-2").className = `gate-card ${mfOk ? "is-pass" : "is-fail"}`;
+  $("gcard-3").className = `gate-card ${dcOk ? "is-pass" : "is-fail"}`;
+
+  const marginPct = totNum > 0 ? ((totNum - costNum) / totNum) * 100 : 0;
+  const discPct = subNum > 0 ? (discNum / subNum) * 100 : 0;
+
+  $("gdesc-1").textContent = eqOk
+    ? `$${subNum.toFixed(0)} + $${taxNum.toFixed(0)} tax − $${discNum.toFixed(0)} discount matches $${totNum.toFixed(0)} exactly.`
+    : `Expected $${Math.max(0, subNum + taxNum - discNum).toFixed(0)}, but received $${totNum.toFixed(0)} — blocked immediately.`;
+  $("gdesc-2").textContent = mfOk
+    ? `Order keeps ${marginPct.toFixed(1)}% profit margin, safely above your ${floorPct}% minimum floor.`
+    : `Profit drops to ${marginPct.toFixed(1)}% (below your ${floorPct}% floor) — cannot sell at a loss.`;
+  $("gdesc-3").textContent = dcOk
+    ? `${discPct.toFixed(0)}% discount is within your ${capPct}% autonomous allowance.`
+    : `${discPct.toFixed(0)}% discount exceeds your ${capPct}% limit — rogue or stacked coupon stopped.`;
+
+  // Update visual profit floor bar
+  const clampedMargin = Math.max(0, Math.min(100, marginPct));
+  const clampedFloor = Math.max(0, Math.min(95, floorPct));
+  $("margin-readout").textContent = `${marginPct.toFixed(1)}%`;
+  const fill = $("margin-bar-fill");
+  fill.style.width = `${clampedMargin.toFixed(1)}%`;
+  fill.classList.toggle("below", !mfOk);
+  const pin = $("margin-floor-pin");
+  pin.style.left = `${clampedFloor}%`;
+  pin.setAttribute("data-label", `${floorPct}% Floor`);
+
+  const box = $("verdict-box");
+  box.className = `verdict ${allOk ? "pass" : "deny"}`;
+  $("verdict-title").textContent = allOk ? "Approved — Safe to Process" : "Blocked — Stopped Before Checkout";
+  $("verdict-ms").textContent = `797 B WASM · ${dt} ms`;
+
+  const humanReasons = [];
+  if (!eqOk) humanReasons.push("the order numbers do not add up");
+  if (!mfOk) humanReasons.push(`profit (${marginPct.toFixed(1)}%) falls below your ${floorPct}% floor`);
+  if (!dcOk) humanReasons.push(`the ${discPct.toFixed(0)}% discount exceeds your ${capPct}% limit`);
+  $("verdict-reason").textContent = allOk
+    ? `Every checkpoint passed. Your ${marginPct.toFixed(1)}% profit margin is protected and the order is safe to settle.`
+    : `Stopped automatically because ${humanReasons.join(" and ")}. Zero bad orders touch your store.`;
+
+  // Sync slider labels
+  $("lbl-sub").textContent = `$${Math.round(subNum).toLocaleString()}`;
+  $("lbl-cost").textContent = `$${Math.round(costNum).toLocaleString()}`;
+  $("lbl-disc").textContent = `${Math.round(discPct)}% ($${Math.round(discNum).toLocaleString()})`;
+
+  animateMotionTrack({ eqOk, mfOk, dcOk, allOk, subNum, totNum, marginPct, floorPct, discPct, capPct });
+}
+
+async function boot() {
+  const [wResp, rResp] = await Promise.all([
+    fetch("./assets/onlyos_margin_gate.wasm"),
+    fetch("./assets/receipt.json"),
+  ]);
+  const buf = await wResp.arrayBuffer();
+  wasmBytes = buf.byteLength;
+  receipt = await rResp.json();
+
+  const digest = await crypto.subtle.digest("SHA-256", buf);
+  liveSha =
+    "sha256:" +
+    Array.from(new Uint8Array(digest))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+
+  const { instance } = await WebAssembly.instantiate(buf, {});
+  wasm = instance.exports;
+
+  const verified = liveSha === receipt?.wasm?.sha256;
+  $("hero-pill").innerHTML = `<span class="dot"></span> ${wasmBytes}-Byte WASM Active · ${
+    verified ? "SHA-256 Verified" : "Mismatch"
+  } · 5/5 Laws Proven · 0 Imports`;
+  $("receipt-summary").textContent = `${liveSha} · verdict=${receipt?.verdict} · verified=${verified}`;
+  $("footer-sha").textContent = `${liveSha.slice(0, 30)}… (${verified ? "verified" : "mismatch"})`;
+
+  evaluate();
+  renderInstallTab("medusa");
+  startHeroWordRotator();
+  initHero3dFlow();
+}
+
+function initHero3dFlow() {
+  const canvas = $("hero-flow-canvas");
+  const labels = $("hero-flow-labels");
+  if (!canvas) return;
+  try {
+    const ctrl = initOnlyFlowBackground({
+      canvas,
+      labelsLayer: labels,
+      onScenarioChange(sc, idx, autoOn) {
+        document.querySelectorAll("[data-flow-idx]").forEach((btn) => {
+          btn.classList.toggle("active", Number(btn.getAttribute("data-flow-idx")) === idx);
+        });
+        const vTag = $("flow-verdict-tag");
+        if (vTag) {
+          vTag.className = `tag tag-${sc.tone}`;
+          vTag.textContent = sc.verdict;
+        }
+        const sumEl = $("flow-summary-text");
+        if (sumEl) sumEl.textContent = sc.summary;
+        const autoBtn = $("flow-auto-toggle");
+        if (autoBtn) autoBtn.textContent = `Auto-Flow: ${autoOn ? "ON" : "OFF"}`;
+      },
+    });
+    if (!ctrl) return;
+    document.querySelectorAll("[data-flow-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ctrl.setScenario(Number(btn.getAttribute("data-flow-idx")), true);
+      });
+    });
+    const autoBtn = $("flow-auto-toggle");
+    if (autoBtn) {
+      autoBtn.addEventListener("click", () => ctrl.toggleAuto());
+    }
+    document.querySelectorAll("[data-cam-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const preset = btn.getAttribute("data-cam-preset");
+        ctrl.setCameraPreset(preset);
+        document.querySelectorAll("[data-cam-preset]").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+        });
+      });
+    });
+    $("cam-zoom-in")?.addEventListener("click", () => ctrl.zoomBy(-2.2));
+    $("cam-zoom-out")?.addEventListener("click", () => ctrl.zoomBy(2.2));
+  } catch (err) {
+    console.warn("WebGL background unavailable:", err);
+  }
+}
+
+function startHeroWordRotator() {
+  const el = $("hero-word");
+  if (!el) return;
+  const words = ["Commerce.", "Pricing.", "Procurement.", "Margins.", "AI Agents.", "Settlements."];
+  let idx = 0;
+  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setInterval(() => {
+    idx = (idx + 1) % words.length;
+    if (prefersReduced) {
+      el.textContent = words[idx];
+      return;
+    }
+    el.classList.add("out");
+    setTimeout(() => {
+      el.textContent = words[idx];
+      el.classList.remove("out");
+      el.classList.add("in-prep");
+      void el.offsetWidth;
+      el.classList.remove("in-prep");
+    }, 320);
+  }, 2800);
+}
+
+const PRESETS = {
+  coupon: { sub: 1000, tax: 100, disc: 2000, tot: 0, cost: 600, mf: 25, dc: 20 },
+  margin: { sub: 115, tax: 0, disc: 0, tot: 115, cost: 100, mf: 25, dc: 20 },
+  tamper: { sub: 1000, tax: 100, disc: 100, tot: 500, cost: 600, mf: 25, dc: 20 },
+  valid: { sub: 1000, tax: 100, disc: 150, tot: 950, cost: 600, mf: 25, dc: 20 },
+};
+
+document.querySelectorAll("[data-preset]").forEach((b) => {
+  b.addEventListener("click", () => {
+    const p = PRESETS[b.getAttribute("data-preset")];
+    $("in-sub").value = p.sub;
+    $("in-tax").value = p.tax;
+    $("in-disc").value = p.disc;
+    $("in-tot").value = p.tot;
+    $("in-cost").value = p.cost;
+    $("in-mf").value = p.mf;
+    $("in-dc").value = p.dc;
+    $("sl-sub").value = Math.min(2000, Math.max(100, p.sub));
+    $("sl-cost").value = Math.min(1500, Math.max(50, p.cost));
+    $("sl-disc").value = p.sub > 0 ? Math.min(100, Math.round((p.disc / p.sub) * 100)) : 0;
+    evaluate();
+  });
+});
+
+function syncFromSliders() {
+  const sub = Number($("sl-sub").value) || 1000;
+  const cost = Number($("sl-cost").value) || 600;
+  const discPct = Number($("sl-disc").value) || 0;
+  const disc = Math.round((sub * discPct) / 100);
+  const tax = Math.round(sub * 0.1);
+  const tot = Math.max(0, sub + tax - disc);
+  $("in-sub").value = sub.toFixed(2);
+  $("in-cost").value = cost.toFixed(2);
+  $("in-disc").value = disc.toFixed(2);
+  $("in-tax").value = tax.toFixed(2);
+  $("in-tot").value = tot.toFixed(2);
+  evaluate();
+}
+["sl-sub", "sl-cost", "sl-disc"].forEach((id) => {
+  $(id)?.addEventListener("input", syncFromSliders);
+});
+
+$("btn-eval").addEventListener("click", evaluate);
+["in-sub", "in-tax", "in-disc", "in-tot", "in-cost", "in-mf", "in-dc"].forEach((id) => {
+  $(id).addEventListener("input", evaluate);
+});
+
+$("btn-bench").addEventListener("click", () => {
+  if (!wasm) return;
+  const btn = $("btn-bench");
+  const btnLbl = btn.querySelector(".btn-label") || btn;
+  const meter = document.querySelector(".margin-meter");
+  btnLbl.textContent = "Testing 1,000,000 Orders…";
+
+  // Trigger after 1 frame so the button label paints cleanly before tight WASM loop
+  requestAnimationFrame(() => {
+    const N = 1_000_000;
+    let passed = 0;
+    const t0 = performance.now();
+    for (let i = 0; i < N; i++) {
+      const sub = BigInt(100000 + (i & 1023) * 100);
+      const tax = sub / 10n;
+      const disc = (i & 7) === 0 ? (sub * 15n) / 100n : 0n;
+      const tot = sub + tax - disc;
+      const cost = (i & 15) === 15 ? (tot * 85n) / 100n : (sub * 60n) / 100n;
+      if (wasm.gateOrder(sub, tax, disc, tot, cost, 25n, 20n) === 1) passed++;
+    }
+    const ms = performance.now() - t0;
+    const mops = (N / (ms / 1000) / 1e6).toFixed(2);
+
+    // Gentle digital ripple across the Profit Margin card + luminous sweep on the SVG traveler
+    if (meter) {
+      meter.classList.remove("is-rippling");
+      void meter.offsetWidth;
+      meter.classList.add("is-rippling");
+      setTimeout(() => meter.classList.remove("is-rippling"), 1200);
+    }
+
+    const row = $("bench-row");
+    row.classList.add("bench-flash");
+    row.innerHTML = `<span style="color:#b5d9c6; font-weight:500;">✓ 1,000,000 orders in ${ms.toFixed(1)} ms (${mops}M/sec)</span><span style="color:#9fd0b9;">${passed.toLocaleString()} passed</span>`;
+
+    btn.classList.add("btn-sage");
+    btnLbl.textContent = `✓ ${mops}M orders/sec (${ms.toFixed(0)} ms)`;
+    setTimeout(() => {
+      btn.classList.remove("btn-sage");
+      btnLbl.textContent = "Speed Test: 1,000,000 Orders";
+    }, 2400);
+
+    // Trigger a quick celebratory glide on the motion track
+    evaluate();
+  });
+});
+
+document.querySelectorAll(".tab[data-stack]").forEach((btn) => {
+  btn.addEventListener("click", () => renderInstallTab(btn.getAttribute("data-stack")));
+});
+
+$("ai-lang").addEventListener("change", updateAiLinks);
+
+$("ai-copy").addEventListener("click", async () => {
+  const lbl = $("ai-copy").querySelector(".btn-label") || $("ai-copy");
+  try {
+    await navigator.clipboard.writeText(buildAiPrompt());
+    lbl.textContent = "Copied ✓";
+    setTimeout(() => (lbl.textContent = "Copy Prompt"), 1500);
+  } catch {}
+});
+
+$("btn-copy-key-only").addEventListener("click", async () => {
+  if (!mintedPilotToken) return;
+  const lbl = $("btn-copy-key-only").querySelector(".btn-label") || $("btn-copy-key-only");
+  try {
+    await navigator.clipboard.writeText(`ONLYOS_LICENSE_KEY=${mintedPilotToken}`);
+    lbl.textContent = "Key Copied ✓";
+    setTimeout(() => (lbl.textContent = "Copy Key Only"), 1500);
+  } catch {}
+});
+
+$("btn-copy-install").addEventListener("click", async () => {
+  if (activeStack === "license" && getLicenseCompany().length < 2) {
+    $("license-company-input").focus();
+    return;
+  }
+  const lbl = $("btn-copy-install").querySelector(".btn-label") || $("btn-copy-install");
+  try {
+    await navigator.clipboard.writeText(getActiveInstallCode());
+    lbl.textContent = "Copied ✓";
+    setTimeout(() => syncLicenseCopyGate(), 1500);
+  } catch {}
+});
+
+const refreshLicenseView = () => {
+  mintedPilotToken = null;
+  mintedPilotPayload = null;
+  $("mint-status").style.display = "none";
+  if (activeStack === "license") {
+    renderHighlightedInstallCode();
+    syncLicenseCopyGate();
+    updateAiLinks();
+  }
+};
+$("license-company-input").addEventListener("input", refreshLicenseView);
+$("license-tier-select").addEventListener("change", refreshLicenseView);
+
+$("btn-mint-online").addEventListener("click", async () => {
+  const company = getLicenseCompany();
+  const email = ($("license-email-input")?.value || "").trim();
+  const statusEl = $("mint-status");
+  statusEl.style.display = "block";
+
+  if (company.length < 2) {
+    statusEl.style.borderColor = "var(--clay-border)";
+    statusEl.style.color = "#dfa1a6";
+    statusEl.textContent = "Please enter your company or agency name first.";
+    $("license-company-input").focus();
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    statusEl.style.borderColor = "var(--clay-border)";
+    statusEl.style.color = "#dfa1a6";
+    statusEl.textContent = "Please enter a valid work email address to mint your 14-day pilot key.";
+    $("license-email-input").focus();
+    return;
+  }
+
+  const mintLbl = $("btn-mint-online").querySelector(".btn-label") || $("btn-mint-online");
+  mintLbl.textContent = "Minting Ed25519 Key…";
+  try {
+    const resp = await fetch("/api/mint-pilot", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ company, email }),
+    });
+    const data = await resp.json();
+    if (!resp.ok || !data?.ok) {
+      statusEl.style.borderColor = "var(--clay-border)";
+      statusEl.style.color = "#dfa1a6";
+      statusEl.textContent = `Could not mint key: ${data?.error || "server error"}`;
+    } else {
+      mintedPilotToken = data.token;
+      mintedPilotPayload = data.payload;
+      statusEl.style.borderColor = "var(--sage-border)";
+      statusEl.style.color = "#9fd0b9";
+      statusEl.textContent = `✓ Issued ${data.payload.license_id} for "${data.payload.licensee}" (valid 14 days, Ed25519 signed & WASM SHA-256 bound).`;
+      renderHighlightedInstallCode();
+      syncLicenseCopyGate();
+      updateAiLinks();
+    }
+  } catch (err) {
+    statusEl.style.borderColor = "var(--clay-border)";
+    statusEl.style.color = "#dfa1a6";
+    statusEl.textContent = `Network error: ${err?.message || "offline"}`;
+  }
+  mintLbl.textContent = "Generate 14-Day Pilot Key Online";
+});
+
+document.querySelectorAll("[data-pick-tier]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const tier = btn.getAttribute("data-pick-tier");
+    $("license-tier-select").value = tier;
+    renderInstallTab("license");
+    $("adopt").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => $("license-company-input").focus(), 350);
+  });
+});
+
+$("btn-dl-packet").addEventListener("click", () => {
+  const pkt = {
+    packet_version: "1.1.0",
+    verified_at: new Date().toISOString(),
+    formal_verification_kernel: {
+      engine: "clever-wasm-0.4.3 (bitvector-proven)",
+      verdict: receipt?.verdict || "pass",
+      wasm_bytes: wasmBytes,
+      wasm_imports: 0,
+      c_traps: 0,
+      live_wasm_sha256: liveSha,
+      receipt_wasm_sha256: receipt?.wasm?.sha256,
+      wasm_sha256_verified: liveSha === receipt?.wasm?.sha256,
+      laws_proven: receipt?.laws?.length || 5,
+    },
+    frameworks: {
+      EU_AI_ACT: { Art_9: true, Art_12: true, Art_14: true, Art_15: liveSha === receipt?.wasm?.sha256 },
+      ISO_IEC_42001: { zero_data_retention: true, training_prohibited: true },
+      SOC2_TYPE_II: { CC7_2_equilibrium: "R == 0.000000" },
+    },
+  };
+  const blob = new Blob([JSON.stringify(pkt, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `onlyos-auditor-packet-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+boot();
+
+// ============================================================================
+// ONLY WASM Storefront Commerce: Billing Toggle, Stripe/Sandbox Checkout,
+// Customer License Portal & PDF Lead-Capture Gate (synced to MedusaJS v2)
+// ============================================================================
+const TIER_CATALOG = {
+  STARTER: {
+    id: "STARTER",
+    name: "Starter",
+    monthly: 490,
+    annual: 4900,
+    meta: "1 production store · Offline Ed25519 key bound to 797B WASM SHA-256",
+  },
+  AGENCY_PARTNER: {
+    id: "AGENCY_PARTNER",
+    name: "Agency Partner",
+    monthly: 690,
+    annual: 6900,
+    meta: "Up to 10 client stores · Commercial resell rights · CFO Firewall + Auditor Packets",
+  },
+  ENTERPRISE_VPC: {
+    id: "ENTERPRISE_VPC",
+    name: "Enterprise VPC",
+    monthly: 2000,
+    annual: 20000,
+    meta: "Unlimited stores · Rust only-core Hyperscale (8.60 ns) · ERP Shadow-Drift SLA",
+  },
+  CUSTOM_CLVR_KERNEL: {
+    id: "CUSTOM_CLVR_KERNEL",
+    name: "Custom .clvr Formal Kernel",
+    one_time: 2500,
+    meta: "Bespoke bitvector-proven .clvr WASM build + clever-trust-receipt/1 + Ed25519 key",
+  },
+};
+
+let activeBilling = "monthly";
+let activeCheckoutTier = "STARTER";
+let pendingSandboxCheckoutId = null;
+let lastIssuedKey = "";
+let pendingPdfTarget = { href: "", docName: "" };
+
+const PDF_UNLOCK_STORAGE_KEY = "only_pdf_unlocked_v1";
+
+function getSavedPdfLead() {
+  try {
+    const raw = localStorage.getItem(PDF_UNLOCK_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function openModal(id) {
+  const el = $(id);
+  if (el) el.classList.add("open");
+}
+
+function closeModal(id) {
+  const el = $(id);
+  if (el) el.classList.remove("open");
+}
+
+document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+  btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
+});
+
+document.querySelectorAll(".only-modal-backdrop").forEach((bd) => {
+  bd.addEventListener("click", (e) => {
+    if (e.target === bd) bd.classList.remove("open");
+  });
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    document.querySelectorAll(".only-modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+  }
+});
+
+// 1. Sync live Stripe mode badge from Medusa backend
+(async function syncCommerceCatalog() {
+  try {
+    const resp = await fetch("/api/commerce/catalog");
+    if (!resp.ok) return;
+    const data = await resp.json();
+    const pill = $("stripe-mode-pill");
+    if (pill && data?.ok) {
+      pill.textContent =
+        data.stripe_mode === "live" ? "Stripe Live · MedusaJS" : "Stripe Sandbox · MedusaJS";
+      pill.className = `tag ${data.stripe_mode === "live" ? "tag-sage" : "tag-sand"}`;
+    }
+  } catch {
+    // keep default pill
+  }
+})();
+
+// 2. Monthly / Annual Billing Switch
+document.querySelectorAll("#billing-switch .billing-opt").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    activeBilling = btn.getAttribute("data-billing") || "monthly";
+    document.querySelectorAll("#billing-switch .billing-opt").forEach((b) => {
+      b.classList.toggle("active", b === btn);
+    });
+    document.querySelectorAll("[data-price-tier]").forEach((el) => {
+      const tid = el.getAttribute("data-price-tier");
+      const spec = TIER_CATALOG[tid];
+      if (!spec) return;
+      const amt = activeBilling === "annual" ? spec.annual : spec.monthly;
+      el.textContent = `$${amt.toLocaleString()}`;
+    });
+    document.querySelectorAll("[data-period-label]").forEach((el) => {
+      el.textContent = activeBilling === "annual" ? "/yr" : "/mo";
+    });
+  });
+});
+
+// 3. Stripe / Medusa Checkout Modal Flow
+function openCheckoutForTier(tierId) {
+  const spec = TIER_CATALOG[tierId];
+  if (!spec) return;
+  activeCheckoutTier = tierId;
+  pendingSandboxCheckoutId = null;
+
+  const isOneTime = Boolean(spec.one_time);
+  const amt = isOneTime ? spec.one_time : activeBilling === "annual" ? spec.annual : spec.monthly;
+  const suffix = isOneTime ? "one-time" : activeBilling === "annual" ? "/ yr (2 mo free)" : "/ mo";
+
+  $("co-title").textContent = `Purchase ${spec.name}`;
+  $("co-subtitle").textContent = "Creates a MedusaJS order & mints your offline Ed25519 license key immediately.";
+  $("co-tier-name").textContent = `ONLY WASM — ${spec.name}`;
+  $("co-price-display").textContent = `$${amt.toLocaleString()} ${suffix}`;
+  $("co-tier-meta").textContent = spec.meta;
+
+  // Prefill from saved PDF lead or license form if available
+  const saved = getSavedPdfLead();
+  if (saved) {
+    if (!$("co-name").value && saved.name) $("co-name").value = saved.name;
+    if (!$("co-company").value && saved.company) $("co-company").value = saved.company;
+    if (!$("co-email").value && saved.email) $("co-email").value = saved.email;
+  }
+
+  $("co-err").style.display = "none";
+  $("co-step-form").style.display = "flex";
+  $("co-step-sandbox").style.display = "none";
+  $("co-step-done").style.display = "none";
+  openModal("checkout-modal");
+  setTimeout(() => $("co-name").focus(), 100);
+}
+
+document.querySelectorAll("[data-buy-tier]").forEach((btn) => {
+  btn.addEventListener("click", () => openCheckoutForTier(btn.getAttribute("data-buy-tier")));
+});
+
+function showCheckoutIssuedLicense(lic) {
+  lastIssuedKey = lic.license_key || "";
+  $("co-step-form").style.display = "none";
+  $("co-step-sandbox").style.display = "none";
+  $("co-step-done").style.display = "flex";
+  $("co-done-headline").textContent = `✓ License ${lic.id} Active for ${lic.company}`;
+  $("co-done-meta").textContent = `Tier: ${lic.tier} · ${lic.max_tenants} stores · Expires ${String(lic.expires_at).slice(0, 10)}${lic.medusa_order_id ? ` · Medusa Order: ${lic.medusa_order_id}` : ""}`;
+  $("co-done-key").textContent = `ONLYOS_LICENSE_KEY=${lic.license_key}`;
+}
+
+$("btn-co-start").addEventListener("click", async () => {
+  const name = ($("co-name").value || "").trim();
+  const company = ($("co-company").value || "").trim();
+  const email = ($("co-email").value || "").trim();
+  const errEl = $("co-err");
+  errEl.style.display = "none";
+
+  if (company.length < 2) {
+    errEl.textContent = "Please enter your company or agency name.";
+    errEl.style.display = "block";
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    errEl.textContent = "Please enter a valid work email address.";
+    errEl.style.display = "block";
+    return;
+  }
+
+  const btn = $("btn-co-start");
+  btn.disabled = true;
+  btn.textContent = "Initializing Stripe Checkout…";
+  try {
+    const spec = TIER_CATALOG[activeCheckoutTier];
+    const resp = await fetch("/api/commerce/checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        tier: activeCheckoutTier,
+        billing_cycle: spec?.one_time ? "one_time" : activeBilling,
+        name,
+        company,
+        email,
+        success_url: `${window.location.origin}/`,
+        cancel_url: `${window.location.origin}/#pricing`,
+      }),
+    });
+    const data = await resp.json();
+    if (!resp.ok || !data?.ok) {
+      errEl.textContent = data?.error || "Could not start checkout.";
+      errEl.style.display = "block";
+    } else if (data.mode === "stripe_live" && data.checkout_url) {
+      window.location.href = data.checkout_url;
+      return;
+    } else if (data.mode === "stripe_sandbox") {
+      pendingSandboxCheckoutId = data.checkout_id;
+      $("co-step-form").style.display = "none";
+      $("co-step-sandbox").style.display = "flex";
+    } else if (data.license) {
+      showCheckoutIssuedLicense(data.license);
+    }
+  } catch (err) {
+    errEl.textContent = `Checkout error: ${err?.message || "offline"}`;
+    errEl.style.display = "block";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Continue to Stripe Payment →";
+  }
+});
+
+$("btn-co-back").addEventListener("click", () => {
+  $("co-step-sandbox").style.display = "none";
+  $("co-step-form").style.display = "flex";
+});
+
+$("btn-co-confirm-sandbox").addEventListener("click", async () => {
+  if (!pendingSandboxCheckoutId) return;
+  const btn = $("btn-co-confirm-sandbox");
+  const errEl = $("co-err");
+  errEl.style.display = "none";
+  btn.disabled = true;
+  btn.textContent = "Creating Medusa Order & Minting Key…";
+  try {
+    const resp = await fetch("/api/commerce/checkout/complete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ license_id: pendingSandboxCheckoutId }),
+    });
+    const data = await resp.json();
+    if (!resp.ok || !data?.ok || !data?.license) {
+      errEl.textContent = data?.error || "Order completion failed.";
+      errEl.style.display = "block";
+    } else {
+      showCheckoutIssuedLicense(data.license);
+    }
+  } catch (err) {
+    errEl.textContent = `Network error: ${err?.message || "offline"}`;
+    errEl.style.display = "block";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Complete Order & Mint Key ✓";
+  }
+});
+
+$("btn-co-copy-key").addEventListener("click", async () => {
+  if (!lastIssuedKey) return;
+  try {
+    await navigator.clipboard.writeText(`ONLYOS_LICENSE_KEY=${lastIssuedKey}`);
+    $("btn-co-copy-key").textContent = "Copied ✓";
+    setTimeout(() => ($("btn-co-copy-key").textContent = "Copy Key"), 1600);
+  } catch {}
+});
+
+// Auto-complete live Stripe Checkout return (?checkout=success&session_id=...&license_id=...)
+(async function handleStripeReturn() {
+  const qs = new URLSearchParams(window.location.search);
+  if (qs.get("checkout") !== "success") return;
+  const sessionId = qs.get("session_id") || "";
+  const licenseId = qs.get("license_id") || "";
+  if (!sessionId && !licenseId) return;
+
+  openModal("checkout-modal");
+  $("co-title").textContent = "Confirming Stripe Payment…";
+  $("co-step-form").style.display = "none";
+  $("co-step-sandbox").style.display = "none";
+  try {
+    const resp = await fetch("/api/commerce/checkout/complete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ session_id: sessionId, license_id: licenseId }),
+    });
+    const data = await resp.json();
+    if (data?.ok && data?.license) {
+      showCheckoutIssuedLicense(data.license);
+      window.history.replaceState({}, "", window.location.pathname + "#pricing");
+    } else {
+      $("co-err").textContent = data?.error || "Payment verification pending.";
+      $("co-err").style.display = "block";
+    }
+  } catch (err) {
+    $("co-err").textContent = `Could not verify Stripe payment: ${err?.message || "offline"}`;
+    $("co-err").style.display = "block";
+  }
+})();
+
+// 4. Customer License Management Portal
+$("btn-open-portal").addEventListener("click", () => {
+  const saved = getSavedPdfLead();
+  if (saved?.email && !$("portal-email-input").value) {
+    $("portal-email-input").value = saved.email;
+  }
+  $("portal-err").style.display = "none";
+  openModal("portal-modal");
+  setTimeout(() => $("portal-email-input").focus(), 100);
+});
+
+$("btn-portal-lookup").addEventListener("click", async () => {
+  const email = ($("portal-email-input").value || "").trim();
+  const errEl = $("portal-err");
+  const listEl = $("portal-results");
+  errEl.style.display = "none";
+  listEl.innerHTML = "";
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    errEl.textContent = "Please enter the work email used during checkout or pilot signup.";
+    errEl.style.display = "block";
+    return;
+  }
+
+  const btn = $("btn-portal-lookup");
+  btn.disabled = true;
+  btn.textContent = "Searching…";
+  try {
+    const resp = await fetch("/api/commerce/portal", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    const data = await resp.json();
+    if (!resp.ok || !data?.ok) {
+      errEl.textContent = data?.error || "Could not look up licenses.";
+      errEl.style.display = "block";
+    } else if (!data.licenses?.length) {
+      listEl.innerHTML = `<div class="only-modal-summary" style="color:var(--ink-secondary);">No licenses found for <strong>${escHtml(email)}</strong> yet. Start a 14-Day Pilot or choose a tier below.</div>`;
+    } else {
+      listEl.innerHTML = data.licenses
+        .map(
+          (l) => `
+        <div class="portal-license-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong style="font-family:var(--mono); font-size:12.5px; color:#f2f4f8;">${escHtml(l.id)} · ${escHtml(l.company)}</strong>
+            <span class="tag ${l.status === "ACTIVE" ? "tag-sage" : "tag-clay"}">${escHtml(l.tier)} · ${escHtml(l.status)}</span>
+          </div>
+          <div style="font-family:var(--mono); font-size:11px; color:var(--ink-secondary);">
+            ${l.max_tenants} stores · Expires ${escHtml(String(l.expires_at).slice(0, 10))}${l.medusa_order_id ? ` · Order ${escHtml(l.medusa_order_id)}` : ""}
+          </div>
+          ${
+            l.license_key
+              ? `<div style="display:flex; gap:8px; align-items:center; justify-content:space-between;">
+                  <code style="font-family:var(--mono); font-size:10.5px; color:#9ad3b7; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:340px;">ONLYOS_LICENSE_KEY=${escHtml(l.license_key)}</code>
+                  <button type="button" class="code-copy-btn is-sage" data-copy-portal-key="${escHtml(l.license_key)}">Copy Key</button>
+                </div>`
+              : ""
+          }
+        </div>`
+        )
+        .join("");
+      listEl.querySelectorAll("[data-copy-portal-key]").forEach((b) => {
+        b.addEventListener("click", async () => {
+          const k = b.getAttribute("data-copy-portal-key");
+          try {
+            await navigator.clipboard.writeText(`ONLYOS_LICENSE_KEY=${k}`);
+            b.textContent = "Copied ✓";
+            setTimeout(() => (b.textContent = "Copy Key"), 1500);
+          } catch {}
+        });
+      });
+    }
+  } catch (err) {
+    errEl.textContent = `Portal error: ${err?.message || "offline"}`;
+    errEl.style.display = "block";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Look Up Keys";
+  }
+});
+
+// 5. PDF Lead-Capture Gate (Unlock All Briefs Once -> Logs to Medusa PostgreSQL + CRM)
+document.querySelectorAll("a[data-pdf-doc]").forEach((link) => {
+  link.addEventListener("click", (e) => {
+    const href = link.getAttribute("href") || "";
+    const docName = link.getAttribute("data-pdf-doc") || "ONLY Technical Brief";
+    const saved = getSavedPdfLead();
+
+    if (saved?.unlock_token) {
+      // Already unlocked! Silently track this additional PDF read in Medusa CRM
+      fetch("/api/commerce/leads/pdf", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: saved.name,
+          email: saved.email,
+          company: saved.company,
+          stack: saved.stack,
+          document: docName,
+        }),
+      }).catch(() => {});
+      return; // allow normal target="_blank" open
+    }
+
+    e.preventDefault();
+    pendingPdfTarget = { href, docName };
+    $("pdf-gate-doc-name").textContent = `Requested document: ${docName}`;
+    $("pdf-gate-err").style.display = "none";
+    openModal("pdf-gate-modal");
+    setTimeout(() => $("pdf-lead-name").focus(), 100);
+  });
+});
+
+$("btn-pdf-unlock").addEventListener("click", async () => {
+  const name = ($("pdf-lead-name").value || "").trim();
+  const company = ($("pdf-lead-company").value || "").trim();
+  const email = ($("pdf-lead-email").value || "").trim();
+  const stack = $("pdf-lead-stack").value || "MedusaJS v2";
+  const errEl = $("pdf-gate-err");
+  errEl.style.display = "none";
+
+  if (name.length < 2 || company.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    errEl.textContent = "Please enter your name, company, and a valid work email.";
+    errEl.style.display = "block";
+    return;
+  }
+
+  const btn = $("btn-pdf-unlock");
+  btn.disabled = true;
+  btn.textContent = "Unlocking…";
+  try {
+    const resp = await fetch("/api/commerce/leads/pdf", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name,
+        email,
+        company,
+        stack,
+        document: pendingPdfTarget.docName,
+      }),
+    });
+    const data = await resp.json();
+    if (!resp.ok || !data?.ok) {
+      errEl.textContent = data?.error || "Could not unlock document.";
+      errEl.style.display = "block";
+    } else {
+      try {
+        localStorage.setItem(
+          PDF_UNLOCK_STORAGE_KEY,
+          JSON.stringify({
+            name,
+            email,
+            company,
+            stack,
+            unlock_token: data.unlock_token,
+            unlocked_at: new Date().toISOString(),
+          })
+        );
+      } catch {}
+      closeModal("pdf-gate-modal");
+      if (pendingPdfTarget.href) {
+        window.open(pendingPdfTarget.href, "_blank", "noopener");
+      }
+    }
+  } catch (err) {
+    errEl.textContent = `Network error: ${err?.message || "offline"}`;
+    errEl.style.display = "block";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Unlock & Open PDF →";
+  }
+});

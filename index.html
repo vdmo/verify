@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONLY — 797-Byte Formally Proven Verification Kernel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./embed/onlyos-gate-widget.js"></script>
+</head>
+<body>
+  <!-- Sticky Header (ONLY SVG Logo) -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <svg width="26" height="20" viewBox="0 0 40 31" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ONLY Logo">
+          <g transform="matrix(1.0154,0.00530994,-0.00530994,1.0154,-89.8239,-37.2964)">
+            <path d="M88.729,51.05C88.73,48.27 90.079,45.811 92.142,44.324C93.376,43.338 95.055,42.561 97.341,42.29C105.702,41.302 108.2,36.165 108.2,36.165C108.2,36.165 110.699,41.302 119.059,42.29C121.345,42.561 123.025,43.338 124.259,44.324C126.321,45.811 127.671,48.27 127.672,51.05L127.672,51.053C127.672,53.869 126.287,56.357 124.179,57.837C122.953,58.794 121.296,59.544 119.059,59.809C110.699,60.798 108.2,65.934 108.2,65.934C108.2,65.934 105.702,60.798 97.341,59.809C95.104,59.544 93.448,58.794 92.221,57.837C90.113,56.357 88.729,53.869 88.729,51.053L88.729,51.05Z" fill="#ffffff"/>
+          </g>
+        </svg>
+        <span>ONLY</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#verify">See It Live</a>
+        <a href="#problem">What We Solved</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#glossary">Terminology</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#adopt">Install &amp; Adopt</a>
+      </nav>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button id="btn-open-portal" class="btn btn-sm btn-elevated" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          My Licenses
+        </button>
+        <a class="btn btn-sm btn-doc" href="./docs/ONLYOS-Enterprise-B2B-Capabilities-Brief.pdf" target="_blank" data-pdf-doc="Enterprise B2B Capabilities Brief">
+          <svg class="ico-pdf" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="3" y="12.5" width="14.5" height="7" rx="1.6" fill="currentColor"/><text x="10.2" y="17.8" text-anchor="middle" fill="#101116" font-family="Plus Jakarta Sans, sans-serif" font-size="5.6" font-weight="800">PDF</text></svg>
+          Capabilities Brief
+        </a>
+        <a class="btn btn-sm btn-primary" href="#pricing">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Get WASM License
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero with Live Flowing Three.js 3D Lines & Nodes Background -->
+  <section class="hero">
+    <div class="hero-bg-stage" aria-hidden="true">
+      <canvas id="hero-flow-canvas"></canvas>
+      <div class="hero-bg-vignette"></div>
+      <div id="hero-flow-labels"></div>
+    </div>
+
+    <div class="container hero-foreground">
+      <div id="hero-pill" class="tag tag-sage">
+        <span class="dot"></span> Loading 797-byte WASM kernel &amp; verifying SHA-256…
+      </div>
+      <h1>Mathematically Verified<span id="hero-word" class="word-rotator">Commerce.</span><span class="hero-subline">Fail-Closed Control. Zero Guesswork.</span></h1>
+      <p class="lead">
+        At the heart of ONLY is a <strong>797-byte formally proven WebAssembly module</strong>—zero imports, zero runtime
+        traps, mathematically proven across all <strong>2<sup>64</sup> inputs</strong>. Drop it into
+        <strong>commerce engines</strong> (MedusaJS v2, Vendure, RustCommerce), <strong>ERP &amp; procurement pipelines</strong>
+        (SAP, NetSuite, Odoo), <strong>CFO refund &amp; margin firewalls</strong>, or <strong>autonomous AI / MCP agent endpoints</strong>
+        to verify pricing, quotes, tax sync, and settlements fail-closed in nanoseconds.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#verify">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          Try Live Verification ↓
+        </a>
+        <a class="btn btn-elevated" href="#adopt">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          Installation &amp; AI Guide
+        </a>
+        <a class="btn btn-doc" href="./docs/ONLYOS-Formal-Verification-WASM-Kernel-Brief.pdf" target="_blank" data-pdf-doc="WASM Formal Verification Proof Brief">
+          <svg class="ico-pdf" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="3" y="12.5" width="14.5" height="7" rx="1.6" fill="currentColor"/><text x="10.2" y="17.8" text-anchor="middle" fill="#101116" font-family="Plus Jakarta Sans, sans-serif" font-size="5.6" font-weight="800">PDF</text></svg>
+          Formal Proof Brief
+        </a>
+      </div>
+
+      <!-- Interactive Live 3D Background Flow Controller -->
+      <div class="flow-control-bar">
+        <div class="flow-control-top">
+          <div class="flow-pills" id="flow-scenario-pills">
+            <button class="flow-pill active" data-flow-idx="0" data-tone="sage">1. Verified Settlement</button>
+            <button class="flow-pill" data-flow-idx="1" data-tone="clay">2. Exploit Deflected</button>
+            <button class="flow-pill" data-flow-idx="2" data-tone="sand">3. RFQ → CFO Queue</button>
+            <button class="flow-pill" data-flow-idx="3" data-tone="sand">4. ERP Drift Lock</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="flow-verdict-tag" class="tag tag-sage">PERMIT · R = 0.000000</span>
+            <button id="flow-auto-toggle" class="flow-pill">Auto-Flow: ON</button>
+          </div>
+        </div>
+        <div class="flow-telemetry">
+          <span id="flow-summary-text">Storefronts + AI/MCP quotes pass all 5 bitvector laws in 8.60 ns → Live Settlement + SHA-256 Auditor Packet.</span>
+          <div class="cam-controls">
+            <span class="cam-label">Camera</span>
+            <button class="flow-pill active" data-cam-preset="wide">Wide</button>
+            <button class="flow-pill" data-cam-preset="iso">Isometric</button>
+            <button class="flow-pill" data-cam-preset="core">Core Zoom</button>
+            <button class="flow-pill" id="cam-zoom-in" title="Zoom into 3D space">+</button>
+            <button class="flow-pill" id="cam-zoom-out" title="Zoom out of 3D space">−</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-bar">
+        <div class="metric-cell">
+          <div class="k">Single-Core Speed</div>
+          <div class="v">8.60 ns</div>
+          <div class="s">116.30M orders/sec (-O3 C)</div>
+        </div>
+        <div class="metric-cell">
+          <div class="k">WASM Footprint</div>
+          <div class="v">797 Bytes</div>
+          <div class="s">0 imports · 0 heap · 0 traps</div>
+        </div>
+        <div class="metric-cell">
+          <div class="k">Formal Proofs</div>
+          <div class="v">5 / 5 Laws</div>
+          <div class="s">Bitvector-proven for all 2⁶⁴ inputs</div>
+        </div>
+        <div class="metric-cell">
+          <div class="k">Data Sovereignty</div>
+          <div class="v">0-Day Cap</div>
+          <div class="s">100% self-hosted · Offline Ed25519</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Visual Live Verification (Moved right beneath Hero, simplified for humans + points in motion!) -->
+  <section id="verify" class="band band-smoke">
+    <div class="container">
+      <div class="band-head">
+        <div>
+          <div class="eyebrow">01 · See It Work Live (No Math Jargon)</div>
+          <h2>Watch the 797-Byte Gate Inspect a Real Order</h2>
+          <p>
+            Machines read numbers—people need to <strong>see</strong> what gets stopped and why. Pick any real-world
+            scenario below or drag a slider to watch an order move through all three safety checkpoints live in your browser.
+          </p>
+        </div>
+        <button id="btn-bench" class="btn btn-sm btn-elevated">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span class="btn-label">Speed Test: 1,000,000 Orders</span>
+        </button>
+      </div>
+
+      <div class="stage-card">
+        <!-- Plain-English Story Scenario Buttons -->
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-sm btn-sage" data-preset="valid">Normal B2B Order</button>
+            <button class="btn btn-sm btn-clay" data-preset="coupon">Stacked 200% Coupon Bug</button>
+            <button class="btn btn-sm btn-clay" data-preset="margin">Below Profit Floor (13%)</button>
+            <button class="btn btn-sm btn-clay" data-preset="tamper">Tampered Checkout Total</button>
+          </div>
+          <span id="verdict-ms" class="tag">797 B WASM · Ready</span>
+        </div>
+
+        <!-- Animated Illustrative Points-in-Motion SVG Track -->
+        <div class="motion-track">
+          <svg class="motion-svg" viewBox="0 0 960 118" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Order verification flow diagram">
+            <!-- Base subtle rail -->
+            <line x1="88" y1="54" x2="872" y2="54" stroke="#26262f" stroke-width="2" stroke-dasharray="4 5" />
+            <!-- Active animated progress segments -->
+            <line id="seg-1" x1="88" y1="54" x2="290" y2="54" stroke="#67a98c" stroke-width="2.2" opacity="0.3" />
+            <line id="seg-2" x1="290" y1="54" x2="495" y2="54" stroke="#67a98c" stroke-width="2.2" opacity="0.3" />
+            <line id="seg-3" x1="495" y1="54" x2="700" y2="54" stroke="#67a98c" stroke-width="2.2" opacity="0.3" />
+            <line id="seg-4" x1="700" y1="54" x2="872" y2="54" stroke="#67a98c" stroke-width="2.2" opacity="0.3" />
+
+            <!-- Nodes -->
+            <!-- Start: Order -->
+            <circle cx="88" cy="54" r="14" fill="#141418" stroke="#525260" stroke-width="1.6" />
+            <circle cx="88" cy="54" r="4" fill="#d4d4dc" />
+            <text x="88" y="90" text-anchor="middle" fill="#ededf0" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Incoming Order</text>
+            <text id="svg-order-sub" x="88" y="106" text-anchor="middle" fill="#8b8b96" font-family="IBM Plex Mono, monospace" font-size="10">$1,000 → $950</text>
+
+            <!-- Gate 1: Math Adds Up -->
+            <circle id="node-1-ring" cx="290" cy="54" r="18" fill="#141418" stroke="#3c3c48" stroke-width="1.8" />
+            <text id="node-1-icon" x="290" y="59" text-anchor="middle" fill="#a1a1aa" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">1</text>
+            <text x="290" y="90" text-anchor="middle" fill="#ededf0" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Numbers Add Up?</text>
+            <text id="svg-g1-sub" x="290" y="106" text-anchor="middle" fill="#8b8b96" font-family="IBM Plex Mono, monospace" font-size="10">Exact balance</text>
+
+            <!-- Gate 2: Profit Safe -->
+            <circle id="node-2-ring" cx="495" cy="54" r="18" fill="#141418" stroke="#3c3c48" stroke-width="1.8" />
+            <text id="node-2-icon" x="495" y="59" text-anchor="middle" fill="#a1a1aa" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">2</text>
+            <text x="495" y="90" text-anchor="middle" fill="#ededf0" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Profit Protected?</text>
+            <text id="svg-g2-sub" x="495" y="106" text-anchor="middle" fill="#8b8b96" font-family="IBM Plex Mono, monospace" font-size="10">Above 25% floor</text>
+
+            <!-- Gate 3: Discount Allowed -->
+            <circle id="node-3-ring" cx="700" cy="54" r="18" fill="#141418" stroke="#3c3c48" stroke-width="1.8" />
+            <text id="node-3-icon" x="700" y="59" text-anchor="middle" fill="#a1a1aa" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">3</text>
+            <text x="700" y="90" text-anchor="middle" fill="#ededf0" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Discount Allowed?</text>
+            <text id="svg-g3-sub" x="700" y="106" text-anchor="middle" fill="#8b8b96" font-family="IBM Plex Mono, monospace" font-size="10">Max 20% cap</text>
+
+            <!-- End: Outcome -->
+            <circle id="node-end-ring" cx="872" cy="54" r="18" fill="#141418" stroke="#3c3c48" stroke-width="1.8" />
+            <text id="node-end-icon" x="872" y="59" text-anchor="middle" fill="#a1a1aa" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">✓</text>
+            <text id="svg-end-title" x="872" y="90" text-anchor="middle" fill="#ededf0" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Safe to Settle</text>
+            <text id="svg-end-sub" x="872" y="106" text-anchor="middle" fill="#8b8b96" font-family="IBM Plex Mono, monospace" font-size="10">Verified</text>
+
+            <!-- Moving Luminous Traveler Point + Halo -->
+            <g id="traveler-group" transform="translate(88, 54)">
+              <circle id="traveler-halo" cx="0" cy="0" r="13" fill="#67a98c" opacity="0.22" />
+              <circle id="traveler-dot" cx="0" cy="0" r="5.5" fill="#e6f6ee" stroke="#67a98c" stroke-width="1.5" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Human-Readable Verdict + Visual Profit Floor Meter -->
+        <div class="grid-2" style="align-items:stretch;">
+          <div id="verdict-box" class="verdict pass" style="display:flex; flex-direction:column; justify-content:center; gap:6px;">
+            <strong id="verdict-title" style="font-size:16.5px;">Approved — Safe to Process</strong>
+            <p id="verdict-reason" style="font-size:13.5px; color:var(--ink-secondary); margin:0;">Checking inside the 797-byte WASM gate…</p>
+          </div>
+
+          <div class="margin-meter">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:12.5px;">
+              <span style="color:var(--ink-secondary);">Profit Margin After Discount</span>
+              <strong id="margin-readout" style="font-family:var(--mono); color:var(--ink);">36.8%</strong>
+            </div>
+            <div style="padding-top:16px; padding-bottom:4px;">
+              <div class="margin-bar-track">
+                <div id="margin-bar-fill" class="margin-bar-fill" style="width:37%;"></div>
+                <div id="margin-floor-pin" class="margin-floor-pin" style="left:25%;" data-label="25% Floor"></div>
+              </div>
+            </div>
+            <div id="bench-row" style="display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px; color:var(--ink-muted);">
+              <span>Live 797-byte WASM check</span>
+              <span>Click Speed Test above for 1M orders</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Simple Plain-English Checkpoint Cards -->
+        <div class="gate-cards">
+          <div id="gcard-1" class="gate-card">
+            <div class="g-head"><span>1. Numbers Add Up</span><span id="c-eq" class="tag">—</span></div>
+            <div id="gdesc-1" class="g-desc">Confirms subtotal + tax − discount equals the final total to the exact cent.</div>
+          </div>
+          <div id="gcard-2" class="gate-card">
+            <div class="g-head"><span>2. Profit Protected</span><span id="c-mf" class="tag">—</span></div>
+            <div id="gdesc-2" class="g-desc">Blocks any price override or AI quote that drops profit below your floor.</div>
+          </div>
+          <div id="gcard-3" class="gate-card">
+            <div class="g-head"><span>3. Discount Within Limit</span><span id="c-dc" class="tag">—</span></div>
+            <div id="gdesc-3" class="g-desc">Stops stackable coupon bugs and prompt-injected mega-discounts automatically.</div>
+          </div>
+        </div>
+
+        <!-- Interactive Visual Sliders (Move them and watch the points move!) -->
+        <div class="slider-row">
+          <div class="slider-box">
+            <div class="s-top"><span>Order Price</span><strong id="lbl-sub">$1,000</strong></div>
+            <input id="sl-sub" type="range" min="100" max="2000" step="10" value="1000" />
+          </div>
+          <div class="slider-box">
+            <div class="s-top"><span>Product Cost</span><strong id="lbl-cost">$600</strong></div>
+            <input id="sl-cost" type="range" min="50" max="1500" step="10" value="600" />
+          </div>
+          <div class="slider-box">
+            <div class="s-top"><span>Discount Applied</span><strong id="lbl-disc">15% ($150)</strong></div>
+            <input id="sl-disc" type="range" min="0" max="100" step="1" value="15" />
+          </div>
+        </div>
+
+        <!-- Collapsible Exact Numbers for Engineers -->
+        <details class="adv-nums">
+          <summary>Advanced: edit exact dollar figures, tax, margin floor &amp; discount cap</summary>
+          <div class="grid-4" style="margin-top:12px; gap:10px;">
+            <div class="field"><label>Subtotal ($)</label><input id="in-sub" type="number" step="0.01" value="1000.00" /></div>
+            <div class="field"><label>Tax ($)</label><input id="in-tax" type="number" step="0.01" value="100.00" /></div>
+            <div class="field"><label>Discount ($)</label><input id="in-disc" type="number" step="0.01" value="150.00" /></div>
+            <div class="field"><label>Submitted Total ($)</label><input id="in-tot" type="number" step="0.01" value="950.00" /></div>
+            <div class="field"><label>Unit Cost ($)</label><input id="in-cost" type="number" step="0.01" value="600.00" /></div>
+            <div class="field"><label>Profit Floor (%)</label><input id="in-mf" type="number" value="25" /></div>
+            <div class="field"><label>Max Discount (%)</label><input id="in-dc" type="number" value="20" /></div>
+            <div class="field" style="justify-content:flex-end;"><button id="btn-eval" class="btn btn-sm btn-primary">Re-Run Check</button></div>
+          </div>
+        </details>
+
+        <!-- Compact Live Trust Receipt Strip -->
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--border); padding-top:14px;">
+          <div style="display:flex; flex-direction:column; gap:2px;">
+            <strong style="font-size:13px;">Cryptographic Proof · <code>clever-trust-receipt/1</code></strong>
+            <span id="receipt-summary" style="font-family:var(--mono); font-size:11.5px; color:var(--ink-secondary);">Checking live SHA-256 digest…</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn btn-sm btn-elevated" href="./assets/onlyos_margin_gate.clvr" target="_blank">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              Read .clvr Source
+            </a>
+            <a class="btn btn-sm btn-elevated" href="./assets/receipt.json" target="_blank">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 15 11 17 15 13"/></svg>
+              Inspect receipt.json
+            </a>
+            <button id="btn-dl-packet" class="btn btn-sm btn-sage">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Auditor Packet (.json)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. What We Solved -->
+  <section id="problem" class="band">
+    <div class="container">
+      <div class="band-head">
+        <div>
+          <div class="eyebrow">02 · What We Solved</div>
+          <h2>Why B2B Commerce &amp; Agencies Hit a Wall With AI</h2>
+          <p>
+            Teams want AI to automate repeat quoting, promotions, and catalog operations—yet CFOs, CISOs, and legal
+            counsel block deployment because paper contracts and prompt guardrails cannot prevent financial mistakes.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag tag-clay" style="margin-bottom:10px;">Contract Liability Gap</span>
+          <h3>84% of Agency MSAs Hold Partners Liable for AI Breaches</h3>
+          <p>
+            59% of SaaS contracts now enforce AI clauses, yet only 2% cover AI output errors and only 1% name
+            unauthorized agent actions. 68% mandate 0-day data retention and prior consent before swapping models.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag tag-sand" style="margin-bottom:10px;">Revenue &amp; Margin Leakage</span>
+          <h3>ERP Shadow Drift &amp; Manual Email RFQs</h3>
+          <p>
+            60–70% of B2B orders still arrive as unstructured emails or CSV sheets. Meanwhile, silent price, tax, and
+            stock drift between SAP/NetSuite/Odoo and headless checkout creates costly month-end credit memos.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag tag-clay" style="margin-bottom:10px;">Agentic Security Exposure</span>
+          <h3>Customer Buying Bots &amp; Prompt-Injection Exploits</h3>
+          <p>
+            External procurement bots are beginning to request quotes automatically. Unprotected storefronts face
+            stackable coupon exploits, negative totals, and prompt-injected 95%-off orders.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag" style="margin-bottom:10px;">Regulatory Procurement Gates</span>
+          <h3>EU AI Act, ISO 42001 &amp; SOC 2 Demand Runtime Proof</h3>
+          <p>
+            Enterprise InfoSec no longer accepts static policy PDFs. Buyers require cryptographic proof of pinned
+            models, human sign-off, zero retention, and tamper-evident execution logs.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Solutions -->
+  <section id="solutions" class="band band-smoke">
+    <div class="container">
+      <div class="band-head">
+        <div>
+          <div class="eyebrow">03 · The ONLY Solution</div>
+          <h2>One Verified Core. Five Enterprise B2B Capabilities.</h2>
+          <p>
+            Start with a 5-minute <code>npm install</code> powered by our 797-byte WASM kernel—no extra servers
+            required—and scale to our Rust <code>only-core</code> hyperscale engine when needed.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="step-num">MODULE 01</span>
+          <h3>Messy Email / CSV RFQ → Draft Order</h3>
+          <p>Parses unstructured emails or spreadsheets into SKUs, Net-30/60 terms, and native Medusa/Vendure Draft Orders gated by CFO spend caps.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">MODULE 02</span>
+          <h3>ERP Shadow-Drift Reconciler</h3>
+          <p>Compares SAP, NetSuite, Odoo, or Dynamics snapshots against storefront price, tax, and stock—locking drifted SKUs to <code>PENDING_RECONCILIATION</code>.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">MODULE 03</span>
+          <h3>MCP / UCP Agentic B2B Endpoint</h3>
+          <p>Machine-readable JSON-RPC 2.0 endpoint (<code>/onlyos-mcp</code>) letting customer buying bots fetch tiers and submit RFQs safely.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">MODULE 04</span>
+          <h3>Cross-Tool CFO Margin Firewall</h3>
+          <p>Enforces hard gross-margin floors, autonomous refund caps, and a global kill-switch across Zendesk, Intercom, and custom AI bots.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">MODULE 05</span>
+          <h3>EU AI Act / ISO 42001 / SOC 2 Packet</h3>
+          <p>1-click SHA-256 signed Auditor Packet embedding <code>clever-trust-receipt/1</code>, 5-rule playbooks, and cryptographic CFO sign-offs.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">LICENSING</span>
+          <h3>Offline Ed25519 WASM-Bound Keys</h3>
+          <p>100% air-gap friendly license verification (&lt; 0.1 ms, zero phone-home) cryptographically bound to the live WASM SHA-256 digest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Plain-English Terminology Glossary -->
+  <section id="glossary" class="band">
+    <div class="container">
+      <div class="band-head">
+        <div>
+          <div class="eyebrow">04 · Plain-English Terminology</div>
+          <h2>Core Concepts Explained Without Jargon</h2>
+          <p>
+            Whether you are an engineering lead, agency partner, CFO, or InfoSec auditor, here is exactly what every
+            term in ONLY means in practice.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="term-card">
+          <div class="term">Equilibrium Residual (R = 0.0)</div>
+          <div class="plain">An exact accounting balance check: <code>subtotal + tax == total + discount</code>. If even one cent is unaccounted for, <code>R &gt; 0</code> and the transaction is rejected.</div>
+        </div>
+        <div class="term-card">
+          <div class="term">Fail-Closed</div>
+          <div class="plain">If anything is uncertain—a dropped payment webhook, an unreachable gate, or a tampered total—the system pauses or denies instead of guessing or letting a bad order through.</div>
+        </div>
+        <div class="term-card">
+          <div class="term">Bitvector Formal Proof</div>
+          <div class="plain">Unlike unit tests that check 50 sample inputs, a bitvector prover mathematically verifies our rules across every possible 64-bit integer (<code>2<sup>64</sup></code> combinations).</div>
+        </div>
+        <div class="term-card">
+          <div class="term">Zero Ambient Authority (0 Imports)</div>
+          <div class="plain">Our 797-byte WASM binary imports zero host functions. It physically cannot make network requests, read files, or leak customer data—enforcing 0-day retention by construction.</div>
+        </div>
+        <div class="term-card">
+          <div class="term">ProgressEntity</div>
+          <div class="plain">A durable PostgreSQL state record that tracks every autonomous action step-by-step—from RFQ intake through Rust/WASM verification to CFO approval and SHA-256 filing.</div>
+        </div>
+        <div class="term-card">
+          <div class="term">PrimeSwarm</div>
+          <div class="plain">Specialized commerce agents (Pricing, B2B Procurement, ERP Reconciliation, Catalog) that propose actions—never touching live checkout until the deterministic gate signs off.</div>
+        </div>
+        <div class="term-card">
+          <div class="term">ERP Shadow Drift</div>
+          <div class="plain">Silent mismatches in price, tax rate, or inventory between an ERP (SAP, NetSuite, Odoo) and a storefront. ONLY locks drifted SKUs into <code>PENDING_RECONCILIATION</code>.</div>
+        </div>
+        <div class="term-card">
+          <div class="term">clever-trust-receipt/1</div>
+          <div class="plain">A signed JSON manifest linking the exact SHA-256 of the source code, compiler, 5 proven laws, and compiled 797-byte WASM binary—verified live at runtime.</div>
+        </div>
+        <div class="term-card">
+          <div class="term">Offline Ed25519 License</div>
+          <div class="plain">A cryptographically signed license key verified in &lt; 0.1 ms with zero phone-home servers, bound to the WASM SHA-256 hash—safe for air-gapped VPCs.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Transparent Pricing & Stripe WASM License Storefront -->
+  <section id="pricing" class="band">
+    <div class="container">
+      <div class="band-head">
+        <div>
+          <div class="eyebrow">05 · Flat, Predictable WASM Licensing (MedusaJS + Stripe)</div>
+          <h2>Choose Your 797-Byte WASM Tier</h2>
+          <p>
+            Start with an instant, zero-obligation 14-day pilot key issued online—or purchase a production license via
+            Stripe &amp; MedusaJS with automatic Ed25519 key issuance and zero GMV tax.
+          </p>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div class="billing-switch" id="billing-switch">
+            <button type="button" class="billing-opt active" data-billing="monthly">Monthly</button>
+            <button type="button" class="billing-opt" data-billing="annual">Annual · Save 2 Mo</button>
+          </div>
+          <span id="stripe-mode-pill" class="tag">Medusa + Stripe</span>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <div>
+            <span class="tag tag-sage" style="margin-bottom:10px;">Instant Online Key</span>
+            <h3>14-Day Pilot</h3>
+            <div style="font-family:var(--mono); font-size:24px; font-weight:700; margin:6px 0 8px;">$0</div>
+            <p style="font-size:12.5px;">1 catalog &amp; workflow, up to 3 staging stores, full 797B WASM gate + Auditor Packet. Auto-expires Day 14.</p>
+          </div>
+          <button class="btn btn-sm btn-primary" data-pick-tier="PILOT_14D">Generate 14-Day Key ↓</button>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <div>
+            <span class="tag" style="margin-bottom:10px;">Single B2B Store</span>
+            <h3>Starter</h3>
+            <div style="font-family:var(--mono); font-size:24px; font-weight:700; margin:6px 0 8px;">
+              <span data-price-tier="STARTER">$490</span><span data-period-label style="font-size:12px;color:var(--ink-muted);font-weight:400;">/mo</span>
+            </div>
+            <p style="font-size:12.5px;">1 production Medusa, Vendure, or RustCommerce store. Offline Ed25519 key, RFQ → Draft Orders, CFO sign-off.</p>
+          </div>
+          <button class="btn btn-sm btn-elevated" data-buy-tier="STARTER">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            Buy Starter with Stripe →
+          </button>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px; border-color:rgba(103,169,140,0.44);">
+          <div>
+            <span class="tag tag-sand" style="margin-bottom:10px;">For Agencies · Popular</span>
+            <h3>Agency Partner</h3>
+            <div style="font-family:var(--mono); font-size:24px; font-weight:700; margin:6px 0 8px;">
+              <span data-price-tier="AGENCY_PARTNER">$690</span><span data-period-label style="font-size:12px;color:var(--ink-muted);font-weight:400;">/mo</span>
+            </div>
+            <p style="font-size:12.5px;">Up to 10 client stores with full commercial resell rights, Multi-Store Themes, CFO Firewall, Auditor Packets.</p>
+          </div>
+          <button class="btn btn-sm btn-sage" data-buy-tier="AGENCY_PARTNER">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            Buy Agency Partner →
+          </button>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <div>
+            <span class="tag" style="margin-bottom:10px;">High-Volume / Regulated</span>
+            <h3>Enterprise VPC</h3>
+            <div style="font-family:var(--mono); font-size:24px; font-weight:700; margin:6px 0 8px;">
+              <span data-price-tier="ENTERPRISE_VPC">$2,000</span><span data-period-label style="font-size:12px;color:var(--ink-muted);font-weight:400;">/mo</span>
+            </div>
+            <p style="font-size:12.5px;">Unlimited stores, Rust <code>only-core</code> Hyperscale Engine (8.60 ns), ERP Shadow-Drift (SAP/NetSuite/Odoo), SLA.</p>
+          </div>
+          <button class="btn btn-sm btn-elevated" data-buy-tier="ENTERPRISE_VPC">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            Buy Enterprise VPC →
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Custom Formally Proven .clvr Kernel Build SKU -->
+      <div class="addon-strip">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <img src="./assets/wasm-icon.png" class="ico-wasm" style="width:28px; height:28px; border-radius:6px;" alt="WebAssembly" />
+          <div>
+            <strong style="font-size:14.5px; color:#f2f3f8;">Need Custom Formally Proven Laws? · Custom <code>.clvr</code> WASM Kernel Build</strong>
+            <p style="font-size:12.5px; color:var(--ink-secondary); margin-top:2px;">
+              We compile &amp; mathematically prove your bespoke commission, regional tax, or rebate laws across 2<sup>64</sup> inputs + issue a bound Ed25519 license.
+            </p>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-family:var(--mono); font-size:15px; font-weight:600; color:#ece9ff;">$2,500 <span style="font-size:11px; color:var(--ink-muted); font-weight:400;">one-time</span></span>
+          <button class="btn btn-sm btn-wasm" data-buy-tier="CUSTOM_CLVR_KERNEL">Order Custom Kernel →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Adoption, Clear Installation & AI Translation / Setup Links -->
+  <section id="adopt" class="band band-smoke">
+    <div class="container">
+      <div class="band-head">
+        <div>
+          <div class="eyebrow">06 · Adopt &amp; Install in 5 Minutes</div>
+          <h2>Clear Step-by-Step Adoption Guide</h2>
+          <p>
+            Pick your stack below. Need instructions translated into another language or adapted to your exact codebase?
+            Click any AI assistant right beside the steps to open a pre-filled setup prompt.
+          </p>
+        </div>
+      </div>
+
+      <!-- AI Translate & Setup Assistant Bar -->
+      <div class="ai-bar" style="margin-bottom:20px;">
+        <div class="ai-bar-label">
+          <strong>Ask AI to Translate or Adapt These Installation Steps</strong>
+          <span>Opens a pre-filled prompt with ONLY architecture, active stack tab, and language preference.</span>
+        </div>
+        <div class="ai-links">
+          <div class="ai-lang-wrap">
+            <svg class="ai-ico" style="color:#9ba4b8;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <select id="ai-lang">
+              <option value="English">Explain in English</option>
+              <option value="French">Translate to French</option>
+              <option value="German">Translate to German</option>
+              <option value="Spanish">Translate to Spanish</option>
+              <option value="Japanese">Translate to Japanese</option>
+              <option value="Hebrew">Translate to Hebrew</option>
+              <option value="Russian">Translate to Russian</option>
+            </select>
+          </div>
+          <!-- Claude (Anthropic starburst emblem) -->
+          <a id="ai-claude" class="ai-chip" target="_blank" rel="noopener">
+            <svg class="ai-ico" style="color:#d99072;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.2l1.35 6.35 5.45-3.6-3.6 5.45L21.8 12l-6.6 1.6 3.6 5.45-5.45-3.6L12 21.8l-1.35-6.35-5.45 3.6 3.6-5.45L2.2 12l6.6-1.6-3.6-5.45 5.45 3.6L12 2.2z"/>
+            </svg>
+            <span>Claude</span><span class="arrow">↗</span>
+          </a>
+          <!-- ChatGPT (OpenAI geometric knot) -->
+          <a id="ai-chatgpt" class="ai-chip" target="_blank" rel="noopener">
+            <svg class="ai-ico" style="color:#7fc0a4;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3.2a4.3 4.3 0 0 1 4.1 3A4.3 4.3 0 0 1 19.6 12a4.3 4.3 0 0 1-1.5 5.4A4.3 4.3 0 0 1 12 20.8a4.3 4.3 0 0 1-4.1-3A4.3 4.3 0 0 1 4.4 12a4.3 4.3 0 0 1 1.5-5.4A4.3 4.3 0 0 1 12 3.2z"/>
+              <path d="M12 8.2L15.3 10.1v3.8L12 15.8l-3.3-1.9v-3.8L12 8.2z"/>
+              <path d="M12 3.5v4.7M19.2 7.8l-3.9 2.3M19.2 16.2l-3.9-2.3M12 20.5v-4.7M4.8 16.2l3.9-2.3M4.8 7.8l3.9 2.3"/>
+            </svg>
+            <span>ChatGPT</span><span class="arrow">↗</span>
+          </a>
+          <!-- Perplexity (geometric prism-book emblem) -->
+          <a id="ai-perplexity" class="ai-chip" target="_blank" rel="noopener">
+            <svg class="ai-ico" style="color:#77bac4;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2.5v19"/>
+              <path d="M5.5 4.5l6.5 5.5 6.5-5.5v6.5L12 16.5 5.5 11V4.5z"/>
+              <path d="M5.5 11h13v7.5L12 16.5l-6.5 2V11z"/>
+              <path d="M3.5 11h17"/>
+            </svg>
+            <span>Perplexity</span><span class="arrow">↗</span>
+          </a>
+          <!-- Grok (xAI orbital slash-ring) -->
+          <a id="ai-grok" class="ai-chip" target="_blank" rel="noopener">
+            <svg class="ai-ico" style="color:#e3e6ee;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18.36 5.64A9 9 0 1 0 21 12h-7.5"/>
+              <path d="M4.5 19.5L19.5 4.5"/>
+            </svg>
+            <span>Grok</span><span class="arrow">↗</span>
+          </a>
+          <button id="ai-copy" class="ai-chip">
+            <svg class="ai-ico" style="color:#a9b3c7;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="btn-label">Copy Prompt</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stack Selector Tabs -->
+      <div class="tabs">
+        <button class="tab active" data-stack="medusa">
+          <svg class="tab-ico" style="color:#a8b4e8;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 18V7.5a2 2 0 0 1 3.3-1.5L12 10.2l4.7-4.2A2 2 0 0 1 20 7.5V18"/>
+            <path d="M8.5 18v-5.5L12 15.5l3.5-3V18"/>
+          </svg>
+          <span>MedusaJS v2</span>
+        </button>
+        <button class="tab" data-stack="vendure">
+          <svg class="tab-ico" style="color:#7fb7dc;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3.5 5.5L12 20l8.5-14.5"/>
+            <path d="M7.8 5.5L12 12.8l4.2-7.3"/>
+          </svg>
+          <span>Vendure v2 / v3</span>
+        </button>
+        <button class="tab" data-stack="rustcommerce">
+          <svg class="tab-ico" style="color:#d69b80;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.4"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>RustCommerce (C/FFI)</span>
+        </button>
+        <button class="tab" data-stack="widget">
+          <svg class="tab-ico" style="color:#c2ade6;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+            <path d="M9.5 10L7 12l2.5 2"/>
+            <path d="M14.5 10L17 12l-2.5 2"/>
+            <path d="M12.8 9.2l-1.6 5.6"/>
+          </svg>
+          <span>Embeddable Widget</span>
+        </button>
+        <button class="tab" data-stack="license">
+          <svg class="tab-ico" style="color:#8ac4aa;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+          </svg>
+          <span>Offline Ed25519 License</span>
+        </button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong id="install-title" style="font-size:15px;">MedusaJS v2 — 5-Minute Drop-In Setup</strong>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <button id="btn-mint-online" class="btn btn-sm btn-primary" style="display:none;">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                <span class="btn-label">Generate 14-Day Pilot Key Online</span>
+              </button>
+              <a id="btn-email-license" class="btn btn-sm btn-sage" style="display:none;" href="#">Request Key via Email ↗</a>
+            </div>
+          </div>
+          <p id="install-summary" style="font-size:13px; color:var(--ink-secondary);"></p>
+          <div id="license-company-wrap" class="grid-3" style="display:none; gap:10px;">
+            <div class="field">
+              <label for="license-company-input">Company or Agency Name (required)</label>
+              <input
+                id="license-company-input"
+                type="text"
+                placeholder="e.g. Acme B2B or studio.agency"
+                autocomplete="organization"
+              />
+            </div>
+            <div class="field">
+              <label for="license-email-input">Work Email (for instant online key)</label>
+              <input
+                id="license-email-input"
+                type="email"
+                placeholder="you@company.com"
+                autocomplete="email"
+              />
+            </div>
+            <div class="field">
+              <label for="license-tier-select">License Tier</label>
+              <select id="license-tier-select">
+                <option value="PILOT_14D">Free 14-Day Pilot ($0 · Instant Key)</option>
+                <option value="STARTER">Starter ($490/mo · 1 store)</option>
+                <option value="AGENCY_PARTNER">Agency Partner ($490–$890/mo)</option>
+                <option value="ENTERPRISE_VPC">Enterprise VPC ($2,000+/mo)</option>
+              </select>
+            </div>
+          </div>
+          <div id="mint-status" style="display:none; font-family:var(--mono); font-size:12px; padding:9px 12px; border-radius:7px; border:1px solid var(--border-strong); background:#0d0d10;"></div>
+          <div class="code-shell">
+            <div class="code-bar">
+              <span class="code-bar-meta">
+                <span class="code-bar-dot"></span>
+                <span id="code-lang-label">bash · medusa-onlyos</span>
+              </span>
+              <div class="code-bar-actions">
+                <button id="btn-copy-key-only" class="code-copy-btn is-sage" style="display:none;">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                  <span class="btn-label">Copy Key Only</span>
+                </button>
+                <button id="btn-copy-install" class="code-copy-btn">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span class="btn-label">Copy Code</span>
+                </button>
+              </div>
+            </div>
+            <pre id="install-code" class="code"></pre>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+          <strong style="font-size:15px;">Step-by-Step Offline Registration &amp; WASM Setup</strong>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="check-row" style="align-items:flex-start; flex-direction:column; gap:6px; font-family:var(--sans);">
+              <strong style="font-size:13px;">Step 1 · Download the 797-Byte WASM Kernel &amp; Receipt</strong>
+              <span style="font-size:12.5px; color:var(--ink-secondary);">
+                Already bundled in <code>medusa-onlyos</code> &amp; <code>vendure-plugin-onlyos</code>, or download directly and place in <code>src/lib/clever-kernel/</code> (Medusa) or <code>src/clever-kernel/</code> (Vendure):
+              </span>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;">
+                <a class="btn btn-sm btn-wasm" href="./assets/onlyos_margin_gate.wasm" download="onlyos_margin_gate.wasm">
+                  <img src="./assets/wasm-icon.png" class="ico-wasm" alt="WebAssembly" />
+                  <span>onlyos_margin_gate.wasm (797 B)</span>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </a>
+                <a class="btn btn-sm btn-elevated" href="./assets/receipt.json" download="receipt.json">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 15 11 17 15 13"/></svg>
+                  receipt.json
+                </a>
+                <a class="btn btn-sm btn-elevated" href="./assets/onlyos_margin_gate.clvr" download="onlyos_margin_gate.clvr">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  .clvr source
+                </a>
+                <a class="btn btn-sm btn-doc-sage" href="./docs/ONLY-Custom-Conditions-WASM-Guide.pdf" target="_blank" data-pdf-doc="Custom Conditions & WASM Rules Guide">
+                  <svg class="ico-pdf" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="3" y="12.5" width="14.5" height="7" rx="1.6" fill="currentColor"/><text x="10.2" y="17.8" text-anchor="middle" fill="#0d1713" font-family="Plus Jakarta Sans, sans-serif" font-size="5.6" font-weight="800">PDF</text></svg>
+                  How to Add Your Own Conditions
+                </a>
+              </div>
+            </div>
+            <div class="check-row" style="align-items:flex-start; flex-direction:column; gap:3px; font-family:var(--sans);">
+              <strong style="font-size:13px;">Step 2 · Generate or Receive Your Ed25519 License Key</strong>
+              <span style="font-size:12.5px; color:var(--ink-secondary);">Select <strong>Offline Ed25519 License</strong> on the left, enter your company &amp; work email, and click <strong>Generate 14-Day Pilot Key Online</strong> (or request an Agency Partner / Enterprise key).</span>
+            </div>
+            <div class="check-row" style="align-items:flex-start; flex-direction:column; gap:3px; font-family:var(--sans);">
+              <strong style="font-size:13px;">Step 3 · Paste Into <code>.env</code> (100% Offline, Zero Phone-Home)</strong>
+              <span style="font-size:12.5px; color:var(--ink-secondary);">Add <code>ONLYOS_LICENSE_KEY=onlyos_lic_...</code> to your backend <code>.env</code>. On boot, ONLY verifies the Ed25519 signature and matches <code>bound_wasm_sha256</code> against your local WASM file in &lt; 0.1 ms.</span>
+            </div>
+            <div class="check-row" style="align-items:flex-start; flex-direction:column; gap:3px; font-family:var(--sans);">
+              <strong style="font-size:13px;">Step 4 · Confirm Active Status &amp; Export Auditor Packet</strong>
+              <span style="font-size:12.5px; color:var(--ink-secondary);">Call <code>GET /admin/onlyos-license</code> to confirm <code>"mode": "LICENSED"</code> &amp; <code>"wasm_binding_verified": true</code>, then export your signed EU AI Act / SOC 2 packet.</span>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border); padding-top:14px; display:flex; flex-wrap:wrap; gap:8px;">
+            <a class="btn btn-sm btn-doc" href="./docs/ONLYOS-Enterprise-B2B-Capabilities-Brief.pdf" target="_blank" data-pdf-doc="5-Page Enterprise Capabilities Brief">
+              <svg class="ico-pdf" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="3" y="12.5" width="14.5" height="7" rx="1.6" fill="currentColor"/><text x="10.2" y="17.8" text-anchor="middle" fill="#101116" font-family="Plus Jakarta Sans, sans-serif" font-size="5.6" font-weight="800">PDF</text></svg>
+              5-Page Capabilities Brief
+            </a>
+            <a class="btn btn-sm btn-doc" href="./docs/ONLYOS-Formal-Verification-WASM-Kernel-Brief.pdf" target="_blank" data-pdf-doc="WASM Formal Proof Brief">
+              <svg class="ico-pdf" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="3" y="12.5" width="14.5" height="7" rx="1.6" fill="currentColor"/><text x="10.2" y="17.8" text-anchor="middle" fill="#101116" font-family="Plus Jakarta Sans, sans-serif" font-size="5.6" font-weight="800">PDF</text></svg>
+              WASM Formal Proof Brief
+            </a>
+            <a class="btn btn-sm btn-doc-sage" href="./docs/ONLY-Custom-Conditions-WASM-Guide.pdf" target="_blank" data-pdf-doc="Custom Conditions Guide">
+              <svg class="ico-pdf" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="3" y="12.5" width="14.5" height="7" rx="1.6" fill="currentColor"/><text x="10.2" y="17.8" text-anchor="middle" fill="#0d1713" font-family="Plus Jakarta Sans, sans-serif" font-size="5.6" font-weight="800">PDF</text></svg>
+              Custom Conditions Guide
+            </a>
+            <a class="btn btn-sm btn-doc" href="./docs/LICENSE-ONLYOS.md" target="_blank">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Commercial License
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Embeddable Widget Preview -->
+      <div class="card" style="margin-top:18px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+          <div>
+            <strong style="font-size:14.5px;">Live Embeddable Storefront Trust Badge</strong>
+            <p style="font-size:12.5px; color:var(--ink-secondary);">Drop onto any Medusa, Vendure, or agency page using Shadow DOM—never clashes with your CSS.</p>
+          </div>
+          <span class="tag">&lt;onlyos-gate-widget mode="badge"&gt;</span>
+        </div>
+        <onlyos-gate-widget mode="badge"></onlyos-gate-widget>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+      <div style="display:flex; align-items:center; gap:9px;">
+        <svg width="18" height="14" viewBox="0 0 40 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="matrix(1.0154,0.00530994,-0.00530994,1.0154,-89.8239,-37.2964)">
+            <path d="M88.729,51.05C88.73,48.27 90.079,45.811 92.142,44.324C93.376,43.338 95.055,42.561 97.341,42.29C105.702,41.302 108.2,36.165 108.2,36.165C108.2,36.165 110.699,41.302 119.059,42.29C121.345,42.561 123.025,43.338 124.259,44.324C126.321,45.811 127.671,48.27 127.672,51.05L127.672,51.053C127.672,53.869 126.287,56.357 124.179,57.837C122.953,58.794 121.296,59.544 119.059,59.809C110.699,60.798 108.2,65.934 108.2,65.934C108.2,65.934 105.702,60.798 97.341,59.809C95.104,59.544 93.448,58.794 92.221,57.837C90.113,56.357 88.729,53.869 88.729,51.053L88.729,51.05Z" fill="#9c9ca7"/>
+          </g>
+        </svg>
+        <span>ONLY · Deterministic Verification &amp; AI Governance</span>
+      </div>
+      <span id="footer-sha" style="font-family:var(--mono); font-size:11.5px;">WASM SHA-256: verifying…</span>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: PDF Lead-Capture Gate (Unlocks All Briefs Once -> Syncs to Medusa CRM) -->
+  <div id="pdf-gate-modal" class="only-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pdf-gate-title">
+    <div class="only-modal">
+      <div class="only-modal-head">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <span class="tag tag-sage" style="width:fit-content;">Instant PDF Access · Unlock Once</span>
+          <h3 id="pdf-gate-title" style="font-size:18px; font-weight:600; color:#f4f5f8;">Unlock ONLY Technical Brief</h3>
+          <p id="pdf-gate-doc-name" style="font-size:12.5px; color:var(--ink-secondary);"></p>
+        </div>
+        <button type="button" class="only-modal-close" data-close-modal="pdf-gate-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="only-modal-summary">
+        <span style="color:#b7e2cd;">Submit once to unlock every ONLY technical brief immediately.</span>
+        <span style="color:var(--ink-muted); font-size:11.5px;">0 spam · Logged securely in our self-hosted Medusa CRM.</span>
+      </div>
+      <div id="pdf-gate-err" class="only-modal-err"></div>
+      <div class="grid-2" style="gap:10px;">
+        <div class="field">
+          <label for="pdf-lead-name">Your Name</label>
+          <input id="pdf-lead-name" type="text" placeholder="Alex Rivera" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="pdf-lead-company">Company / Agency</label>
+          <input id="pdf-lead-company" type="text" placeholder="37.agency" autocomplete="organization" />
+        </div>
+      </div>
+      <div class="grid-2" style="gap:10px;">
+        <div class="field">
+          <label for="pdf-lead-email">Work Email</label>
+          <input id="pdf-lead-email" type="email" placeholder="alex@company.com" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="pdf-lead-stack">Primary Stack</label>
+          <select id="pdf-lead-stack">
+            <option value="MedusaJS v2">MedusaJS v2</option>
+            <option value="Vendure v2 / v3">Vendure v2 / v3</option>
+            <option value="RustCommerce / Rust">RustCommerce / Rust</option>
+            <option value="ERP / Custom Backend">ERP / Custom Backend</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px;">
+        <button type="button" class="btn btn-sm" data-close-modal="pdf-gate-modal">Cancel</button>
+        <button type="button" id="btn-pdf-unlock" class="btn btn-sm btn-primary">Unlock &amp; Open PDF →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ONLY WASM Stripe + Medusa Checkout Modal -->
+  <div id="checkout-modal" class="only-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="co-title">
+    <div class="only-modal">
+      <div class="only-modal-head">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <span id="co-mode-tag" class="tag tag-sage" style="width:fit-content;">MedusaJS + Stripe Checkout</span>
+          <h3 id="co-title" style="font-size:18px; font-weight:600; color:#f4f5f8;">Purchase WASM License</h3>
+          <p id="co-subtitle" style="font-size:12.5px; color:var(--ink-secondary);"></p>
+        </div>
+        <button type="button" class="only-modal-close" data-close-modal="checkout-modal" aria-label="Close">✕</button>
+      </div>
+
+      <div class="only-modal-summary">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong id="co-tier-name" style="color:#f2f4f8;">Starter</strong>
+          <strong id="co-price-display" style="font-family:var(--mono); color:#b7e2cd;">$490 / mo</strong>
+        </div>
+        <span id="co-tier-meta" style="color:var(--ink-secondary); font-size:12px;">1 production store · Offline Ed25519 key bound to 797B WASM SHA-256</span>
+      </div>
+
+      <div id="co-err" class="only-modal-err"></div>
+
+      <!-- Step 1: Buyer Details Form -->
+      <div id="co-step-form" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="grid-2" style="gap:10px;">
+          <div class="field">
+            <label for="co-name">Your Name</label>
+            <input id="co-name" type="text" placeholder="Jordan Lee" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="co-company">Company / Agency (Licensee)</label>
+            <input id="co-company" type="text" placeholder="Acme Commerce Ltd" autocomplete="organization" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="co-email">Work Email (Receipt &amp; License Portal Access)</label>
+          <input id="co-email" type="email" placeholder="jordan@acme.com" autocomplete="email" />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px;">
+          <button type="button" class="btn btn-sm" data-close-modal="checkout-modal">Cancel</button>
+          <button type="button" id="btn-co-start" class="btn btn-sm btn-primary">Continue to Stripe Payment →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Stripe Sandbox Confirmation (shown when STRIPE_SECRET_KEY is not configured yet) -->
+      <div id="co-step-sandbox" style="display:none; flex-direction:column; gap:12px;">
+        <div class="stripe-card-pill">
+          <span>Stripe Test Card · VISA •••• 4242</span>
+          <span class="tag tag-sand">Sandbox Mode</span>
+        </div>
+        <p style="font-size:12px; color:var(--ink-secondary); line-height:1.5;">
+          <code>STRIPE_SECRET_KEY</code> is not set in Medusa <code>.env</code> yet—running in instant Sandbox Checkout mode.
+          Confirming below creates a real <strong>MedusaJS Order</strong>, files a <strong>CRM Deal</strong>, and mints your live signed <strong>Ed25519 WASM License Key</strong>.
+        </p>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" id="btn-co-back" class="btn btn-sm">← Back</button>
+          <button type="button" id="btn-co-confirm-sandbox" class="btn btn-sm btn-sage">Complete Order &amp; Mint Key ✓</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Issued License Key Delivery -->
+      <div id="co-step-done" style="display:none; flex-direction:column; gap:12px;">
+        <div class="only-modal-ok">
+          <strong id="co-done-headline">✓ Order Confirmed &amp; Ed25519 Key Minted</strong>
+          <span id="co-done-meta" style="font-family:var(--mono); font-size:11.5px;"></span>
+        </div>
+        <pre id="co-done-key" class="code" style="border:1px solid #2b3242; border-radius:8px; background:#090b0f; max-height:130px;"></pre>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
+          <a class="btn btn-sm btn-wasm" href="./assets/onlyos_margin_gate.wasm" download="onlyos_margin_gate.wasm">
+            <img src="./assets/wasm-icon.png" class="ico-wasm" alt="WASM" />
+            Download 797B WASM
+          </a>
+          <div style="display:flex; gap:8px;">
+            <button type="button" id="btn-co-copy-key" class="btn btn-sm btn-sage">Copy Key</button>
+            <button type="button" class="btn btn-sm btn-primary" data-close-modal="checkout-modal">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Customer License Management Portal -->
+  <div id="portal-modal" class="only-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="portal-title">
+    <div class="only-modal" style="max-width:560px;">
+      <div class="only-modal-head">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <span class="tag" style="width:fit-content;">Self-Service License Portal</span>
+          <h3 id="portal-title" style="font-size:18px; font-weight:600; color:#f4f5f8;">Manage Your ONLY WASM Licenses</h3>
+          <p style="font-size:12.5px; color:var(--ink-secondary);">Look up active keys, Medusa order IDs, store allowances, and expiry dates by work email.</p>
+        </div>
+        <button type="button" class="only-modal-close" data-close-modal="portal-modal" aria-label="Close">✕</button>
+      </div>
+      <div style="display:flex; gap:8px; align-items:flex-end;">
+        <div class="field" style="flex:1;">
+          <label for="portal-email-input">Work Email</label>
+          <input id="portal-email-input" type="email" placeholder="you@company.com" />
+        </div>
+        <button type="button" id="btn-portal-lookup" class="btn btn-sm btn-primary" style="height:38px;">Look Up Keys</button>
+      </div>
+      <div id="portal-err" class="only-modal-err"></div>
+      <div id="portal-results" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

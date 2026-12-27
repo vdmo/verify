@@ -1,0 +1,14 @@
+{
+  "name": "only-verify-storefront",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ONLY — 797-Byte Formally Proven WebAssembly Verification Storefront (MedusaJS v2 + Stripe + Offline Ed25519 Licensing + PDF Lead Gate)",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

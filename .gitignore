@@ -1,0 +1,15 @@
+# Environment & secrets (NEVER commit private keys or leads!)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.onlyos-keys/
+
+# Local lead logs & runtime artifacts
+pilot-leads.jsonl
+pdf-leads.jsonl
+*.log
+node_modules/
+.DS_Store
+Thumbs.db

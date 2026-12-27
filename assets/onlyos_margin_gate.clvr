@@ -1,0 +1,98 @@
+// ONLYOS Fail-Closed Equilibrium, Margin Floor & Discount Cap Kernel
+// Zero ambient authority, @noabort (zero runtime traps), zero heap, formally proven by bitvector kernel.
+
+@noabort
+export fun verifyEquilibrium(
+  subtotal: U64,
+  tax: U64,
+  discount: U64,
+  submittedTotal: U64
+): Bool =
+  if (subtotal > 10000000000u64 || tax > 10000000000u64 || discount > subtotal || submittedTotal > 10000000000u64) {
+    false
+  } else {
+    (subtotal + tax) == (submittedTotal + discount)
+  }
+
+@noabort
+export fun verifyMarginFloor(
+  costCents: U64,
+  priceCents: U64,
+  minMarginPct: U64
+): Bool =
+  if (priceCents == 0u64 || priceCents > 1000000000u64 || costCents > priceCents || minMarginPct > 100u64) {
+    false
+  } else {
+    val profit: U64 = priceCents - costCents
+    val lhs: U64 = profit * 100u64
+    val rhs: U64 = (priceCents & 0x3FFFFFFFu64) * (minMarginPct & 0x7Fu64)
+    lhs >= rhs
+  }
+
+@noabort
+export fun verifyDiscountCap(
+  subtotalCents: U64,
+  discountCents: U64,
+  maxDiscountPct: U64
+): Bool =
+  if (subtotalCents > 1000000000u64 || discountCents > subtotalCents || maxDiscountPct > 100u64) {
+    false
+  } else {
+    val lhs: U64 = discountCents * 100u64
+    val rhs: U64 = (subtotalCents & 0x3FFFFFFFu64) * (maxDiscountPct & 0x7Fu64)
+    lhs <= rhs
+  }
+
+@noabort
+export fun gateOrder(
+  subtotal: U64,
+  tax: U64,
+  discount: U64,
+  submittedTotal: U64,
+  cost: U64,
+  minMarginPct: U64,
+  maxDiscountPct: U64
+): Bool =
+  verifyEquilibrium(subtotal, tax, discount, submittedTotal) &&
+  verifyMarginFloor(cost, submittedTotal, minMarginPct) &&
+  verifyDiscountCap(subtotal, discount, maxDiscountPct)
+
+// Formal Laws — mathematically proven for ALL 2^64 inputs by Clever's built-in bitvector kernel
+
+law eqRejectsOverDiscount(subtotal: U64, tax: U64, discount: U64, total: U64):
+  !(discount > subtotal) || !verifyEquilibrium(subtotal, tax, discount, total)
+  proof by bv
+
+law marginRejectsLoss(cost: U64, price: U64, floorPct: U64):
+  !(cost > price) || !verifyMarginFloor(cost, price, floorPct)
+  proof by bv
+
+law marginRejectsZeroPrice(cost: U64, floorPct: U64):
+  !verifyMarginFloor(cost, 0u64, floorPct)
+  proof by bv
+
+law gateNeverAllowsMarginBreach(
+  subtotal: U64,
+  tax: U64,
+  discount: U64,
+  submittedTotal: U64,
+  cost: U64,
+  minMarginPct: U64,
+  maxDiscountPct: U64
+):
+  !gateOrder(subtotal, tax, discount, submittedTotal, cost, minMarginPct, maxDiscountPct) ||
+  verifyMarginFloor(cost, submittedTotal, minMarginPct)
+  proof by bv
+
+law gateNeverAllowsImbalance(
+  subtotal: U64,
+  tax: U64,
+  discount: U64,
+  submittedTotal: U64,
+  cost: U64,
+  minMarginPct: U64,
+  maxDiscountPct: U64
+):
+  !gateOrder(subtotal, tax, discount, submittedTotal, cost, minMarginPct, maxDiscountPct) ||
+  verifyEquilibrium(subtotal, tax, discount, submittedTotal)
+  proof by bv

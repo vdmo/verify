@@ -1,0 +1,153 @@
+{
+  "schema": "clever-trust-receipt/1",
+  "verdict": "pass",
+  "relaxed": [],
+  "entry": "onlyos_margin_gate.clvr",
+  "sources": [
+    {"file": "onlyos_margin_gate.clvr", "sha256": "sha256:eb00bc0a4af51794146e6111058ffb2816e0b105cc46e81ae3f9de092888e4f1"}
+  ],
+  "core": "sha256:6b5db11cb0848f6edb777e78ea61ed58cdee664ed48fc58b18678e15d781c4ed",
+  "compiler": {"version": "0.4.3", "sha256": "sha256:5235bfd2052d0fad5dc6826220794becfed4e431a8bd3b0df325f95e24d5f514", "lean": "4.34.0"},
+  "proofs": {"lean": "4.34.0", "lean_verdicts": "checked by Lean in this run", "kernel_verdicts": "checked by Clever's kernel in this run"},
+  "c": {"built": true, "sha256": "sha256:80addfb69564d5d760127784619c84725e4f4b1452c495c7affb8d36ee752f9b"},
+  "wasm": {"built": true, "sha256": "sha256:d5692f7601165b544728c7dca66ba7ae791f2d3b4c55d1718ffba608102d69bd", "route": "direct (Clever's emitter)"},
+  "checks": [
+    {
+      "id": "noabort",
+      "status": "pass",
+      "relaxed": false,
+      "count": 0,
+      "summary": "4 obligations hold on the C build: 0 strict, 4 plain (resource, boundary and host traps excluded)",
+      "places": [],
+      "strict": 0,
+      "plain": 4
+    },
+    {
+      "id": "prove",
+      "status": "pass",
+      "relaxed": false,
+      "count": 0,
+      "summary": "5 of 5 laws proven",
+      "places": []
+    },
+    {
+      "id": "axioms",
+      "status": "pass",
+      "relaxed": false,
+      "count": 0,
+      "summary": "no proof rests on an axiom other than propext, Classical.choice and Quot.sound",
+      "places": [],
+      "used": []
+    },
+    {
+      "id": "c-traps",
+      "status": "pass",
+      "relaxed": false,
+      "count": 0,
+      "summary": "0 trap sites (4 functions reachable from 4 exports)",
+      "places": []
+    },
+    {
+      "id": "c-heap",
+      "status": "pass",
+      "relaxed": false,
+      "count": 0,
+      "summary": "0 heap identifiers (4 functions reachable from 4 exports)",
+      "places": []
+    },
+    {
+      "id": "wasm-imports",
+      "status": "pass",
+      "relaxed": false,
+      "count": 0,
+      "summary": "0 imports",
+      "places": [],
+      "bytes": 797
+    },
+    {
+      "id": "wasm-unreachable",
+      "status": "pass",
+      "relaxed": false,
+      "count": 0,
+      "summary": "0 reachable `unreachable` (4 of 4 functions reachable; 4 in dead code)",
+      "places": [],
+      "bytes": 797
+    },
+    {
+      "id": "unsafe",
+      "status": "pass",
+      "relaxed": false,
+      "count": 0,
+      "summary": "0 `unsafe` in 1 files",
+      "places": []
+    },
+    {
+      "id": "sorry",
+      "status": "pass",
+      "relaxed": false,
+      "count": 0,
+      "summary": "0 `sorry` in 1 files",
+      "places": []
+    },
+    {
+      "id": "axiom",
+      "status": "pass",
+      "relaxed": false,
+      "count": 0,
+      "summary": "0 `axiom` in 1 files",
+      "places": []
+    },
+    {
+      "id": "declassify",
+      "status": "not-applicable",
+      "relaxed": false,
+      "count": 0,
+      "summary": "no `declassify`",
+      "places": []
+    }
+  ],
+  "laws": [
+    {
+      "name": "eqRejectsOverDiscount",
+      "kind": "law",
+      "function": null,
+      "status": "proven (clever kernel)",
+      "axioms": [],
+      "message": "bv"
+    },
+    {
+      "name": "marginRejectsLoss",
+      "kind": "law",
+      "function": null,
+      "status": "proven (clever kernel)",
+      "axioms": [],
+      "message": "bv"
+    },
+    {
+      "name": "marginRejectsZeroPrice",
+      "kind": "law",
+      "function": null,
+      "status": "proven (clever kernel)",
+      "axioms": [],
+      "message": "bv"
+    },
+    {
+      "name": "gateNeverAllowsMarginBreach",
+      "kind": "law",
+      "function": null,
+      "status": "proven (clever kernel)",
+      "axioms": [],
+      "message": "bv"
+    },
+    {
+      "name": "gateNeverAllowsImbalance",
+      "kind": "law",
+      "function": null,
+      "status": "proven (clever kernel)",
+      "axioms": [],
+      "message": "bv"
+    }
+  ],
+  "declassify": [],
+  "not_checked": ["the C compiler, the linker, the CPU and the wasm engine (`clever trust` lists the trusted base)", "traps and allocations of external functions and of the host", "wasm traps other than `unreachable` (a division, a memory access out of bounds)", "the compiler's prelude and runtime as source (they are part of the compiler)", "that a law says what is meant: `clever mutate` shows what the laws leave open", "side channels beyond the secrecy rules (`clever secrets` lists them)"]
+}
