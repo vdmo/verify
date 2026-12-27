@@ -79,11 +79,17 @@ a { color: inherit; text-decoration: none; }
   gap: 18px;
   font-size: 12.5px;
   color: var(--ink-secondary);
-  white-space: nowrap;
 }
-.nav-links a { transition: color 0.15s ease; white-space: nowrap; }
-.nav-links a:hover { color: var(--ink); }
+.nav-links > a { transition: color 0.15s ease; white-space: nowrap; }
+.nav-links > a:hover { color: var(--ink); }
 .nav .btn { white-space: nowrap; }
+.nav-links .nav-dd-menu,
+.nav-links .nav-dd-menu a,
+.nav-links .nav-dd-menu p,
+.nav-links .nav-dd-menu span,
+.nav-links .nav-dd-menu strong {
+  white-space: normal;
+}
 
 /* Responsive Stripe/Linear-Class Products Mega-Menu Dropdown */
 .nav-dd {
@@ -1753,5 +1759,7 @@ footer {
 
 @media (max-width: 900px) {
   .metrics-bar, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-  .nav-links { display: none; }
+  .nav-links > a { display: none; }
+  .nav-inner { gap: 10px; }
+  .nav .btn-doc { display: none; }
 }
