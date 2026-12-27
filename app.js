@@ -863,6 +863,27 @@ const TIER_CATALOG = {
     one_time: 2500,
     meta: "Bespoke bitvector-proven .clvr WASM build + clever-trust-receipt/1 + Ed25519 key",
   },
+  MEDUSA_V2_PLUGIN: {
+    id: "MEDUSA_V2_PLUGIN",
+    name: "MedusaJS v2 Plugin",
+    monthly: 490,
+    annual: 4900,
+    meta: "1 production MedusaJS v2 store · 797B WASM gate, RFQ Intake, CFO Firewall & Auditor Packet",
+  },
+  VENDURE_PLUGIN: {
+    id: "VENDURE_PLUGIN",
+    name: "Vendure v2 / v3 Plugin",
+    monthly: 490,
+    annual: 4900,
+    meta: "1 production Vendure v2/v3 store · Zero-sidecar wasmOnly OrderProcess & NestJS receipt",
+  },
+  EMBED_WIDGET: {
+    id: "EMBED_WIDGET",
+    name: "Embeddable Trust Widget",
+    monthly: 99,
+    annual: 990,
+    meta: "Up to 10 branded domains · Shadow DOM live SHA-256 Trust Badge & Attack Sandbox",
+  },
 };
 
 let activeBilling = "monthly";
