@@ -428,6 +428,9 @@ function animateMotionTrack({ eqOk, mfOk, dcOk, allOk, subNum, totNum, marginPct
       const el = $(id);
       if (el) { el.className = "tag"; el.textContent = "Checking…"; }
     });
+    $("svg-g1-sub").textContent = "Checking…";
+    $("svg-g2-sub").textContent = `Min ${floorPct}% floor`;
+    $("svg-g3-sub").textContent = `Max ${capPct}% cap`;
     $("node-end-ring")?.setAttribute("stroke", DIM);
     const ei = $("node-end-icon");
     if (ei) { ei.setAttribute("fill", "#8b92a3"); ei.textContent = "…"; }
@@ -488,6 +491,8 @@ function animateMotionTrack({ eqOk, mfOk, dcOk, allOk, subNum, totNum, marginPct
       if (failGate === 1) {
         $("c-mf").className = "tag"; $("c-mf").textContent = "Halted";
         $("c-dc").className = "tag"; $("c-dc").textContent = "Halted";
+        $("svg-g2-sub").textContent = "Halted";
+        $("svg-g3-sub").textContent = "Halted";
       }
     }
     if (g1Done && (failGate === 0 || failGate >= 2) && !g2Done && x >= stops[2] - 26) {
@@ -496,6 +501,7 @@ function animateMotionTrack({ eqOk, mfOk, dcOk, allOk, subNum, totNum, marginPct
       setSeg("seg-2", mfOk ? SAGE : CLAY, 0.85);
       if (failGate === 2) {
         $("c-dc").className = "tag"; $("c-dc").textContent = "Halted";
+        $("svg-g3-sub").textContent = "Halted";
       }
     }
     if (g2Done && (failGate === 0 || failGate >= 3) && !g3Done && x >= stops[3] - 26) {
