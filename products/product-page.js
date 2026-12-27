@@ -95,8 +95,8 @@ function injectModals() {
     <div class="only-modal">
       <div class="only-modal-head">
         <div>
-          <span class="tag tag-sage">Instant PDF Access · Unlock Once</span>
-          <h3 style="font-size:18px; color:#f4f5f8; margin-top:6px;">Unlock ONLY Technical Brief</h3>
+          <span class="tag tag-sage">ONLY Documentation Access · Unlock Once</span>
+          <h3 style="font-size:18px; color:#f4f5f8; margin-top:6px;">Unlock ONLY Documentation</h3>
           <p id="p-pdf-doc" style="font-size:12.5px; color:var(--ink-secondary);"></p>
         </div>
         <button type="button" class="only-modal-close" data-p-close="p-pdf-modal">✕</button>
@@ -114,8 +114,26 @@ function injectModals() {
       </div>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button type="button" class="btn btn-sm" data-p-close="p-pdf-modal">Cancel</button>
-        <button type="button" id="p-pdf-go" class="btn btn-sm btn-primary">Unlock &amp; Open PDF →</button>
+        <button type="button" id="p-pdf-go" class="btn btn-sm btn-primary">Unlock &amp; Open Document →</button>
       </div>
+    </div>
+  </div>
+  <div id="p-portal-modal" class="only-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="only-modal" style="max-width:620px;">
+      <div class="only-modal-head">
+        <div>
+          <span class="tag tag-sage">ONLY Client Portal · Powered by MedusaJS</span>
+          <h3 style="font-size:18px; color:#f4f5f8; margin-top:6px;">Client Account, Licenses &amp; Downloads</h3>
+          <p style="font-size:12.5px; color:var(--ink-secondary);">Access your Ed25519 keys, Medusa orders, CRM onboarding status, and unlocked ONLY documentation.</p>
+        </div>
+        <button type="button" class="only-modal-close" data-p-close="p-portal-modal">✕</button>
+      </div>
+      <div style="display:flex; gap:8px; align-items:flex-end;">
+        <div class="field" style="flex:1;"><label>Client Work Email</label><input id="p-portal-email" type="email" placeholder="you@company.com" /></div>
+        <button type="button" id="p-portal-go" class="btn btn-sm btn-primary" style="height:38px;">Access Account</button>
+      </div>
+      <div id="p-portal-err" class="only-modal-err"></div>
+      <div id="p-portal-res" style="display:flex; flex-direction:column; gap:10px;"></div>
     </div>
   </div>`;
   document.body.appendChild(wrap);
@@ -225,9 +243,41 @@ function injectModals() {
       $("p-pdf-modal").classList.remove("open");
       if (pendingPdf.href) window.open(pendingPdf.href, "_blank", "noopener");
     } else {
-      err.textContent = d?.error || "Could not unlock PDF.";
+      err.textContent = d?.error || "Could not unlock document.";
       err.style.display = "block";
     }
+  });
+
+  $("p-portal-go").addEventListener("click", async () => {
+    const email = ($("p-portal-email").value || "").trim();
+    const err = $("p-portal-err");
+    const res = $("p-portal-res");
+    err.style.display = "none";
+    res.innerHTML = "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      err.textContent = "Please enter your work email.";
+      err.style.display = "block";
+      return;
+    }
+    const r = await fetch("/api/commerce/portal", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    const d = await r.json();
+    if (!r.ok || !d?.ok) {
+      err.textContent = d?.error || "Portal error";
+      err.style.display = "block";
+      return;
+    }
+    if (!d.has_account) {
+      res.innerHTML = `<div class="only-modal-summary" style="color:var(--ink-secondary);">No account found for ${email} yet.</div>`;
+      return;
+    }
+    localStorage.setItem(PDF_KEY, JSON.stringify({ name: d.company || email, email, company: d.company || "", stack: "ONLY Client Portal", unlock_token: "portal_verified" }));
+    const lics = (d.licenses || []).map((l) => `<div class="portal-license-item"><div style="display:flex;justify-content:space-between;"><strong>${l.id} · ${l.company}</strong><span class="tag tag-sage">${l.tier} · ${l.status}</span></div><div style="font-family:var(--mono);font-size:11px;color:var(--ink-secondary);">${l.max_tenants} stores · Expires ${String(l.expires_at).slice(0, 10)}${l.medusa_order_id ? ` · ${l.medusa_order_id}` : ""}</div></div>`).join("");
+    const dls = (d.downloads || []).map((dl) => `<div class="portal-license-item" style="flex-direction:row;align-items:center;justify-content:space-between;"><strong>${dl.label}</strong><a class="code-copy-btn is-sage" href="${dl.href}" ${dl.download ? "download" : 'target="_blank"'}>${dl.download ? "Download ↓" : "Open ↗"}</a></div>`).join("");
+    res.innerHTML = `<div class="only-modal-summary"><strong style="color:#f4f5f8;">${d.company || email}</strong><span style="font-family:var(--mono);font-size:11px;color:#9ad3b7;">${(d.licenses || []).length} Keys · ${(d.orders || []).length} Medusa Orders · All ONLY Docs Unlocked</span></div>${lics}${dls}`;
   });
 }
 
@@ -288,6 +338,14 @@ export function initProductPage() {
   }
   document.querySelectorAll("[data-p-buy]").forEach((b) =>
     b.addEventListener("click", () => openProductCheckout(b.getAttribute("data-p-buy")))
+  );
+  document.querySelectorAll("[data-p-portal]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const saved = getSavedLead();
+      if (saved?.email && !$("p-portal-email").value) $("p-portal-email").value = saved.email;
+      $("p-portal-err").style.display = "none";
+      $("p-portal-modal").classList.add("open");
+    })
   );
   document.querySelectorAll("a[data-pdf-doc]").forEach((a) =>
     a.addEventListener("click", (e) => {

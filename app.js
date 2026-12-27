@@ -1400,14 +1400,14 @@ $("btn-portal-lookup").addEventListener("click", async () => {
   listEl.innerHTML = "";
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-    errEl.textContent = "Please enter the work email used during checkout or pilot signup.";
+    errEl.textContent = "Please enter the work email used during checkout, pilot signup, or documentation unlock.";
     errEl.style.display = "block";
     return;
   }
 
   const btn = $("btn-portal-lookup");
   btn.disabled = true;
-  btn.textContent = "Searching…";
+  btn.textContent = "Loading Account…";
   try {
     const resp = await fetch("/api/commerce/portal", {
       method: "POST",
@@ -1416,33 +1416,130 @@ $("btn-portal-lookup").addEventListener("click", async () => {
     });
     const data = await resp.json();
     if (!resp.ok || !data?.ok) {
-      errEl.textContent = data?.error || "Could not look up licenses.";
+      errEl.textContent = data?.error || "Could not load client account.";
       errEl.style.display = "block";
-    } else if (!data.licenses?.length) {
-      listEl.innerHTML = `<div class="only-modal-summary" style="color:var(--ink-secondary);">No licenses found for <strong>${escHtml(email)}</strong> yet. Start a 14-Day Pilot or choose a tier below.</div>`;
+    } else if (!data.has_account) {
+      listEl.innerHTML = `<div class="only-modal-summary" style="color:var(--ink-secondary);">No account found for <strong>${escHtml(email)}</strong> yet. Start a free 14-Day Pilot or choose a tier to activate your ONLY Client Portal.</div>`;
     } else {
-      listEl.innerHTML = data.licenses
+      // Verified client -> automatically unlock all ONLY PDFs in this browser session
+      try {
+        localStorage.setItem(
+          PDF_UNLOCK_STORAGE_KEY,
+          JSON.stringify({
+            name: data.company || email,
+            email,
+            company: data.company || "",
+            stack: "ONLY Client Portal",
+            unlock_token: "portal_verified",
+            unlocked_at: new Date().toISOString(),
+          })
+        );
+      } catch {}
+
+      const licenses = data.licenses || [];
+      const orders = data.orders || [];
+      const deals = data.crm_deals || [];
+      const downloads = data.downloads || [];
+
+      const licHtml = licenses.length
+        ? licenses
+            .map(
+              (l) => `
+          <div class="portal-license-item">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong style="font-family:var(--mono); font-size:12.5px; color:#f2f4f8;">${escHtml(l.id)} · ${escHtml(l.company)}</strong>
+              <span class="tag ${l.status === "ACTIVE" ? "tag-sage" : "tag-clay"}">${escHtml(l.tier)} · ${escHtml(l.status)}</span>
+            </div>
+            <div style="font-family:var(--mono); font-size:11px; color:var(--ink-secondary);">
+              ${l.max_tenants} stores · Expires ${escHtml(String(l.expires_at).slice(0, 10))}${l.medusa_order_id ? ` · Order ${escHtml(l.medusa_order_id)}` : ""}
+            </div>
+            ${
+              l.license_key
+                ? `<div style="display:flex; gap:8px; align-items:center; justify-content:space-between;">
+                    <code style="font-family:var(--mono); font-size:10.5px; color:#9ad3b7; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:390px;">ONLYOS_LICENSE_KEY=${escHtml(l.license_key)}</code>
+                    <button type="button" class="code-copy-btn is-sage" data-copy-portal-key="${escHtml(l.license_key)}">Copy Key</button>
+                  </div>`
+                : ""
+            }
+          </div>`
+            )
+            .join("")
+        : `<div class="only-modal-summary" style="color:var(--ink-secondary);">No active license keys yet. Generate a 14-Day Pilot or select a Founding 50% plan.</div>`;
+
+      const ordersHtml =
+        (orders.length
+          ? orders
+              .map(
+                (o) => `
+            <div class="portal-license-item">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <strong style="font-family:var(--mono); font-size:12px; color:#f2f4f8;">${escHtml(o.id)}</strong>
+                <span class="tag tag-sage">${escHtml(o.status)} · ${escHtml(o.currency_code)}</span>
+              </div>
+              <div style="font-family:var(--mono); font-size:11px; color:var(--ink-secondary);">
+                ${o.tier ? `Product: ${escHtml(o.tier)} · ` : ""}${o.license_id ? `License: ${escHtml(o.license_id)} · ` : ""}${escHtml(String(o.created_at).slice(0, 10))}
+              </div>
+            </div>`
+              )
+              .join("")
+          : "") +
+        (deals.length
+          ? deals
+              .map(
+                (d) => `
+            <div class="portal-license-item">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <strong style="font-size:12.5px; color:#f2f4f8;">Account Record · ${escHtml(d.id)}</strong>
+                <span class="tag tag-sand">${escHtml(d.stage)}</span>
+              </div>
+              <div style="font-size:12px; color:var(--ink-secondary);">${escHtml(d.onboarding_task)}</div>
+              <div style="font-family:var(--mono); font-size:10.5px; color:var(--ink-muted);">Specialist: ${escHtml(d.assigned_specialist)} · Receipt: ${escHtml(String(d.ed25519_receipt_sig || "").slice(0, 20))}…</div>
+            </div>`
+              )
+              .join("")
+          : "");
+
+      const downloadsHtml = downloads
         .map(
-          (l) => `
-        <div class="portal-license-item">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <strong style="font-family:var(--mono); font-size:12.5px; color:#f2f4f8;">${escHtml(l.id)} · ${escHtml(l.company)}</strong>
-            <span class="tag ${l.status === "ACTIVE" ? "tag-sage" : "tag-clay"}">${escHtml(l.tier)} · ${escHtml(l.status)}</span>
-          </div>
-          <div style="font-family:var(--mono); font-size:11px; color:var(--ink-secondary);">
-            ${l.max_tenants} stores · Expires ${escHtml(String(l.expires_at).slice(0, 10))}${l.medusa_order_id ? ` · Order ${escHtml(l.medusa_order_id)}` : ""}
-          </div>
-          ${
-            l.license_key
-              ? `<div style="display:flex; gap:8px; align-items:center; justify-content:space-between;">
-                  <code style="font-family:var(--mono); font-size:10.5px; color:#9ad3b7; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:340px;">ONLYOS_LICENSE_KEY=${escHtml(l.license_key)}</code>
-                  <button type="button" class="code-copy-btn is-sage" data-copy-portal-key="${escHtml(l.license_key)}">Copy Key</button>
-                </div>`
-              : ""
-          }
-        </div>`
+          (dl) => `
+          <div class="portal-license-item" style="flex-direction:row; align-items:center; justify-content:space-between;">
+            <div style="display:flex; flex-direction:column; gap:2px;">
+              <strong style="font-size:12.5px; color:#f2f4f8;">${escHtml(dl.label)}</strong>
+              <span style="font-family:var(--mono); font-size:10.5px; color:var(--ink-muted);">${escHtml(dl.kind)}</span>
+            </div>
+            <a class="code-copy-btn is-sage" href="${escHtml(dl.href)}" ${dl.download ? "download" : 'target="_blank" rel="noopener"'}>${dl.download ? "Download ↓" : "Open PDF ↗"}</a>
+          </div>`
         )
         .join("");
+
+      listEl.innerHTML = `
+        <div class="only-modal-summary" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+          <div>
+            <strong style="color:#f4f5f8;">${escHtml(data.company || email)}</strong>
+            <span style="display:block; font-family:var(--mono); font-size:11px; color:#9ad3b7;">${escHtml(email)} · MedusaJS Account Verified</span>
+          </div>
+          <span class="tag tag-sage">${licenses.length} Keys · ${orders.length} Orders</span>
+        </div>
+        <div class="portal-tabs" id="portal-tabs">
+          <button type="button" class="portal-tab active" data-ptab="licenses">Licenses &amp; Keys (${licenses.length})</button>
+          <button type="button" class="portal-tab" data-ptab="orders">Orders &amp; Account (${orders.length + deals.length})</button>
+          <button type="button" class="portal-tab" data-ptab="downloads">Downloads &amp; Docs (${downloads.length})</button>
+        </div>
+        <div data-ppanel="licenses" style="display:flex; flex-direction:column; gap:8px;">${licHtml}</div>
+        <div data-ppanel="orders" style="display:none; flex-direction:column; gap:8px;">${ordersHtml || '<div class="only-modal-summary" style="color:var(--ink-secondary);">No Medusa orders recorded yet.</div>'}</div>
+        <div data-ppanel="downloads" style="display:none; flex-direction:column; gap:8px;">${downloadsHtml}</div>
+      `;
+
+      listEl.querySelectorAll("#portal-tabs .portal-tab").forEach((tb) => {
+        tb.addEventListener("click", () => {
+          const k = tb.getAttribute("data-ptab");
+          listEl.querySelectorAll("#portal-tabs .portal-tab").forEach((b) => b.classList.toggle("active", b === tb));
+          listEl.querySelectorAll("[data-ppanel]").forEach((p) => {
+            p.style.display = p.getAttribute("data-ppanel") === k ? "flex" : "none";
+          });
+        });
+      });
+
       listEl.querySelectorAll("[data-copy-portal-key]").forEach((b) => {
         b.addEventListener("click", async () => {
           const k = b.getAttribute("data-copy-portal-key");
@@ -1459,7 +1556,7 @@ $("btn-portal-lookup").addEventListener("click", async () => {
     errEl.style.display = "block";
   } finally {
     btn.disabled = false;
-    btn.textContent = "Look Up Keys";
+    btn.textContent = "Access Account";
   }
 });
 

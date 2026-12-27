@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONLY Documentation — Architecture, Whitepapers &amp; Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/index.html" class="brand">
+        <svg width="26" height="20" viewBox="0 0 40 31" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ONLY Logo">
+          <g transform="matrix(1.0154,0.00530994,-0.00530994,1.0154,-89.8239,-37.2964)">
+            <path d="M88.729,51.05C88.73,48.27 90.079,45.811 92.142,44.324C93.376,43.338 95.055,42.561 97.341,42.29C105.702,41.302 108.2,36.165 108.2,36.165C108.2,36.165 110.699,41.302 119.059,42.29C121.345,42.561 123.025,43.338 124.259,44.324C126.321,45.811 127.671,48.27 127.672,51.05L127.672,51.053C127.672,53.869 126.287,56.357 124.179,57.837C122.953,58.794 121.296,59.544 119.059,59.809C110.699,60.798 108.2,65.934 108.2,65.934C108.2,65.934 105.702,60.798 97.341,59.809C95.104,59.544 93.448,58.794 92.221,57.837C90.113,56.357 88.729,53.869 88.729,51.053L88.729,51.05Z" fill="#ffffff"/>
+          </g>
+        </svg>
+        <span>ONLY</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/index.html#verify">Live Demo</a>
+        <div class="nav-dd">
+          <button type="button" class="nav-dd-trigger" style="color:var(--ink);" aria-haspopup="true" aria-expanded="false">
+            <span>Products</span>
+            <svg class="nav-dd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dd-menu" role="menu">
+            <div class="nav-dd-grid">
+              <div class="nav-dd-col">
+                <div class="nav-dd-label">Core Engine &amp; Adapters</div>
+                <a class="nav-dd-item" href="/products/wasm-kernel.html">
+                  <span class="nav-dd-tile" style="border-color:rgba(129,111,246,0.4); background:rgba(101,79,240,0.12);"><img src="/assets/wasm-icon.png" alt="WASM" /></span>
+                  <span class="nav-dd-copy"><strong>797-Byte WASM Kernel <span class="dd-arr">→</span></strong><span>Zero-import math gate proven across 2⁶⁴ inputs</span></span>
+                </a>
+                <a class="nav-dd-item" href="/products/medusa.html">
+                  <span class="nav-dd-tile" style="color:#a8b4e8;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V7.5a2 2 0 0 1 3.3-1.5L12 10.2l4.7-4.2A2 2 0 0 1 20 7.5V18"/><path d="M8.5 18v-5.5L12 15.5l3.5-3V18"/></svg></span>
+                  <span class="nav-dd-copy"><strong>ONLY for MedusaJS v2 <span class="dd-arr">→</span></strong><span>Draft Orders, RFQ intake &amp; native Admin UI</span></span>
+                </a>
+                <a class="nav-dd-item" href="/products/vendure.html">
+                  <span class="nav-dd-tile" style="color:#7fb7dc;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5L12 20l8.5-14.5"/><path d="M7.8 5.5L12 12.8l4.2-7.3"/></svg></span>
+                  <span class="nav-dd-copy"><strong>ONLY for Vendure v2 / v3 <span class="dd-arr">→</span></strong><span>Zero-sidecar wasmOnly OrderProcess plugin</span></span>
+                </a>
+                <a class="nav-dd-item" href="/products/widget.html">
+                  <span class="nav-dd-tile" style="color:#c2ade6;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 10L7 12l2.5 2"/><path d="M14.5 10L17 12l-2.5 2"/></svg></span>
+                  <span class="nav-dd-copy"><strong>Embeddable Trust Widget <span class="dd-arr">→</span></strong><span>2-line Shadow DOM SHA-256 badge for any site</span></span>
+                </a>
+              </div>
+              <div class="nav-dd-col">
+                <div class="nav-dd-label">Flagship Enterprise</div>
+                <a class="nav-dd-feature" href="/products/enterprise-pchi.html">
+                  <div>
+                    <span class="feat-pill">ProgressEntity + PCHI</span>
+                    <strong>Enterprise VPC &amp; Mission Control</strong>
+                    <p style="margin-top:6px;">Separates Desired, Observed &amp; Committed state with live drift alerts, ERP Shadow-Drift &amp; Rust 8.60 ns core.</p>
+                  </div>
+                  <span class="feat-cta">Explore Enterprise PCHI <span class="dd-arr">→</span></span>
+                </a>
+              </div>
+              <div class="nav-dd-col nav-dd-col-docs">
+                <div class="nav-dd-label">ONLY Documentation</div>
+                <a class="nav-dd-item" href="/docs.html">
+                  <span class="nav-dd-tile" style="color:#9ad3b7;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+                  <span class="nav-dd-copy"><strong>Documentation Hub <span class="dd-arr">→</span></strong><span>Architecture, research &amp; plain-English glossary</span></span>
+                </a>
+                <a class="nav-dd-item" href="/docs/ONLYOS-Enterprise-B2B-Capabilities-Brief.pdf" target="_blank" data-pdf-doc="ONLY Enterprise Platform Architecture">
+                  <span class="nav-dd-tile" style="color:#dc8f96;"><svg viewBox="0 0 24 24" fill="none"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="12.5" width="14.5" height="7" rx="1.6" fill="currentColor"/><text x="10.2" y="17.8" text-anchor="middle" fill="#101116" font-family="Plus Jakarta Sans, sans-serif" font-size="5.6" font-weight="800">PDF</text></svg></span>
+                  <span class="nav-dd-copy"><strong>Platform Architecture <span class="dd-arr">→</span></strong><span>5-page B2B capabilities &amp; governance dossier</span></span>
+                </a>
+                <a class="nav-dd-item" href="/docs/ONLYOS-Formal-Verification-WASM-Kernel-Brief.pdf" target="_blank" data-pdf-doc="ONLY Formal Proof Whitepaper">
+                  <span class="nav-dd-tile" style="color:#dc8f96;"><svg viewBox="0 0 24 24" fill="none"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="12.5" width="14.5" height="7" rx="1.6" fill="currentColor"/><text x="10.2" y="17.8" text-anchor="middle" fill="#101116" font-family="Plus Jakarta Sans, sans-serif" font-size="5.6" font-weight="800">PDF</text></svg></span>
+                  <span class="nav-dd-copy"><strong>Formal Proof Whitepaper <span class="dd-arr">→</span></strong><span>2⁶⁴ bitvector proofs &amp; 8.60 ns benchmarks</span></span>
+                </a>
+                <a class="nav-dd-item" href="/docs/ONLY-Custom-Conditions-WASM-Guide.pdf" target="_blank" data-pdf-doc="ONLY Custom Rules Engineering Guide">
+                  <span class="nav-dd-tile" style="color:#9ad3b7;"><svg viewBox="0 0 24 24" fill="none"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="12.5" width="14.5" height="7" rx="1.6" fill="currentColor"/><text x="10.2" y="17.8" text-anchor="middle" fill="#0d1713" font-family="Plus Jakarta Sans, sans-serif" font-size="5.6" font-weight="800">PDF</text></svg></span>
+                  <span class="nav-dd-copy"><strong>Custom Rules Guide <span class="dd-arr">→</span></strong><span>Add your own conditions &amp; custom .clvr laws</span></span>
+                </a>
+              </div>
+            </div>
+            <div class="nav-dd-footer">
+              <a href="/index.html#pricing">Compare All Plans &amp; ROI →</a>
+              <a class="dd-f50" href="/index.html#pricing">FOUNDER50 · 50% Off Lifetime</a>
+            </div>
+          </div>
+        </div>
+        <a href="/index.html#pricing">Pricing</a>
+        <a href="/index.html#adopt">Install</a>
+      </nav>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="button" class="btn btn-sm btn-elevated" data-p-portal>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Client Portal
+        </button>
+        <a class="btn btn-sm btn-primary" href="/index.html#pricing">Start Free Pilot</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="prod-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="/index.html">ONLY</a> <span>/</span> <span style="color:var(--ink);">Documentation</span></div>
+      <div class="tag tag-sage"><span class="dot"></span> ONLY Technical Library · Specifications · Whitepapers</div>
+      <h1>ONLY Documentation &amp;<br/><span style="font-family:var(--serif); font-style:italic; color:#b5d9c6;">Technical Reference.</span></h1>
+      <p class="lead">
+        Everything engineering leads, CFOs, agencies, and InfoSec auditors need to evaluate and deploy ONLY—from the market risks we eliminate to our five enterprise modules, plain-English glossary, and downloadable PDF specifications.
+      </p>
+
+      <div class="tabs" style="margin-top:26px; margin-bottom:0;" id="docs-tabs">
+        <button type="button" class="tab active" data-itab="research">Why Teams Deploy ONLY</button>
+        <button type="button" class="tab" data-itab="architecture">Five Core Capabilities</button>
+        <button type="button" class="tab" data-itab="glossary">Plain-English Glossary</button>
+        <button type="button" class="tab" data-itab="whitepapers">Whitepapers &amp; Guides (PDF)</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-smoke">
+    <div class="container">
+      <!-- TAB 1: Why Teams Deploy ONLY (Refined Executive Copy) -->
+      <div class="cmp-panel active" data-ipanel="research">
+        <div class="band-head">
+          <div>
+            <div class="eyebrow">Executive Research · Eliminating AI Deployment Risk</div>
+            <h2>Why Autonomous Commerce Hits a Legal &amp; Financial Wall</h2>
+            <p>
+              Every B2B commerce team wants AI to automate quoting, promotions, and catalog ops—yet CFOs and legal counsel stall rollouts because prompts and policy PDFs cannot mathematically stop bad transactions.
+            </p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card card-ix">
+            <span class="tag tag-clay" style="margin-bottom:10px;">Agency MSA Liability</span>
+            <h3>84% of Partner Contracts Leave Agencies Liable</h3>
+            <p>
+              While 59% of enterprise contracts now enforce AI clauses, only 2% insure AI output errors and 68% mandate zero-day data retention. ONLY replaces contractual guesswork with cryptographically signed runtime proofs.
+            </p>
+          </div>
+          <div class="card card-ix">
+            <span class="tag tag-sand" style="margin-bottom:10px;">Margin &amp; Catalog Drift</span>
+            <h3>Manual Email RFQs &amp; Silent ERP Price Drift</h3>
+            <p>
+              Up to 70% of B2B orders still arrive as messy emails or CSV attachments, while silent price and stock mismatches between SAP, NetSuite, or Odoo and headless checkout trigger costly month-end credit memos.
+            </p>
+          </div>
+          <div class="card card-ix">
+            <span class="tag tag-clay" style="margin-bottom:10px;">Agentic Attack Surface</span>
+            <h3>Buying Bots, Coupon Stacking &amp; Prompt Injection</h3>
+            <p>
+              As external procurement agents query storefronts automatically, a single stacked promotion or prompt-injected 95% discount can wipe out quarterly margin in seconds unless gated fail-closed before checkout.
+            </p>
+          </div>
+          <div class="card card-ix">
+            <span class="tag" style="margin-bottom:10px;">Procurement Readiness</span>
+            <h3>EU AI Act, ISO 42001 &amp; SOC 2 Require Live Evidence</h3>
+            <p>
+              Enterprise InfoSec teams now audit execution, not policy binders. ONLY generates 1-click SHA-256 evidence packets proving pinned models, human CFO sign-off, and zero data retention by construction.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Five Core Capabilities -->
+      <div class="cmp-panel" data-ipanel="architecture">
+        <div class="band-head">
+          <div>
+            <div class="eyebrow">ONLY Platform Architecture · Modular by Design</div>
+            <h2>One 797-Byte Core. Five Production Capabilities.</h2>
+            <p>
+              Deploy in 5 minutes with zero sidecars—then expand seamlessly to Rust <code>only-core</code> and <a href="/products/enterprise-pchi.html" style="color:#c9b7ef; text-decoration:underline;">ProgressEntity + PCHI Mission Control</a> when enterprise volume demands it.
+            </p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card card-ix">
+            <span class="step-num">CAPABILITY 01</span>
+            <h3>Messy Email &amp; CSV RFQ → Draft Order</h3>
+            <p>Extracts SKUs, quantities, and Net-30/60 terms from unstructured buyer emails into verified Medusa or Vendure Draft Orders—automatically escalating above CFO spend caps.</p>
+          </div>
+          <div class="card card-ix">
+            <span class="step-num">CAPABILITY 02</span>
+            <h3>ERP Shadow-Drift Reconciler</h3>
+            <p>Continuously reconciles SAP, NetSuite, Odoo, and Dynamics pricing, tax, and inventory—freezing drifted SKUs into <code>PENDING_RECONCILIATION</code> before bad orders settle.</p>
+          </div>
+          <div class="card card-ix">
+            <span class="step-num">CAPABILITY 03</span>
+            <h3>MCP / UCP Agentic Commerce Endpoint</h3>
+            <p>Publishes a governed JSON-RPC 2.0 endpoint (<code>/onlyos-mcp</code>) so customer buying bots can inspect tiers and submit RFQs inside strict deterministic guardrails.</p>
+          </div>
+          <div class="card card-ix">
+            <span class="step-num">CAPABILITY 04</span>
+            <h3>Cross-Tool CFO Margin Firewall</h3>
+            <p>Enforces hard gross-margin floors, autonomous refund limits, and an instant kill-switch across Zendesk, Intercom, checkout APIs, and custom LLM agents.</p>
+          </div>
+          <div class="card card-ix">
+            <span class="step-num">CAPABILITY 05</span>
+            <h3>1-Click Compliance Auditor Packet</h3>
+            <p>Exports a SHA-256 signed JSON dossier combining <code>clever-trust-receipt/1</code>, 5-rule playbook pass/fail scores, and cryptographic CFO approval trails.</p>
+          </div>
+          <div class="card card-ix">
+            <span class="step-num">LICENSING CORE</span>
+            <h3>Offline Ed25519 WASM-Bound Keys</h3>
+            <p>Verifies commercial entitlements in &lt; 0.1 ms with zero phone-home telemetry, cryptographically pinned to the live SHA-256 digest of your WASM binary.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Plain-English Glossary (Interactive Instant Search!) -->
+      <div class="cmp-panel" data-ipanel="glossary">
+        <div class="doc-search-row">
+          <div>
+            <div class="eyebrow">ONLY Reference · Clear Engineering &amp; Executive Definitions</div>
+            <h2 style="font-size:26px; font-weight:500; color:#f4f5f8;">Plain-English Terminology</h2>
+          </div>
+          <input id="glossary-search" class="doc-search-input" type="search" placeholder="Filter terms (e.g. PCHI, WASM, R = 0.0)…" />
+        </div>
+        <div class="grid-3" id="glossary-grid">
+          <div class="term-card" data-term="equilibrium residual r=0 accounting balance">
+            <div class="term">Equilibrium Residual (R = 0.0)</div>
+            <div class="plain">An exact cent-for-cent conservation law: <code>subtotal + tax == total + discount</code>. Any single-cent discrepancy yields <code>R &gt; 0</code> and halts checkout fail-closed.</div>
+          </div>
+          <div class="term-card" data-term="fail-closed pause deny webhook safety">
+            <div class="term">Fail-Closed Execution</div>
+            <div class="plain">Whenever a webhook drops, a total is tampered with, or evidence is incomplete, ONLY pauses or denies the transaction instead of guessing or letting leakage through.</div>
+          </div>
+          <div class="term-card" data-term="bitvector formal proof 2^64 cleverlang math">
+            <div class="term">Bitvector Formal Proof</div>
+            <div class="plain">Rather than sampling 50 unit tests, our prover mathematically verifies all 5 pricing laws across every possible 64-bit integer combination (<code>2<sup>64</sup></code> inputs).</div>
+          </div>
+          <div class="term-card" data-term="zero ambient authority 0 imports wasm retention">
+            <div class="term">Zero Ambient Authority (0 Imports)</div>
+            <div class="plain">The 797-byte WASM binary imports zero host functions—making network calls, disk access, or customer data exfiltration physically impossible.</div>
+          </div>
+          <div class="term-card" data-term="progressentity pchi state triple desired observed runtime drift">
+            <div class="term">ProgressEntity &amp; PCHI Runtime</div>
+            <div class="plain">A hash-chained state engine that separates Desired goals, Observed belief (evidence), and Committed state—flagging live drift (<code>evidence_ahead</code>, <code>record_ahead</code>, <code>diverged</code>).</div>
+          </div>
+          <div class="term-card" data-term="primeswarm agents pricing procurement reconciliation">
+            <div class="term">PrimeSwarm Agents</div>
+            <div class="plain">Specialized autonomous workers (Pricing, B2B RFQ, ERP Reconciliation) that propose changes—never mutating live orders until verified by the deterministic gate.</div>
+          </div>
+          <div class="term-card" data-term="erp shadow drift sap netsuite odoo pending reconciliation">
+            <div class="term">ERP Shadow Drift</div>
+            <div class="plain">Silent price, tax, or inventory discrepancies between SAP/NetSuite/Odoo and your storefront. ONLY locks drifted SKUs into <code>PENDING_RECONCILIATION</code>.</div>
+          </div>
+          <div class="term-card" data-term="clever-trust-receipt sha256 manifest audit">
+            <div class="term">clever-trust-receipt/1</div>
+            <div class="plain">A machine-verifiable JSON manifest binding the exact SHA-256 of the source <code>.clvr</code> laws, compiler version, proof results, and 797-byte WASM binary.</div>
+          </div>
+          <div class="term-card" data-term="offline ed25519 license air-gapped vpc zero phone-home">
+            <div class="term">Offline Ed25519 License</div>
+            <div class="plain">Air-gap friendly cryptographic key checked locally in &lt; 0.1 ms with zero external licensing servers, bound directly to your WASM binary hash.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Whitepapers & Guides (PDF + HTML Specs) -->
+      <div class="cmp-panel" data-ipanel="whitepapers">
+        <div class="band-head">
+          <div>
+            <div class="eyebrow">ONLY Publications · Executive &amp; Engineering Documents</div>
+            <h2>Whitepapers, Architecture Dossiers &amp; Guides</h2>
+            <p>Unlock once with your work email—or open the <strong>Client Portal</strong> above if you already hold an ONLY license for instant direct access.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card card-ix" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+            <div>
+              <span class="tag" style="margin-bottom:10px;">5-Page Architecture Dossier</span>
+              <h3>ONLY Enterprise Platform Architecture</h3>
+              <p>Complete commercial and technical architecture covering RFQ automation, ERP Shadow-Drift, MCP/UCP agent governance, CFO Firewall, and EU AI Act / SOC 2 compliance.</p>
+            </div>
+            <a class="btn btn-sm btn-doc" href="/docs/ONLYOS-Enterprise-B2B-Capabilities-Brief.pdf" target="_blank" data-pdf-doc="ONLY Enterprise Platform Architecture">
+              <svg class="ico-pdf" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="3" y="12.5" width="14.5" height="7" rx="1.6" fill="currentColor"/><text x="10.2" y="17.8" text-anchor="middle" fill="#101116" font-family="Plus Jakarta Sans, sans-serif" font-size="5.6" font-weight="800">PDF</text></svg>
+              Open Platform Architecture
+            </a>
+          </div>
+          <div class="card card-ix" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+            <div>
+              <span class="tag" style="margin-bottom:10px;">Formal Verification Whitepaper</span>
+              <h3>797-Byte WASM Formal Proof Whitepaper</h3>
+              <p>Mathematical breakdown of CleverLang 0.4.3 bitvector verification across all 2⁶⁴ inputs, zero ambient authority, 8.60 ns benchmarks, and auditor verification steps.</p>
+            </div>
+            <a class="btn btn-sm btn-doc" href="/docs/ONLYOS-Formal-Verification-WASM-Kernel-Brief.pdf" target="_blank" data-pdf-doc="ONLY Formal Proof Whitepaper">
+              <svg class="ico-pdf" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="3" y="12.5" width="14.5" height="7" rx="1.6" fill="currentColor"/><text x="10.2" y="17.8" text-anchor="middle" fill="#101116" font-family="Plus Jakarta Sans, sans-serif" font-size="5.6" font-weight="800">PDF</text></svg>
+              Open Formal Proof Whitepaper
+            </a>
+          </div>
+          <div class="card card-ix" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+            <div>
+              <span class="tag tag-sage" style="margin-bottom:10px;">Engineering Implementation Guide</span>
+              <h3>Custom Rules &amp; Conditions Guide</h3>
+              <p>How engineering teams extend ONLY after installing the WASM kernel—runtime policy parameters, host-layer rule composition, and bespoke formally proven <code>.clvr</code> modules.</p>
+            </div>
+            <a class="btn btn-sm btn-doc-sage" href="/docs/ONLY-Custom-Conditions-WASM-Guide.pdf" target="_blank" data-pdf-doc="ONLY Custom Rules Engineering Guide">
+              <svg class="ico-pdf" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="3" y="12.5" width="14.5" height="7" rx="1.6" fill="currentColor"/><text x="10.2" y="17.8" text-anchor="middle" fill="#0d1713" font-family="Plus Jakarta Sans, sans-serif" font-size="5.6" font-weight="800">PDF</text></svg>
+              Open Custom Rules Guide
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <span>ONLY · Deterministic Verification &amp; AI Governance Documentation</span>
+      <div style="display:flex; gap:16px;">
+        <a href="/index.html#verify" style="color:var(--ink-secondary);">Try Live Demo →</a>
+        <a href="/index.html#pricing" style="color:var(--ink-secondary);">Claim Founding 50% Rate →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initProductPage } from "/products/product-page.js";
+    initProductPage();
+
+    function setTab(key) {
+      document.querySelectorAll("#docs-tabs .tab").forEach((t) =>
+        t.classList.toggle("active", t.getAttribute("data-itab") === key)
+      );
+      document.querySelectorAll("[data-ipanel]").forEach((p) =>
+        p.classList.toggle("active", p.getAttribute("data-ipanel") === key)
+      );
+    }
+    document.querySelectorAll("#docs-tabs .tab").forEach((t) =>
+      t.addEventListener("click", () => setTab(t.getAttribute("data-itab")))
+    );
+    const qsTab = new URLSearchParams(window.location.search).get("tab");
+    const alias = { problem: "research", capabilities: "architecture", briefs: "whitepapers" };
+    const resolved = alias[qsTab] || qsTab;
+    if (resolved && document.querySelector(`[data-ipanel="${resolved}"]`)) setTab(resolved);
+
+    const searchInput = document.getElementById("glossary-search");
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        const q = searchInput.value.trim().toLowerCase();
+        document.querySelectorAll("#glossary-grid .term-card").forEach((card) => {
+          const hay = (card.textContent + " " + (card.getAttribute("data-term") || "")).toLowerCase();
+          card.style.display = !q || hay.includes(q) ? "" : "none";
+        });
+      });
+    }
+  </script>
+</body>
+</html>
