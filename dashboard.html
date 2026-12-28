@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My GATE Dashboard — gate.only.institute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/index.html" class="brand">
+        <svg width="26" height="20" viewBox="0 0 40 31" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ONLY Logo">
+          <g transform="matrix(1.0154,0.00530994,-0.00530994,1.0154,-89.8239,-37.2964)">
+            <path d="M88.729,51.05C88.73,48.27 90.079,45.811 92.142,44.324C93.376,43.338 95.055,42.561 97.341,42.29C105.702,41.302 108.2,36.165 108.2,36.165C108.2,36.165 110.699,41.302 119.059,42.29C121.345,42.561 123.025,43.338 124.259,44.324C126.321,45.811 127.671,48.27 127.672,51.05L127.672,51.053C127.672,53.869 126.287,56.357 124.179,57.837C122.953,58.794 121.296,59.544 119.059,59.809C110.699,60.798 108.2,65.934 108.2,65.934C108.2,65.934 105.702,60.798 97.341,59.809C95.104,59.544 93.448,58.794 92.221,57.837C90.113,56.357 88.729,53.869 88.729,51.053L88.729,51.05Z" fill="#ffffff"/>
+          </g>
+        </svg>
+        <span>GATE</span>
+        <span class="brand-by">by ONLY</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/index.html#verify">Live Demo</a>
+        <a href="/index.html#pricing">Pricing</a>
+        <a href="/docs.html">Docs</a>
+      </nav>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <a class="btn btn-sm btn-elevated" href="/index.html">← Back to GATE</a>
+        <button id="dash-signout-top" class="btn btn-sm btn-elevated" type="button" style="display:none;">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-shell">
+    <div class="container">
+      <!-- STEP 1: Resend Email Verification Sign-In -->
+      <section id="dash-auth-view" class="dash-auth-card">
+        <span class="tag tag-sage" style="width:fit-content;">gate.only.institute · Personal Workspace</span>
+        <h1 style="font-size:26px; margin:14px 0 8px;">Your Own Piece of GATE</h1>
+        <p style="font-size:13.5px; color:var(--ink-secondary); margin:0 0 22px; line-height:1.55;">
+          Verify your work email with a one-time 6-digit code sent from <code>noreply@mail.only.institute</code> to manage your Ed25519 keys, download private MedusaJS &amp; Vendure plugin bundles, and view orders.
+        </p>
+
+        <form id="form-send-otp" style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <label for="otp-email" style="display:block; font-size:12px; color:var(--ink-secondary); margin-bottom:6px;">Work or Agency Email</label>
+            <input id="otp-email" type="email" required placeholder="you@company.com" autocomplete="email"
+              style="width:100%; background:#0b0c10; border:1px solid var(--border-strong); color:var(--ink); border-radius:9px; padding:11px 13px; font-size:14px;" />
+          </div>
+          <button id="btn-send-otp" type="submit" class="btn btn-primary" style="justify-content:center;">
+            Send 6-Digit Verification Code →
+          </button>
+        </form>
+
+        <form id="form-verify-otp" style="display:none; flex-direction:column; gap:12px; margin-top:18px; padding-top:18px; border-top:1px solid var(--border);">
+          <div id="otp-sent-note" style="font-size:12.5px; color:#9ad3b7; background:rgba(124,184,154,0.08); border:1px solid rgba(124,184,154,0.3); border-radius:9px; padding:10px 12px;"></div>
+          <div>
+            <label for="otp-code" style="display:block; font-size:12px; color:var(--ink-secondary); margin-bottom:6px;">Enter 6-Digit Code</label>
+            <input id="otp-code" class="dash-otp-input" type="text" inputmode="numeric" maxlength="7" required placeholder="000 000" autocomplete="one-time-code"
+              style="width:100%; background:#0b0c10; border:1px solid var(--border-strong); color:var(--ink); border-radius:9px;" />
+          </div>
+          <button id="btn-verify-otp" type="submit" class="btn btn-sage" style="justify-content:center;">
+            Verify &amp; Open My GATE Dashboard
+          </button>
+          <button id="btn-resend-otp" type="button" class="btn btn-sm btn-elevated" style="justify-content:center;">
+            Use a different email / Resend code
+          </button>
+        </form>
+
+        <div id="dash-auth-err" style="display:none; margin-top:12px; font-size:12.5px; color:#e6a3a8; background:rgba(220,118,128,0.1); border:1px solid rgba(220,118,128,0.3); border-radius:8px; padding:9px 12px;"></div>
+      </section>
+
+      <!-- STEP 2: Authenticated Personal Workspace -->
+      <section id="dash-workspace-view" style="display:none;">
+        <div class="dash-topbar">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <span class="tag tag-sage">✓ Email Verified</span>
+              <span id="ws-email" style="font-family:var(--mono); font-size:12px; color:var(--ink-secondary);"></span>
+            </div>
+            <h1 id="ws-heading" style="font-size:26px; margin:0 0 4px;">My GATE Workspace</h1>
+            <div id="ws-sub" style="font-size:13px; color:var(--ink-secondary);"></div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn btn-sm btn-primary" href="/index.html#pricing">Upgrade / Add Licenses</a>
+            <button id="dash-refresh-btn" class="btn btn-sm btn-elevated" type="button">Refresh</button>
+          </div>
+        </div>
+
+        <!-- Quick Instant 14-Day Pilot Mint Banner (shown if user has no active license yet) -->
+        <div id="ws-pilot-cta" class="card" style="display:none; margin-bottom:20px; border-color:rgba(124,184,154,0.38); background:rgba(124,184,154,0.06);">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+            <div>
+              <span class="tag tag-sage">Unlock Private Plugin Downloads Immediately</span>
+              <h3 style="margin:8px 0 4px; font-size:17px;">Activate Your Free 14-Day GATE Pilot Key (3 Stores)</h3>
+              <p style="margin:0; font-size:13px; color:var(--ink-secondary);">Mint your offline Ed25519 key right here to unlock instant digital downloads of the private MedusaJS v2 and Vendure plugin bundles.</p>
+            </div>
+            <form id="form-quick-pilot" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <input id="quick-pilot-company" type="text" required minlength="2" maxlength="80" placeholder="Your company or agency name"
+                style="background:#0b0c10; border:1px solid var(--border-strong); color:var(--ink); border-radius:8px; padding:9px 12px; font-size:13px; min-width:220px;" />
+              <button type="submit" class="btn btn-sm btn-sage">Mint Free 14-Day Key →</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <!-- LEFT COLUMN: Licensed Digital Downloads + Active Licenses -->
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+                <div>
+                  <span class="step-num">DIGITAL DOWNLOADS · PRIVATE RELEASES</span>
+                  <h2 style="font-size:19px; margin:4px 0 0;">Licensed Plugin &amp; SDK Bundles</h2>
+                </div>
+                <span class="tag">Direct .tgz · No GitHub Access Needed</span>
+              </div>
+              <p style="font-size:13px; color:var(--ink-secondary); margin:0 0 14px;">
+                Our core MedusaJS v2 and Vendure adapters are distributed privately through Medusa digital fulfillment—download your signed <code>.tgz</code> release bundles directly below or via CLI with your Ed25519 key.
+              </p>
+              <div id="ws-packages" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+                <div>
+                  <span class="step-num">OFFLINE ED25519 KEYS</span>
+                  <h2 style="font-size:19px; margin:4px 0 0;">Active Licenses</h2>
+                </div>
+                <span id="ws-wasm-sha" style="font-family:var(--mono); font-size:10.5px; color:var(--ink-muted);"></span>
+              </div>
+              <div id="ws-licenses" style="display:flex; flex-direction:column; gap:12px;"></div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Personalized CLI Install + Orders + Whitepapers -->
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div class="card">
+              <span class="step-num">5-MINUTE INSTALL FOR YOUR WORKSPACE</span>
+              <h3 style="margin:6px 0 8px; font-size:16.5px;">CLI Digital Download (MedusaJS v2)</h3>
+              <p style="font-size:12.5px; color:var(--ink-secondary); margin:0 0 10px;">
+                Pre-filled with your live Ed25519 key so your CI/CD or dev machine can pull the private plugin straight from <code>gate.only.institute</code>:
+              </p>
+              <pre id="ws-cli-snippet" class="code" style="font-size:11.5px; background:#090b0f; border:1px solid var(--border-strong); border-radius:9px; padding:12px; overflow-x:auto;"></pre>
+              <button id="ws-copy-cli" type="button" class="btn btn-sm btn-elevated" style="margin-top:10px;">Copy Install Commands</button>
+            </div>
+
+            <div class="card">
+              <span class="step-num">MEDUSA ORDERS &amp; ONBOARDING</span>
+              <h3 style="margin:6px 0 10px; font-size:16.5px;">Orders &amp; Account History</h3>
+              <div id="ws-orders" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+
+            <div class="card">
+              <span class="step-num">ONLY DOCUMENTATION</span>
+              <h3 style="margin:6px 0 10px; font-size:16.5px;">Architecture &amp; Proof Whitepapers</h3>
+              <div id="ws-docs" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <span>GATE by ONLY · gate.only.institute</span>
+      <a href="/index.html" style="color:var(--ink-secondary);">← Return to GATE Storefront</a>
+    </div>
+  </footer>
+
+  <script>
+    const SESS_KEY = "gate_verified_session_v1";
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+    let pendingEmail = "";
+    let currentData = null;
+
+    function getSessionToken() {
+      try { return localStorage.getItem(SESS_KEY) || ""; } catch { return ""; }
+    }
+    function setSessionToken(tok) {
+      try { tok ? localStorage.setItem(SESS_KEY, tok) : localStorage.removeItem(SESS_KEY); } catch {}
+    }
+
+    function showAuthErr(msg) {
+      const el = $("dash-auth-err");
+      if (!msg) { el.style.display = "none"; return; }
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    function showAuthView() {
+      $("dash-auth-view").style.display = "block";
+      $("dash-workspace-view").style.display = "none";
+      $("dash-signout-top").style.display = "none";
+    }
+
+    async function loadWorkspace() {
+      const tok = getSessionToken();
+      if (!tok) { showAuthView(); return; }
+      try {
+        const res = await fetch("/api/commerce/portal", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + tok,
+          },
+          body: JSON.stringify({ session_token: tok }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          setSessionToken("");
+          showAuthView();
+          return;
+        }
+        currentData = data;
+        renderWorkspace(data, tok);
+      } catch (err) {
+        showAuthView();
+        showAuthErr("Could not reach GATE backend: " + (err?.message || "offline"));
+      }
+    }
+
+    function renderWorkspace(d, tok) {
+      $("dash-auth-view").style.display = "none";
+      $("dash-workspace-view").style.display = "block";
+      $("dash-signout-top").style.display = "inline-flex";
+
+      $("ws-email").textContent = d.email;
+      $("ws-heading").textContent = d.company ? `${d.company} — GATE Workspace` : "My GATE Workspace";
+      $("ws-sub").textContent = d.has_active_license
+        ? `${d.count} license(s) · Up to ${d.max_tenants || 1} store tenant(s) · Private digital downloads unlocked`
+        : "Email verified · Activate your free 14-day pilot key below to unlock private plugin downloads.";
+      $("ws-wasm-sha").textContent = (d.bound_wasm_sha256 || "").slice(0, 26) + "…";
+
+      $("ws-pilot-cta").style.display = d.has_active_license ? "none" : "block";
+
+      // 1. Digital Downloads (.tgz)
+      const pkgs = d.packages || [];
+      $("ws-packages").innerHTML = pkgs.map((p) => {
+        const href = `${p.download_url}?token=${encodeURIComponent(tok)}`;
+        return `
+          <div class="dash-pkg-card">
+            <div style="min-width:0;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong style="font-size:14px;">${esc(p.title)}</strong>
+                <span class="tag ${p.unlocked ? "tag-sage" : ""}" style="font-size:10px; padding:2px 7px;">
+                  ${p.unlocked ? "Unlocked · v" + esc(p.version) : "Active License Required"}
+                </span>
+              </div>
+              <div style="font-size:12px; color:var(--ink-secondary); margin-top:4px;">${esc(p.subtitle)}</div>
+            </div>
+            ${p.unlocked
+              ? `<a class="btn btn-sm btn-primary" href="${href}" download="${esc(p.filename)}" style="flex-shrink:0;">↓ Download .tgz</a>`
+              : `<span class="btn btn-sm btn-elevated" style="opacity:0.5; cursor:not-allowed; flex-shrink:0;">Locked</span>`
+            }
+          </div>
+        `;
+      }).join("");
+
+      // 2. Active Licenses
+      const lics = d.licenses || [];
+      if (!lics.length) {
+        $("ws-licenses").innerHTML = `<div style="font-size:13px; color:var(--ink-secondary);">No licenses yet. Use the green bar above to mint a free 14-day pilot key instantly.</div>`;
+      } else {
+        $("ws-licenses").innerHTML = lics.map((l, idx) => `
+          <div style="padding:14px; border:1px solid var(--border); border-radius:10px; background:rgba(11,12,16,0.72); display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div>
+                <strong style="font-size:14px;">${esc(l.tier)}</strong>
+                <span style="font-family:var(--mono); font-size:11px; color:var(--ink-muted); margin-left:8px;">${esc(l.id)}</span>
+              </div>
+              <span class="tag ${l.status === "ACTIVE" ? "tag-sage" : ""}">${esc(l.status)} · ${esc(l.max_tenants)} store(s)</span>
+            </div>
+            <div style="font-size:12px; color:var(--ink-secondary);">
+              Licensee: <strong>${esc(l.company)}</strong> · Expires: <code>${esc((l.expires_at || "").slice(0, 10))}</code>
+            </div>
+            ${l.license_key ? `
+              <div class="dash-key-box">${esc(l.license_key)}</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-elevated" data-copy-lic="${idx}">Copy ONLYOS_LICENSE_KEY</button>
+              </div>
+            ` : `<div style="font-size:12px; color:var(--ink-muted);">Pending payment confirmation.</div>`}
+          </div>
+        `).join("");
+
+        document.querySelectorAll("[data-copy-lic]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const lic = lics[Number(btn.getAttribute("data-copy-lic"))];
+            if (!lic?.license_key) return;
+            await navigator.clipboard.writeText(`ONLYOS_LICENSE_KEY=${lic.license_key}`);
+            btn.textContent = "Copied ✓";
+            setTimeout(() => (btn.textContent = "Copy ONLYOS_LICENSE_KEY"), 1600);
+          });
+        });
+      }
+
+      // 3. Personalized CLI Install
+      const activeKey = (lics.find((l) => l.status === "ACTIVE" && l.license_key) || {}).license_key || "onlyos_lic_<mint_your_key_first>";
+      const origin = window.location.origin;
+      $("ws-cli-snippet").textContent =
+`# 1. Set your offline Ed25519 license key
+export ONLYOS_LICENSE_KEY="${activeKey}"
+
+# 2. Download your licensed MedusaJS v2 plugin bundle
+curl -fsSL -H "x-only-license: $ONLYOS_LICENSE_KEY" \\
+  ${origin}/api/commerce/download/medusa-plugin \\
+  -o only-medusa-v2-plugin-v1.0.tgz
+
+# 3. Extract into your Medusa backend & start
+tar -xzf only-medusa-v2-plugin-v1.0.tgz
+cp -r only-medusa-v2-plugin/src/* ./src/
+npm run dev`;
+
+      // 4. Orders & CRM
+      const orders = d.orders || [];
+      if (!orders.length) {
+        $("ws-orders").innerHTML = `<div style="font-size:12.5px; color:var(--ink-secondary);">No paid orders recorded yet.</div>`;
+      } else {
+        $("ws-orders").innerHTML = orders.map((o) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:12.5px;">
+            <div>
+              <strong>${esc(o.tier || "GATE License")}</strong>
+              <div style="font-family:var(--mono); font-size:11px; color:var(--ink-muted);">${esc(o.id)} · ${esc((o.created_at || "").slice(0, 10))}</div>
+            </div>
+            <span class="tag">${esc(o.status)}</span>
+          </div>
+        `).join("");
+      }
+
+      // 5. Docs
+      const docs = d.downloads || [];
+      $("ws-docs").innerHTML = docs.map((item) => `
+        <a href="${esc(item.href)}" ${item.download ? "download" : 'target="_blank"'}
+          style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 12px; border:1px solid var(--border); border-radius:8px; font-size:12.5px; color:var(--ink);">
+          <span>${esc(item.label)}</span>
+          <span style="font-family:var(--mono); font-size:10.5px; color:var(--ink-muted);">${esc(item.kind)} →</span>
+        </a>
+      `).join("");
+    }
+
+    $("form-send-otp").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      showAuthErr("");
+      const email = $("otp-email").value.trim().toLowerCase();
+      const btn = $("btn-send-otp");
+      btn.disabled = true;
+      btn.textContent = "Sending code…";
+      try {
+        const res = await fetch("/api/commerce/auth/send-code", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showAuthErr(data.error || "Could not send verification code.");
+        } else {
+          pendingEmail = email;
+          $("form-verify-otp").style.display = "flex";
+          if (data.delivery === "preview_no_api_key" && data.preview_code) {
+            $("otp-sent-note").innerHTML = `Resend API key not yet active on server — temporary preview code for <strong>${esc(email)}</strong>: <code style="font-size:14px;">${esc(data.preview_code)}</code>`;
+            $("otp-code").value = data.preview_code;
+          } else {
+            $("otp-sent-note").innerHTML = `6-digit code sent via Resend to <strong>${esc(email)}</strong>. Check your inbox (and spam folder).`;
+          }
+          $("otp-code").focus();
+        }
+      } catch (err) {
+        showAuthErr("Network error: " + (err?.message || "offline"));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send 6-Digit Verification Code →";
+      }
+    });
+
+    $("form-verify-otp").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      showAuthErr("");
+      const code = $("otp-code").value.trim();
+      const btn = $("btn-verify-otp");
+      btn.disabled = true;
+      btn.textContent = "Verifying…";
+      try {
+        const res = await fetch("/api/commerce/auth/verify-code", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: pendingEmail || $("otp-email").value.trim(), code }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok || !data.session_token) {
+          showAuthErr(data.error || "Invalid or expired code.");
+        } else {
+          setSessionToken(data.session_token);
+          await loadWorkspace();
+        }
+      } catch (err) {
+        showAuthErr("Verification error: " + (err?.message || "offline"));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Verify & Open My GATE Dashboard";
+      }
+    });
+
+    $("btn-resend-otp").addEventListener("click", () => {
+      $("form-verify-otp").style.display = "none";
+      $("otp-code").value = "";
+      $("otp-email").focus();
+    });
+
+    $("form-quick-pilot").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentData?.email) return;
+      const company = $("quick-pilot-company").value.trim();
+      const btn = e.target.querySelector("button");
+      btn.disabled = true;
+      btn.textContent = "Minting key…";
+      try {
+        const res = await fetch("/api/commerce/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ tier: "PILOT_14D", company, email: currentData.email }),
+        });
+        const data = await res.json();
+        if (data.ok) await loadWorkspace();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Mint Free 14-Day Key →";
+      }
+    });
+
+    $("ws-copy-cli").addEventListener("click", async () => {
+      await navigator.clipboard.writeText($("ws-cli-snippet").textContent || "");
+      $("ws-copy-cli").textContent = "Copied ✓";
+      setTimeout(() => ($("ws-copy-cli").textContent = "Copy Install Commands"), 1600);
+    });
+
+    $("dash-refresh-btn").addEventListener("click", loadWorkspace);
+    $("dash-signout-top").addEventListener("click", () => {
+      setSessionToken("");
+      showAuthView();
+    });
+
+    loadWorkspace();
+  </script>
+</body>
+</html>

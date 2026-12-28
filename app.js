@@ -12,44 +12,52 @@ const $ = (id) => document.getElementById(id);
 const toCents = (v) => BigInt(Math.max(0, Math.round((Number(v) || 0) * 100)));
 const toPct = (v) => BigInt(Math.max(0, Math.round(Number(v) || 0)));
 
+const GATE_ORIGIN = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost"
+  ? "https://gate.only.institute"
+  : window.location.origin;
+
 const INSTALL_GUIDES = {
   medusa: {
-    title: "MedusaJS v2 — 5-Minute Drop-In Setup",
+    title: "MedusaJS v2 — 5-Minute Licensed Digital Download",
     summary:
-      "Runs 100% in-process using the 797-byte WASM kernel + PostgreSQL ProgressEntity. Optional Rust only-core sidecar unlocks hyperscale sharding.",
-    code: `# 1. Clone or add ONLY into your Medusa v2.23 workspace
-git clone https://github.com/vdmo/medusa-onlyos.git
-cd medusa-onlyos/apps/backend && npm install
+      "Private commercial release distributed directly via Medusa digital fulfillment at gate.only.institute/dashboard.html (zero GitHub repo access required).",
+    code: `# 1. Get your free 14-Day Pilot or Paid Ed25519 key from My GATE Dashboard:
+#    ${GATE_ORIGIN}/dashboard.html
+export ONLYOS_LICENSE_KEY=onlyos_lic_<your_offline_ed25519_key>
 
-# 2. (Optional) Add your offline Ed25519 14-day pilot license key to .env
-ONLYOS_LICENSE_KEY=onlyos_lic_<your_offline_ed25519_key>
+# 2. Download your private MedusaJS v2 plugin bundle (.tgz) with your license key
+curl -fsSL -H "x-only-license: $ONLYOS_LICENSE_KEY" \\
+  ${GATE_ORIGIN}/api/commerce/download/medusa-plugin \\
+  -o only-medusa-v2-plugin-v1.0.tgz
 
-# 3. Start Medusa Admin -> open /app/onlyos -> Enterprise B2B Suite
+# 3. Extract into your MedusaJS v2 backend & add ONLYOS_LICENSE_KEY to .env
+tar -xzf only-medusa-v2-plugin-v1.0.tgz
+cp -r only-medusa-v2-plugin/src/* ./src/
+
+# 4. Start Medusa Admin -> open /app/onlyos & verify live WASM gate
 npm run dev
-
-# 4. Verify live WASM kernel & EU AI Act / SOC 2 Auditor Packet
-curl http://localhost:9000/onlyos-mcp
-curl -H "Authorization: Bearer <TOKEN>" http://localhost:9000/admin/onlyos-compliance/auditor-packet`,
+curl http://localhost:9000/onlyos-mcp`,
   },
   vendure: {
     title: "Vendure v2 / v3 — Zero-Sidecar WASM OrderProcess",
     summary:
-      "Enable wasmOnly: true to run the formally proven 797-byte equilibrium gate in-process with zero extra servers, or point gateUrl to Rust only-core.",
-    code: `// vendure-config.ts
+      "Download your licensed Vendure plugin bundle from My GATE Dashboard and enable wasmOnly: true for zero-sidecar in-process 797-byte verification.",
+    code: `# 1. Download your private Vendure plugin bundle from ${GATE_ORIGIN}/dashboard.html
+curl -fsSL -H "x-only-license: $ONLYOS_LICENSE_KEY" \\
+  ${GATE_ORIGIN}/api/commerce/download/vendure-plugin \\
+  -o only-vendure-plugin-v1.0.tgz
+npm install ./only-vendure-plugin-v1.0.tgz
+
+// 2. vendure-config.ts
 import { OnlyOsGatePlugin } from "vendure-plugin-onlyos";
 
 export const config: VendureConfig = {
   plugins: [
     OnlyOsGatePlugin.init({
       wasmOnly: true, // 797-byte zero-import WASM in-process (no sidecar required)
-      // gateUrl: "http://localhost:8771/api/gate/verify" // Optional Rust hyperscale tier
     }),
   ],
-};
-
-// Verify live margin floor & formal receipt inside any NestJS service:
-const att = governanceService.getFormalKernelAttestation();
-// => { verdict: "pass", wasm_bytes: 797, wasm_sha256_verified: true, laws_proven: 5 }`,
+};`,
   },
   rustcommerce: {
     title: "RustCommerce — Native C/Rust FFI (8.60 ns / order)",
@@ -78,15 +86,15 @@ assert!(ok);`,
   widget: {
     title: "Embeddable Shadow DOM Widget (2 Lines of HTML)",
     summary:
-      "Drop the live SHA-256 Trust Badge or Interactive Attack Sandbox onto any Medusa, Vendure, Shopify, or agency website—zero backend required.",
-    code: `<!-- 1. Load ONLY 797-byte WASM Web Component -->
-<script type="module" src="${window.location.origin}/embed/onlyos-gate-widget.js"></script>
+      "Drop the live SHA-256 Trust Badge or Interactive Attack Sandbox onto any Medusa, Vendure, Shopify, or agency website—served live from gate.only.institute.",
+    code: `<!-- 1. Load GATE 797-byte WASM Web Component -->
+<script type="module" src="${GATE_ORIGIN}/embed/onlyos-gate-widget.js"></script>
 
 <!-- 2. Embed live SHA-256 Trust Badge -->
-<onlyos-gate-widget mode="badge" base-url="${window.location.origin}"></onlyos-gate-widget>
+<onlyos-gate-widget mode="badge" base-url="${GATE_ORIGIN}"></onlyos-gate-widget>
 
 <!-- Or embed the interactive Attack Sandbox -->
-<onlyos-gate-widget mode="attack" base-url="${window.location.origin}"></onlyos-gate-widget>`,
+<onlyos-gate-widget mode="attack" base-url="${GATE_ORIGIN}"></onlyos-gate-widget>`,
   },
   license: {
     title: "Offline Ed25519 License Activation (Zero Phone-Home)",
@@ -158,10 +166,10 @@ function updateAiLinks() {
 }
 
 const CODE_LANG_LABELS = {
-  medusa: "bash · medusa-onlyos",
-  vendure: "ts · vendure-config.ts",
+  medusa: "bash · gate-medusa-v2.tgz",
+  vendure: "bash + ts · gate-vendure.tgz",
   rustcommerce: "rust · checkout.rs",
-  widget: "html · onlyos-gate-widget",
+  widget: "html · gate.only.institute/embed",
   license: ".env · offline-ed25519",
 };
 
@@ -815,14 +823,15 @@ $("btn-eval").addEventListener("click", () => evaluate({ presetKey: "custom", in
   $(id).addEventListener("input", () => evaluate({ presetKey: "custom", instant: true }));
 });
 
-$("btn-bench").addEventListener("click", () => {
+$("btn-bench")?.addEventListener("click", () => {
   if (!wasm) return;
   const btn = $("btn-bench");
   const btnLbl = btn.querySelector(".btn-label") || btn;
-  const meter = document.querySelector(".margin-meter");
-  btnLbl.textContent = "Testing 1,000,000 Orders…";
+  const card = $("benchmark");
+  const bar = $("bench-bar-fill");
+  btnLbl.textContent = "Running 1,000,000 Orders…";
+  if (bar) bar.style.width = "18%";
 
-  // Trigger after 1 frame so the button label paints cleanly before tight WASM loop
   requestAnimationFrame(() => {
     const N = 1_000_000;
     let passed = 0;
@@ -837,28 +846,28 @@ $("btn-bench").addEventListener("click", () => {
     }
     const ms = performance.now() - t0;
     const mops = (N / (ms / 1000) / 1e6).toFixed(2);
+    const nsPerOrder = ((ms * 1e6) / N).toFixed(0);
 
-    // Gentle digital ripple across the Profit Margin card + luminous sweep on the SVG traveler
-    if (meter) {
-      meter.classList.remove("is-rippling");
-      void meter.offsetWidth;
-      meter.classList.add("is-rippling");
-      setTimeout(() => meter.classList.remove("is-rippling"), 1200);
+    if (card) {
+      card.classList.remove("is-rippling");
+      void card.offsetWidth;
+      card.classList.add("is-rippling");
+      setTimeout(() => card.classList.remove("is-rippling"), 1500);
+    }
+    if (bar) bar.style.width = "100%";
+    if ($("bench-orders")) $("bench-orders").textContent = `${passed.toLocaleString()} / 1,000,000`;
+    if ($("bench-time")) $("bench-time").textContent = `${ms.toFixed(1)} ms (${nsPerOrder} ns/order)`;
+    if ($("bench-mops")) {
+      $("bench-mops").textContent = `${mops}M orders/sec`;
+      $("bench-mops").style.color = "#9ad3b7";
     }
 
-    const row = $("bench-row");
-    row.classList.add("bench-flash");
-    row.innerHTML = `<span style="color:#b5d9c6; font-weight:500;">✓ 1,000,000 orders in ${ms.toFixed(1)} ms (${mops}M/sec)</span><span style="color:#9fd0b9;">${passed.toLocaleString()} passed</span>`;
-
     btn.classList.add("btn-sage");
-    btnLbl.textContent = `✓ ${mops}M orders/sec (${ms.toFixed(0)} ms)`;
+    btnLbl.textContent = `✓ ${mops}M orders/sec · Run Again`;
     setTimeout(() => {
       btn.classList.remove("btn-sage");
-      btnLbl.textContent = "Speed Test: 1,000,000 Orders";
-    }, 2400);
-
-    // Trigger a quick celebratory glide on the motion track
-    evaluate();
+      btnLbl.textContent = "Run 1,000,000-Order Speed Test";
+    }, 3200);
   });
 });
 

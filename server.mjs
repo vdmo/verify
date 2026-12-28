@@ -84,6 +84,12 @@ async function proxyToMedusa(req, res, subPathWithQuery) {
   if (req.headers["stripe-signature"]) {
     forwardHeaders["stripe-signature"] = String(req.headers["stripe-signature"]);
   }
+  if (req.headers["authorization"]) {
+    forwardHeaders["authorization"] = String(req.headers["authorization"]);
+  }
+  if (req.headers["x-only-license"]) {
+    forwardHeaders["x-only-license"] = String(req.headers["x-only-license"]);
+  }
   if (req.headers["x-forwarded-for"]) {
     forwardHeaders["x-forwarded-for"] = String(req.headers["x-forwarded-for"]);
   }
@@ -93,12 +99,16 @@ async function proxyToMedusa(req, res, subPathWithQuery) {
       headers: forwardHeaders,
       body: rawBody || undefined,
     });
-    const text = await resp.text();
-    res.writeHead(resp.status, {
+    const buf = Buffer.from(await resp.arrayBuffer());
+    const outHeaders = {
       "Content-Type": resp.headers.get("content-type") || "application/json; charset=utf-8",
       "Access-Control-Allow-Origin": "*",
-    });
-    res.end(text);
+      "Content-Length": String(buf.length),
+    };
+    const disp = resp.headers.get("content-disposition");
+    if (disp) outHeaders["Content-Disposition"] = disp;
+    res.writeHead(resp.status, outHeaders);
+    res.end(buf);
     return true;
   } catch (err) {
     // Graceful local fallback for PDF leads if Medusa is restarting
@@ -161,7 +171,7 @@ const server = http.createServer(async (req, res) => {
   if (req.method === "OPTIONS") {
     res.writeHead(204, {
       "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Headers": "Content-Type, stripe-signature",
+      "Access-Control-Allow-Headers": "Content-Type, Authorization, x-only-license, stripe-signature",
       "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
     });
     res.end();

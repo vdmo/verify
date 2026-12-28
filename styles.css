@@ -1849,3 +1849,218 @@ footer {
   .nav-inner { gap: 10px; }
   .nav .btn-doc { display: none; }
 }
+
+/* ==========================================================================
+   GATE Brand Mark, Dedicated Speed Test Card, Dashboard & Mobile UX Overhaul
+   ========================================================================== */
+html, body {
+  overflow-x: clip;
+}
+.brand-by {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  border-left: 1px solid var(--border-strong);
+  padding-left: 8px;
+  margin-left: 2px;
+  font-weight: 500;
+}
+
+/* Dedicated Standalone 1,000,000-Order WASM Speed Test Card */
+.bench-card {
+  margin-top: 20px;
+  background: linear-gradient(155deg, rgba(20, 22, 28, 0.96), rgba(14, 15, 20, 0.98));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.bench-card.is-rippling {
+  border-color: rgba(124, 184, 154, 0.6);
+  box-shadow: 0 0 0 1px rgba(124, 184, 154, 0.25), 0 18px 48px -18px rgba(124, 184, 154, 0.25);
+}
+.bench-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.bench-head h3 {
+  margin: 4px 0 4px;
+  font-size: 19px;
+}
+.bench-head p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  max-width: 580px;
+}
+.bench-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.bench-stat {
+  background: rgba(10, 11, 15, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bench-stat-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.bench-stat-val {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.bench-bar-track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+.bench-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5d9b7e, #9ad3b7);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Personal GATE Dashboard (/dashboard.html) */
+.dash-shell {
+  padding: 46px 0 84px;
+  min-height: calc(100vh - 130px);
+}
+.dash-auth-card {
+  max-width: 470px;
+  margin: 34px auto 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  box-shadow: 0 28px 64px -26px rgba(0, 0, 0, 0.85);
+}
+.dash-otp-input {
+  font-family: var(--mono) !important;
+  font-size: 24px !important;
+  letter-spacing: 0.28em;
+  text-align: center;
+  padding: 13px 16px !important;
+}
+.dash-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 20px 24px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  margin-bottom: 22px;
+}
+.dash-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 18px;
+  align-items: start;
+}
+.dash-pkg-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(11, 12, 16, 0.78);
+  border: 1px solid var(--border);
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.dash-pkg-card:hover {
+  border-color: var(--border-strong);
+  background: rgba(18, 20, 27, 0.9);
+}
+.dash-key-box {
+  background: #090a0e;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #cde3d8;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* Mobile-First Responsive Polish */
+.motion-rail-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.mobile-swipe-hint {
+  display: none;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  text-align: right;
+  margin-top: 6px;
+}
+
+@media (max-width: 768px) {
+  .container { padding: 0 16px; }
+  .nav-inner { height: 58px; gap: 8px; }
+  .brand-by { display: none; }
+  .nav-cta-pilot { display: none !important; }
+  .hero { padding: 66px 0 42px; min-height: auto; }
+  .hero h1 { font-size: clamp(2rem, 8.6vw, 2.75rem); line-height: 1.08; }
+  .hero-subline { font-size: clamp(1.05rem, 4.5vw, 1.35rem); }
+  .hero .lead { font-size: 14.5px; max-width: 100%; }
+  .hero-bg-stage { opacity: 0.36; }
+  .hero-cta-row { flex-direction: column; align-items: stretch; }
+  .hero-cta-row .btn { width: 100%; justify-content: center; }
+  .hero-flow-bar { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
+  .metrics-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .band { padding: 54px 0; }
+  .band-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .stage-card { padding: 16px; gap: 16px; }
+  .scenario-grid { grid-template-columns: 1fr; }
+  .motion-svg { min-width: 660px; }
+  .mobile-swipe-hint { display: block; }
+  .gate-cards, .slider-row, .bench-stats, .dash-grid { grid-template-columns: 1fr; }
+  .bench-card { padding: 18px; }
+  .bench-head .btn { width: 100%; justify-content: center; }
+  .founder-banner { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; }
+  .pricing-grid, .addon-grid { grid-template-columns: 1fr !important; }
+  .compare-table-wrap, .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .ai-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .ai-links { flex-wrap: wrap; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .tabs .tab { flex: 0 0 auto; white-space: nowrap; }
+  .dash-pkg-card { flex-direction: column; align-items: flex-start; }
+  .dash-auth-card { padding: 22px 18px; margin-top: 16px; }
+  .only-modal { padding: 20px 16px; max-height: 92vh; }
+}
+
+@media (max-width: 480px) {
+  .metrics-bar { grid-template-columns: 1fr; }
+  .nav-dd-trigger { padding: 6px 8px; font-size: 13px; }
+}

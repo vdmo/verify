@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ONLY — 797-Byte Formally Proven Verification Kernel</title>
+  <title>GATE — 797-Byte Formally Proven Verification Kernel | ONLY</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -20,7 +20,8 @@
             <path d="M88.729,51.05C88.73,48.27 90.079,45.811 92.142,44.324C93.376,43.338 95.055,42.561 97.341,42.29C105.702,41.302 108.2,36.165 108.2,36.165C108.2,36.165 110.699,41.302 119.059,42.29C121.345,42.561 123.025,43.338 124.259,44.324C126.321,45.811 127.671,48.27 127.672,51.05L127.672,51.053C127.672,53.869 126.287,56.357 124.179,57.837C122.953,58.794 121.296,59.544 119.059,59.809C110.699,60.798 108.2,65.934 108.2,65.934C108.2,65.934 105.702,60.798 97.341,59.809C95.104,59.544 93.448,58.794 92.221,57.837C90.113,56.357 88.729,53.869 88.729,51.053L88.729,51.05Z" fill="#ffffff"/>
           </g>
         </svg>
-        <span>ONLY</span>
+        <span>GATE</span>
+        <span class="brand-by">by ONLY</span>
       </a>
       <nav class="nav-links">
         <a href="#verify">Live Demo</a>
@@ -91,11 +92,11 @@
         <a href="#adopt">Install</a>
       </nav>
       <div style="display:flex; gap:8px; align-items:center;">
-        <button id="btn-open-portal" class="btn btn-sm btn-elevated" type="button">
+        <a class="btn btn-sm btn-elevated" href="/dashboard.html">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          Client Portal
-        </button>
-        <a class="btn btn-sm btn-primary" href="#pricing">
+          My GATE
+        </a>
+        <a class="btn btn-sm btn-primary nav-cta-pilot" href="#pricing">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           Start Free Pilot
         </a>
@@ -202,10 +203,6 @@
             scenario below or drag a slider to watch an order move through all three safety checkpoints live in your browser.
           </p>
         </div>
-        <button id="btn-bench" class="btn btn-sm btn-elevated">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          <span class="btn-label">Speed Test: 1,000,000 Orders</span>
-        </button>
       </div>
 
       <div class="stage-card">
@@ -267,6 +264,7 @@
             </button>
           </div>
 
+          <div class="motion-rail-scroll">
           <svg class="motion-svg" viewBox="0 0 960 118" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Order verification flow diagram">
             <!-- Base subtle rail -->
             <line x1="88" y1="54" x2="872" y2="54" stroke="#26262f" stroke-width="2" stroke-dasharray="4 5" />
@@ -313,6 +311,8 @@
               <circle id="traveler-dot" cx="0" cy="0" r="5.5" fill="#f1f4fa" stroke="#9ba5b8" stroke-width="1.5" />
             </g>
           </svg>
+          </div>
+          <div class="mobile-swipe-hint">← swipe rail horizontally →</div>
         </div>
 
         <!-- Human-Readable Decision + Contextual Next Action + Visual Profit Floor Meter -->
@@ -347,7 +347,7 @@
             </div>
             <div id="bench-row" style="display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px; color:var(--ink-muted);">
               <span>Live 797-byte WASM check</span>
-              <span>Click Speed Test above for 1M orders</span>
+              <span>Zero external calls · Deterministic</span>
             </div>
           </div>
         </div>
@@ -422,6 +422,40 @@
               Download Auditor Packet (.json)
             </button>
           </div>
+        </div>
+      </div>
+
+      <!-- Dedicated Standalone 1,000,000-Order WASM Speed Test -->
+      <div id="benchmark" class="bench-card">
+        <div class="bench-head">
+          <div>
+            <div class="eyebrow" style="margin-bottom:4px;">Standalone Browser Stress Benchmark</div>
+            <h3>Speed Test: 1,000,000 Live Orders Through the 797-Byte Kernel</h3>
+            <p>
+              Execute one million mixed B2B orders (coupons, taxes, margin floors) directly inside your browser's WebAssembly engine—zero server roundtrips, zero mocks.
+            </p>
+          </div>
+          <button id="btn-bench" type="button" class="btn btn-primary">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span class="btn-label">Run 1,000,000-Order Speed Test</span>
+          </button>
+        </div>
+        <div class="bench-stats">
+          <div class="bench-stat">
+            <span class="bench-stat-label">Orders Verified</span>
+            <span id="bench-orders" class="bench-stat-val">0 / 1,000,000</span>
+          </div>
+          <div class="bench-stat">
+            <span class="bench-stat-label">Total Elapsed</span>
+            <span id="bench-time" class="bench-stat-val">— ms</span>
+          </div>
+          <div class="bench-stat">
+            <span class="bench-stat-label">Throughput</span>
+            <span id="bench-mops" class="bench-stat-val">Ready</span>
+          </div>
+        </div>
+        <div class="bench-bar-track">
+          <div id="bench-bar-fill" class="bench-bar-fill"></div>
         </div>
       </div>
     </div>
@@ -966,7 +1000,7 @@
             <div class="code-bar">
               <span class="code-bar-meta">
                 <span class="code-bar-dot"></span>
-                <span id="code-lang-label">bash · medusa-onlyos</span>
+                <span id="code-lang-label">bash · gate-medusa-v2.tgz</span>
               </span>
               <div class="code-bar-actions">
                 <button id="btn-copy-key-only" class="code-copy-btn is-sage" style="display:none;">
@@ -989,7 +1023,7 @@
             <div class="check-row" style="align-items:flex-start; flex-direction:column; gap:6px; font-family:var(--sans);">
               <strong style="font-size:13px;">Step 1 · Download the 797-Byte WASM Kernel &amp; Receipt</strong>
               <span style="font-size:12.5px; color:var(--ink-secondary);">
-                Already bundled in <code>medusa-onlyos</code> &amp; <code>vendure-plugin-onlyos</code>, or download directly and place in <code>src/lib/clever-kernel/</code> (Medusa) or <code>src/clever-kernel/</code> (Vendure):
+                Bundled inside your licensed <code>.tgz</code> digital downloads on <a href="/dashboard.html" style="color:#9ad3b7; text-decoration:underline;">My GATE Dashboard</a>, or download the raw 797-byte WASM kernel directly:
               </span>
               <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;">
                 <a class="btn btn-sm btn-wasm" href="./assets/onlyos_margin_gate.wasm" download="onlyos_margin_gate.wasm">
