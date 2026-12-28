@@ -3,7 +3,7 @@ import * as THREE from "./assets/vendor/three.module.js";
 /**
  * ONLY — Smoky Architectural Three.js 3D Lines & Nodes Flowing Background
  * Visually demonstrates how multiple input combinations flow through the
- * 797-byte formally proven WASM core into verified settlements, CFO queues,
+ * 819-byte formally proven WASM core into verified settlements, CFO queues,
  * ERP reconciliation locks, or fail-closed exploit deflections.
  */
 
@@ -25,7 +25,7 @@ export const FLOW_SCENARIOS = [
     verdict: "DENY · FAIL-CLOSED",
     tone: "clay",
     colorHex: 0xc57178,
-    summary: "Prompt-injected 95%-off / 200% coupon hits the 797-byte WASM lattice and deflects fail-closed — 0 packets reach checkout.",
+    summary: "Prompt-injected 95%-off / 200% coupon hits the 819-byte WASM lattice and deflects fail-closed — 0 packets reach checkout.",
     inNodes: [3],
     outNodes: [3],
     deflect: true,
@@ -47,7 +47,7 @@ export const FLOW_SCENARIOS = [
     verdict: "LOCKED · PENDING_RECONCILIATION",
     tone: "sand",
     colorHex: 0xc5a065,
-    summary: "SAP/NetSuite price or tax snapshot diverges from storefront → 797-byte core locks affected SKUs before bad invoices fire.",
+    summary: "SAP/NetSuite price or tax snapshot diverges from storefront → 819-byte core locks affected SKUs before bad invoices fire.",
     inNodes: [0, 1],
     outNodes: [2, 3],
     deflect: false,
@@ -153,7 +153,7 @@ export function initOnlyFlowBackground({
   }
   const glowTex = createGlowTexture();
 
-  // Center 797-Byte WASM Core Sculpture:
+  // Center 819-Byte WASM Core Sculpture:
   // Outer Translucent Geodesic Sphere -> Precision Glass Cube -> Glowing 8-Bit Byte Nucleus
   const coreGroup = new THREE.Group();
   coreGroup.position.copy(centerPos);
@@ -416,7 +416,7 @@ export function initOnlyFlowBackground({
   });
   labelEls.push({
     pos: new THREE.Vector3(0, -1.62, 0),
-    el: makeLabel("797-BYTE WASM CORE", "5/5 Laws · 0 Imports", true),
+    el: makeLabel("819-BYTE WASM CORE", "6/6 Laws · 0 Imports", true),
     kind: "core",
     idx: 0,
   });

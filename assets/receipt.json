@@ -4,13 +4,13 @@
   "relaxed": [],
   "entry": "onlyos_margin_gate.clvr",
   "sources": [
-    {"file": "onlyos_margin_gate.clvr", "sha256": "sha256:eb00bc0a4af51794146e6111058ffb2816e0b105cc46e81ae3f9de092888e4f1"}
+    {"file": "onlyos_margin_gate.clvr", "sha256": "sha256:66ac0a8cb51d008062f4e1fc4f6bd1c5b97c87f5b1a3caee3aaa5e2ea8c99039"}
   ],
-  "core": "sha256:6b5db11cb0848f6edb777e78ea61ed58cdee664ed48fc58b18678e15d781c4ed",
+  "core": "sha256:224fc680054bb482073d2bae34138f8090c5a509cdb13f9467dddd54179cd688",
   "compiler": {"version": "0.4.3", "sha256": "sha256:5235bfd2052d0fad5dc6826220794becfed4e431a8bd3b0df325f95e24d5f514", "lean": "4.34.0"},
   "proofs": {"lean": "4.34.0", "lean_verdicts": "checked by Lean in this run", "kernel_verdicts": "checked by Clever's kernel in this run"},
-  "c": {"built": true, "sha256": "sha256:80addfb69564d5d760127784619c84725e4f4b1452c495c7affb8d36ee752f9b"},
-  "wasm": {"built": true, "sha256": "sha256:d5692f7601165b544728c7dca66ba7ae791f2d3b4c55d1718ffba608102d69bd", "route": "direct (Clever's emitter)"},
+  "c": {"built": true, "sha256": "sha256:f237ba8159d6498a582b858ad0794c319015944ce386531d626f96e47eec211a"},
+  "wasm": {"built": true, "sha256": "sha256:88f3f56252557b837fc4f457f03a49277a87d98961ce93bd86047a8f830e478c", "route": "direct (Clever's emitter)"},
   "checks": [
     {
       "id": "noabort",
@@ -27,7 +27,7 @@
       "status": "pass",
       "relaxed": false,
       "count": 0,
-      "summary": "5 of 5 laws proven",
+      "summary": "6 of 6 laws proven",
       "places": []
     },
     {
@@ -62,7 +62,7 @@
       "count": 0,
       "summary": "0 imports",
       "places": [],
-      "bytes": 797
+      "bytes": 819
     },
     {
       "id": "wasm-unreachable",
@@ -71,7 +71,7 @@
       "count": 0,
       "summary": "0 reachable `unreachable` (4 of 4 functions reachable; 4 in dead code)",
       "places": [],
-      "bytes": 797
+      "bytes": 819
     },
     {
       "id": "unsafe",
@@ -141,6 +141,14 @@
     },
     {
       "name": "gateNeverAllowsImbalance",
+      "kind": "law",
+      "function": null,
+      "status": "proven (clever kernel)",
+      "axioms": [],
+      "message": "bv"
+    },
+    {
+      "name": "gateNeverAllowsDiscountOverCap",
       "kind": "law",
       "function": null,
       "status": "proven (clever kernel)",

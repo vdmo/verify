@@ -17,8 +17,8 @@
  */
 
 const PINNED_WASM_SHA256 =
-  "sha256:d5692f7601165b544728c7dca66ba7ae791f2d3b4c55d1718ffba608102d69bd";
-const PINNED_WASM_BYTES = 797;
+  "sha256:88f3f56252557b837fc4f457f03a49277a87d98961ce93bd86047a8f830e478c";
+const PINNED_WASM_BYTES = 819;
 const REQUIRED_EXPORTS = [
   "verifyEquilibrium",
   "verifyMarginFloor",
@@ -335,28 +335,20 @@ class OnlyOsGateWidget extends HTMLElement {
 
       const t0 = performance.now();
       const eq = this._wasm.verifyEquilibrium(s, t, d, tot) === 1;
-      const mfTotal = this._wasm.verifyMarginFloor(c, tot, mf) === 1;
       const netRev = s >= d ? s - d : 0n;
       const mfPreTax = this._wasm.verifyMarginFloor(c, netRev, mf) === 1;
       const dc = this._wasm.verifyDiscountCap(s, d, md) === 1;
       const okKernel = this._wasm.gateOrder(s, t, d, tot, c, mf, md) === 1;
-      const okStrict = okKernel && mfPreTax;
       const dt = (performance.now() - t0).toFixed(3);
 
       const title = el("div", {
-        className: `out-title ${okStrict ? "pass" : "deny"}`,
-        textContent: `${okStrict ? "✓ PERMIT" : "✕ DENY"} — ${label} (${dt} ms)`,
+        className: `out-title ${okKernel ? "pass" : "deny"}`,
+        textContent: `${okKernel ? "✓ PERMIT" : "✕ DENY"} — ${label} (${dt} ms)`,
       });
       const line1 = el("div", {
-        textContent: `Equilibrium: ${eq ? "PASS" : "FAIL"} · Pre-Tax Margin: ${mfPreTax ? "PASS" : "FAIL"} · Discount Cap: ${dc ? "PASS" : "FAIL"}`,
+        textContent: `Equilibrium: ${eq ? "PASS" : "FAIL"} · Pre-Tax Margin (subtotal − discount): ${mfPreTax ? "PASS" : "FAIL"} · Discount Cap: ${dc ? "PASS" : "FAIL"}`,
       });
-      const notes = [];
-      if (okKernel && !mfPreTax) {
-        notes.push("Note: v1.0 gateOrder checked margin on tax-inclusive total (PASS), while strict pre-tax net-revenue margin check returned FAIL.");
-      }
-      const children = [title, line1];
-      if (notes.length) children.push(el("div", { className: "out-sub", textContent: notes.join(" ") }));
-      out.replaceChildren(...children);
+      out.replaceChildren(title, line1);
     };
 
     const presetData = {

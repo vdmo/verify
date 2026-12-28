@@ -41,7 +41,7 @@ curl http://localhost:9000/onlyos-mcp`,
   vendure: {
     title: "Vendure v2 / v3 — Zero-Sidecar WASM OrderProcess",
     summary:
-      "Download your licensed Vendure plugin bundle from My GATE Dashboard and enable wasmOnly: true for zero-sidecar in-process 797-byte verification.",
+      "Download your licensed Vendure plugin bundle from My GATE Dashboard and enable wasmOnly: true for zero-sidecar in-process 819-byte verification.",
     code: `# 1. Download your private Vendure plugin bundle from ${GATE_ORIGIN}/dashboard.html
 curl -fsSL -H "x-only-license: $ONLYOS_LICENSE_KEY" \\
   ${GATE_ORIGIN}/api/commerce/download/vendure-plugin \\
@@ -54,7 +54,7 @@ import { OnlyOsGatePlugin } from "vendure-plugin-onlyos";
 export const config: VendureConfig = {
   plugins: [
     OnlyOsGatePlugin.init({
-      wasmOnly: true, // 797-byte zero-import WASM in-process (no sidecar required)
+      wasmOnly: true, // 819-byte zero-import WASM in-process (no sidecar required)
     }),
   ],
 };`,
@@ -87,7 +87,7 @@ assert!(ok);`,
     title: "Embeddable Shadow DOM Widget (2 Lines of HTML)",
     summary:
       "Drop the live SHA-256 Trust Badge or Interactive Attack Sandbox onto any Medusa, Vendure, Shopify, or agency website—served live from gate.only.institute.",
-    code: `<!-- 1. Load GATE 797-byte WASM Web Component -->
+    code: `<!-- 1. Load GATE 819-byte WASM Web Component -->
 <script type="module" src="${GATE_ORIGIN}/embed/onlyos-gate-widget.js"></script>
 
 <!-- 2. Embed live SHA-256 Trust Badge -->
@@ -118,7 +118,7 @@ curl -H "Authorization: Bearer <ADMIN_TOKEN>" http://localhost:9000/admin/onlyos
       }
       return `# 1. ${t === "PILOT_14D" ? 'Click "Generate 14-Day Pilot Key Online" above for an instant signed key' : `Request your offline Ed25519 ${t} key from GATE`}
 #    Licensee: "${safe}" | Tier: ${t} | Max Tenants: ${tenants}
-#    Bound WASM: sha256:d5692f7601165b544728c7dca66ba7ae791f2d3b4c55d1718ffba608102d69bd
+#    Bound WASM: sha256:88f3f56252557b837fc4f457f03a49277a87d98961ce93bd86047a8f830e478c
 
 # 2. Paste your issued key into .env (100% air-gap safe, zero phone-home)
 ONLYOS_LICENSE_KEY=onlyos_lic_<signed_payload_for_${safe.toLowerCase().replace(/[^a-z0-9]+/g, "_")}>.<ed25519_sig>
@@ -150,7 +150,7 @@ function buildAiPrompt() {
   return [
     `Please respond in ${lang}.`,
     `I am onboarding onto GATE — a self-hosted deterministic verification and AI governance layer for B2B commerce (MedusaJS v2, Vendure v2/v3, RustCommerce).`,
-    `Core specs: 797-byte formally proven CleverLang WASM kernel (0 imports, 0 traps, 5/5 bitvector laws proven across all 2^64 inputs, 8.60 ns/order native C), ProgressEntity workflows, CFO Margin Firewall, Messy RFQ -> Draft Order intake, ERP Shadow-Drift reconciliation, MCP/UCP agent endpoint, EU AI Act / ISO 42001 / SOC 2 Auditor Packet, and offline Ed25519 licensing.`,
+    `Core specs: 819-byte formally proven CleverLang WASM kernel (0 imports, 0 traps, 6/6 bitvector laws proven across all 64-bit bitvector inputs, 8.60 ns/order native C), ProgressEntity workflows, CFO Margin Firewall, Messy RFQ -> Draft Order intake, ERP Shadow-Drift reconciliation, MCP/UCP agent endpoint, EU AI Act / ISO 42001 / SOC 2 Auditor Packet, and offline Ed25519 licensing.`,
     `Currently viewing setup guide: "${g.title}".`,
     `Code snippet:\n${code}`,
     `Please: (1) explain these installation steps clearly in ${lang}, (2) explain what each safety check guarantees for my team/clients, and (3) give me a short checklist to run a 14-day B2B pilot safely.`,
@@ -566,13 +566,15 @@ function evaluate(opts = {}) {
   const dc = toPct(capPct);
 
   const t0 = performance.now();
+  const netRev = sub >= disc ? sub - disc : 0n;
   const eqOk = wasm.verifyEquilibrium(sub, tax, disc, tot) === 1;
-  const mfOk = wasm.verifyMarginFloor(cost, tot, mf) === 1;
+  const mfOk = wasm.verifyMarginFloor(cost, netRev, mf) === 1;
   const dcOk = wasm.verifyDiscountCap(sub, disc, dc) === 1;
   const allOk = wasm.gateOrder(sub, tax, disc, tot, cost, mf, dc) === 1;
   const dt = (performance.now() - t0).toFixed(3);
 
-  const marginPct = totNum > 0 ? ((totNum - costNum) / totNum) * 100 : 0;
+  const netRevNum = Math.max(0, subNum - discNum);
+  const marginPct = netRevNum > 0 ? ((netRevNum - costNum) / netRevNum) * 100 : 0;
   const discPct = subNum > 0 ? (discNum / subNum) * 100 : 0;
 
   $("gdesc-1").textContent = eqOk
@@ -613,7 +615,7 @@ function evaluate(opts = {}) {
       badge.textContent = allOk ? "PERMIT · ALL 3 GATES PASSED" : "BLOCKED FAIL-CLOSED";
     }
     $("verdict-title").textContent = allOk ? "Approved — Safe to Process" : "Blocked — Stopped Before Checkout";
-    $("verdict-ms").textContent = `797 B WASM · ${dt} ms`;
+    $("verdict-ms").textContent = `819 B WASM · ${dt} ms`;
 
     const humanReasons = [];
     if (!eqOk) humanReasons.push("the order numbers do not add up");
@@ -674,7 +676,7 @@ async function boot() {
   const verified = liveSha === receipt?.wasm?.sha256;
   $("hero-pill").innerHTML = `<span class="dot"></span> ${wasmBytes}-Byte WASM Active · ${
     verified ? "SHA-256 Verified" : "Mismatch"
-  } · 5/5 Laws Proven · 0 Imports`;
+  } · 6/6 Laws Proven · 0 Imports`;
   $("receipt-summary").textContent = `${liveSha} · verdict=${receipt?.verdict} · verified=${verified}`;
   $("footer-sha").textContent = `${liveSha.slice(0, 30)}… (${verified ? "verified" : "mismatch"})`;
 
@@ -1034,7 +1036,7 @@ const TIER_CATALOG = {
     name: "Starter",
     monthly: 490,
     annual: 4900,
-    meta: "1 production store · Offline Ed25519 key bound to 797B WASM SHA-256",
+    meta: "1 production store · Offline Ed25519 key bound to 819B WASM SHA-256",
   },
   AGENCY_PARTNER: {
     id: "AGENCY_PARTNER",
@@ -1061,7 +1063,7 @@ const TIER_CATALOG = {
     name: "MedusaJS v2 Plugin",
     monthly: 490,
     annual: 4900,
-    meta: "1 production MedusaJS v2 store · 797B WASM gate, RFQ Intake, CFO Firewall & Auditor Packet",
+    meta: "1 production MedusaJS v2 store · 819B WASM gate, RFQ Intake, CFO Firewall & Auditor Packet",
   },
   VENDURE_PLUGIN: {
     id: "VENDURE_PLUGIN",

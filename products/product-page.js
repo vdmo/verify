@@ -3,7 +3,7 @@ const $ = (id) => document.getElementById(id);
 const PDF_KEY = "only_pdf_unlocked_v1";
 
 const PRODUCTS = {
-  STARTER: { name: "797B WASM Kernel · Starter", monthly: 490, annual: 4900, meta: "1 production store · Full 797B WASM gate + Offline Ed25519 license" },
+  STARTER: { name: "819B WASM Kernel · Starter", monthly: 490, annual: 4900, meta: "1 production store · Full 819B WASM gate + Offline Ed25519 license" },
   MEDUSA_V2_PLUGIN: { name: "GATE for MedusaJS v2", monthly: 490, annual: 4900, meta: "1 production MedusaJS v2 store · Draft Orders, RFQ, CFO Firewall & Admin UI" },
   AGENCY_PARTNER: { name: "Agency Partner (10 Stores)", monthly: 690, annual: 6900, meta: "Up to 10 client stores · All adapters + Embeddable Widget + Resell Rights" },
   VENDURE_PLUGIN: { name: "GATE for Vendure v2 / v3", monthly: 490, annual: 4900, meta: "1 production Vendure v2/v3 store · Zero-sidecar wasmOnly OrderProcess" },
