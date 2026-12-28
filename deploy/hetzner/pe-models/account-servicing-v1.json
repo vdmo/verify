@@ -1,0 +1,104 @@
+{
+  "name": "account-servicing-v1",
+  "version": 1,
+  "initial": "active_monitoring",
+  "states": [
+    "active_monitoring",
+    "drift_flagged",
+    "audit_exported",
+    "expansion_ready",
+    "renewed"
+  ],
+  "transitions": [
+    {
+      "from": "active_monitoring",
+      "to": "drift_flagged",
+      "trigger": "flag_drift",
+      "cost": 1,
+      "requires": []
+    },
+    {
+      "from": "drift_flagged",
+      "to": "active_monitoring",
+      "trigger": "resolve_drift",
+      "cost": 1,
+      "requires": []
+    },
+    {
+      "from": "active_monitoring",
+      "to": "audit_exported",
+      "trigger": "export_auditor_packet",
+      "cost": 2,
+      "requires": []
+    },
+    {
+      "from": "audit_exported",
+      "to": "expansion_ready",
+      "trigger": "qualify_expansion",
+      "cost": 2,
+      "requires": []
+    },
+    {
+      "from": "active_monitoring",
+      "to": "expansion_ready",
+      "trigger": "qualify_expansion",
+      "cost": 3,
+      "requires": []
+    },
+    {
+      "from": "expansion_ready",
+      "to": "renewed",
+      "trigger": "complete_renewal",
+      "cost": 1,
+      "requires": []
+    },
+    {
+      "from": "audit_exported",
+      "to": "renewed",
+      "trigger": "complete_renewal",
+      "cost": 2,
+      "requires": []
+    },
+    {
+      "from": "active_monitoring",
+      "to": "renewed",
+      "trigger": "complete_renewal",
+      "cost": 3,
+      "requires": []
+    }
+  ],
+  "evidence_rules": [
+    {
+      "id": "ev_srv_drift",
+      "claim": "ERP Shadow-Drift or COGS anomaly observed in production",
+      "state": "drift_flagged",
+      "supports": [
+        { "obs": "erp_drift_detected", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "ev_srv_audit",
+      "claim": "Signed EU AI Act / SOC 2 Auditor Packet exported for stakeholders",
+      "state": "audit_exported",
+      "supports": [
+        { "obs": "auditor_packet_exported", "weight": 0.90 }
+      ]
+    },
+    {
+      "id": "ev_srv_expand",
+      "claim": "Client requested additional stores, custom .clvr laws, or Enterprise VPC",
+      "state": "expansion_ready",
+      "supports": [
+        { "obs": "multi_store_request", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "ev_srv_renew",
+      "claim": "Annual renewal or tier upgrade settled via Stripe",
+      "state": "renewed",
+      "supports": [
+        { "obs": "stripe_renewal_paid", "weight": 0.96 }
+      ]
+    }
+  ]
+}

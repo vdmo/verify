@@ -151,42 +151,58 @@
           <button type="button" class="dash-tab" data-dtab="vault">5 · Proof &amp; PDF Vault</button>
         </div>
 
-        <!-- TAB 1: Guided 3-Step Quick Start -->
+        <!-- TAB 1: Live ProgressEntity + PCHI Onboarding Checklist -->
         <div id="dpanel-start" class="dash-panel active">
           <div class="dash-grid">
             <div class="card" style="display:flex; flex-direction:column; gap:12px;">
-              <div>
-                <span class="step-num">YOUR GUIDED LAUNCH CHECKLIST</span>
-                <h2 style="font-size:19px; margin:4px 0 4px;">Live in 5 Minutes (Click Steps as You Go)</h2>
-                <p style="font-size:13px; color:var(--ink-secondary); margin:0;">Everything below is already configured for your account.</p>
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+                <div>
+                  <span id="pchi-eyebrow" class="step-num">LIVE PROGRESSENTITY + PCHI · HASH-CHAINED AUDIT LOG</span>
+                  <h2 style="font-size:19px; margin:4px 0 4px;">Your Live Onboarding Progress</h2>
+                  <p id="pchi-subtitle" style="font-size:13px; color:var(--ink-secondary); margin:0;">Driven deterministically by ProgressEntity (<code>client-onboarding-v1</code>) — zero guesswork.</p>
+                </div>
+                <span id="pchi-pct-badge" class="tag tag-sage" style="font-family:var(--mono);">0% · Syncing…</span>
               </div>
-              <div id="ws-checklist" style="display:flex; flex-direction:column; gap:10px;">
-                <div class="dash-step-item" data-step="k1">
-                  <span class="dash-step-check">1</span>
-                  <div>
-                    <strong style="font-size:14px;">Copy your Offline Ed25519 License Key</strong>
-                    <div style="font-size:12.5px; color:var(--ink-secondary); margin-top:3px;">Paste <code>ONLYOS_LICENSE_KEY=...</code> into your backend <code>.env</code>. Verifies locally in &lt;0.1 ms with zero phone-home.</div>
-                  </div>
+
+              <!-- Progress Bar -->
+              <div style="width:100%; height:6px; border-radius:99px; background:#141720; overflow:hidden; border:1px solid var(--border);">
+                <div id="pchi-progress-bar" style="width:0%; height:100%; background:linear-gradient(90deg,#67a98c,#9ad3b7); transition:width 0.35s ease;"></div>
+              </div>
+
+              <!-- Live PCHI State Triple (Desired / Observed Belief / Committed Runtime) -->
+              <div id="pchi-triple-strip" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;">
+                <div style="padding:9px 11px; border:1px solid var(--border); border-radius:8px; background:#0b0c10;">
+                  <div style="font-family:var(--mono); font-size:10px; color:var(--ink-muted); text-transform:uppercase;">01 · Desired Goal</div>
+                  <div id="pchi-st-desired" style="font-family:var(--mono); font-size:12px; color:#9ad3b7; margin-top:3px; font-weight:600;">live_paid</div>
                 </div>
-                <div class="dash-step-item" data-step="k2">
-                  <span class="dash-step-check">2</span>
-                  <div>
-                    <strong style="font-size:14px;">Download your Private MedusaJS or Vendure Release Bundle</strong>
-                    <div style="font-size:12.5px; color:var(--ink-secondary); margin-top:3px;">Grab the signed <code>.tgz</code> from the <strong>Private Downloads</strong> tab or run the pre-filled <code>curl</code> command on the right.</div>
-                  </div>
+                <div style="padding:9px 11px; border:1px solid var(--border); border-radius:8px; background:#0b0c10;">
+                  <div style="font-family:var(--mono); font-size:10px; color:var(--ink-muted); text-transform:uppercase;">02 · Observed (Belief)</div>
+                  <div id="pchi-st-observed" style="font-family:var(--mono); font-size:12px; color:#e5c390; margin-top:3px; font-weight:600;">—</div>
                 </div>
-                <div class="dash-step-item" data-step="k3">
-                  <span class="dash-step-check">3</span>
-                  <div>
-                    <strong style="font-size:14px;">Confirm Live 819-Byte WASM Protection</strong>
-                    <div style="font-size:12.5px; color:var(--ink-secondary); margin-top:3px;">Start your backend and hit <code>/onlyos-mcp</code> or open <code>/app/onlyos</code> in Medusa Admin to verify your SHA-256 receipt.</div>
-                  </div>
+                <div style="padding:9px 11px; border:1px solid var(--border); border-radius:8px; background:#0b0c10;">
+                  <div style="font-family:var(--mono); font-size:10px; color:var(--ink-muted); text-transform:uppercase;">03 · Runtime (Committed)</div>
+                  <div id="pchi-st-runtime" style="font-family:var(--mono); font-size:12px; color:#c9b7ef; margin-top:3px; font-weight:600;">—</div>
                 </div>
               </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
-                <button type="button" class="btn btn-sm btn-primary" data-jump-tab="studio">Configure Policy &amp; Run Shadow Replay →</button>
+
+              <div id="pchi-disagreement-banner" style="display:none; padding:9px 12px; border-radius:8px; border:1px solid rgba(229,195,144,0.45); background:rgba(229,195,144,0.08); font-size:12px; color:#f0d7ac;"></div>
+
+              <div id="ws-checklist" style="display:flex; flex-direction:column; gap:8px;">
+                <div style="font-size:12.5px; color:var(--ink-secondary); padding:10px 0;">Loading live ProgressEntity milestones…</div>
+              </div>
+
+              <div id="pchi-next-box" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 12px; border-radius:9px; border:1px solid rgba(103,169,140,0.34); background:rgba(103,169,140,0.06);">
+                <div style="font-size:12.5px;">
+                  <span style="font-family:var(--mono); font-size:10.5px; color:#9ad3b7; text-transform:uppercase; display:block;">PCHI Navigator · Recommended Next Step</span>
+                  <strong id="pchi-next-text" style="color:#f4f5f8;">Configure Policy &amp; Run Shadow Replay</strong>
+                </div>
+                <button id="pchi-next-btn" type="button" class="btn btn-sm btn-primary" data-jump-tab="studio">Open Policy Studio →</button>
+              </div>
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="button" class="btn btn-sm btn-elevated" data-jump-tab="downloads">Private Downloads (.tgz)</button>
                 <a class="btn btn-sm btn-elevated" href="/docs.html?tab=readiness">CTO &amp; Dev Readiness Guide →</a>
+                <a class="btn btn-sm btn-elevated" href="/products/enterprise-pchi.html">How PCHI Works →</a>
               </div>
             </div>
 
@@ -523,6 +539,9 @@
       $("ul-pkg-tag").textContent = d.has_active_license ? "UNLOCKED ✓" : "ACTIVATE PILOT";
       $("ul-key-tag").textContent = d.has_active_license ? "ACTIVE ✓" : "READY TO MINT";
       $("ws-pilot-cta").style.display = d.has_active_license ? "none" : "block";
+
+      // 0. Live ProgressEntity + PCHI Onboarding State Triple & Milestones
+      renderPchiProgress(d.pchi, d);
 
       // 1. Private Digital Downloads (.tgz)
       const pkgs = d.packages || [];
@@ -941,9 +960,120 @@ node toolkit/gate-cli.mjs dev`;
       if ($("studio-replay-list")) $("studio-replay-list").innerHTML = rowsHtml;
     }
 
+    function renderPchiProgress(pchi, workspace) {
+      const listEl = $("ws-checklist");
+      if (!listEl) return;
+      if (!pchi || !pchi.pe_live) {
+        $("pchi-pct-badge").textContent = workspace?.has_active_license ? "Pilot Active" : "Ready";
+        $("pchi-st-desired").textContent = "live_paid";
+        $("pchi-st-observed").textContent = workspace?.has_active_license ? "pilot_active" : "email_verified";
+        $("pchi-st-runtime").textContent = workspace?.has_active_license ? "pilot_active" : "email_verified";
+        $("pchi-progress-bar").style.width = workspace?.has_active_license ? "50%" : "25%";
+        listEl.innerHTML = `<div style="font-size:12.5px; color:var(--ink-secondary);">ProgressEntity engine connecting — use the Policy Studio or Private Downloads tab to continue setup.</div>`;
+        return;
+      }
+
+      const pct = Number(pchi.progress_pct || 0);
+      const triple = pchi.state_triple || {};
+      $("pchi-pct-badge").textContent = `${pct}% · ${pchi.event_count || 0} events`;
+      $("pchi-progress-bar").style.width = `${pct}%`;
+      $("pchi-eyebrow").textContent = `LIVE PROGRESSENTITY + PCHI · ${String(pchi.model || "client-onboarding-v1").toUpperCase()} · ${pchi.entity_id}`;
+      $("pchi-st-desired").textContent = triple.desired || "live_paid";
+      $("pchi-st-observed").textContent = triple.observed
+        ? `${triple.observed} (${Math.round((triple.observed_confidence || 0) * 100)}%)`
+        : "no obs yet";
+      $("pchi-st-runtime").textContent = triple.runtime || "lead_captured";
+
+      const disEl = $("pchi-disagreement-banner");
+      if (disEl) {
+        if (triple.disagreement) {
+          disEl.style.display = "block";
+          disEl.innerHTML = `<strong>⚠ PCHI Live Drift (${esc(triple.disagreement.kind)}):</strong> ${esc(triple.disagreement.message)}`;
+        } else {
+          disEl.style.display = "none";
+        }
+      }
+
+      const milestones = pchi.milestones || [];
+      listEl.innerHTML = milestones.map((m) => `
+        <div class="dash-step-item ${m.done ? "done" : ""}" style="${m.current ? "border-color:rgba(103,169,140,0.52); background:rgba(103,169,140,0.06);" : ""}">
+          <span class="dash-step-check">${m.done ? "✓" : m.step}</span>
+          <div style="flex:1; min-width:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong style="font-size:13.5px;">${esc(m.title)}</strong>
+              ${m.done
+                ? `<span class="tag tag-sage" style="font-size:10px; padding:1px 7px;">COMMITTED ✓</span>`
+                : m.current
+                ? `<button type="button" class="btn btn-sm btn-primary" style="padding:4px 10px; font-size:11.5px;" data-pchi-jump="${esc(m.ctaTab)}">${esc(m.ctaLabel)}</button>`
+                : `<span style="font-family:var(--mono); font-size:10.5px; color:var(--ink-muted);">PENDING</span>`
+              }
+            </div>
+            <div style="font-size:12px; color:var(--ink-secondary); margin-top:2px;">${esc(m.description)}</div>
+          </div>
+        </div>
+      `).join("");
+
+      listEl.querySelectorAll("[data-pchi-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const t = btn.getAttribute("data-pchi-jump");
+          if (t === "licenses" && !workspace?.has_paid_license) {
+            window.location.href = "/index.html#pricing";
+            return;
+          }
+          if (t) switchDashTab(t);
+        });
+      });
+
+      // Next recommended action from Rust Navigator
+      const nextStep = milestones.find((m) => !m.done);
+      const nextText = $("pchi-next-text");
+      const nextBtn = $("pchi-next-btn");
+      if (pchi.reached) {
+        if (nextText) nextText.textContent = "Production Active — Ongoing PCHI Account Servicing journey is running.";
+        if (nextBtn) {
+          nextBtn.textContent = "Open Proof Vault →";
+          nextBtn.setAttribute("data-jump-tab", "vault");
+        }
+      } else if (nextStep) {
+        if (nextText) nextText.textContent = `${nextStep.title} (${pchi.next_action?.trigger || nextStep.state})`;
+        if (nextBtn) {
+          nextBtn.textContent = nextStep.ctaLabel;
+          nextBtn.setAttribute("data-jump-tab", nextStep.ctaTab);
+        }
+      }
+    }
+
+    async function emitProgressEvent(action, facts = {}) {
+      const tok = getSessionToken();
+      if (!tok) return;
+      try {
+        const res = await fetch("/api/commerce/progress-event", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + tok,
+          },
+          body: JSON.stringify({ action, facts }),
+        });
+        const data = await res.json();
+        if (data?.ok && data?.pchi) {
+          if (currentData) currentData.pchi = data.pchi;
+          renderPchiProgress(data.pchi, currentData);
+        }
+      } catch {
+        // non-blocking
+      }
+    }
+
     if ($("doctor-csv-input")) $("doctor-csv-input").value = SAMPLE_CATALOG_CSV.trim();
-    $("btn-run-cogs-doctor")?.addEventListener("click", runDoctorUi);
-    $("btn-run-studio-replay")?.addEventListener("click", runReplayUi);
+    $("btn-run-cogs-doctor")?.addEventListener("click", () => {
+      runDoctorUi();
+      emitProgressEvent("cogs_doctor", { source: "my_gate_studio_click" });
+    });
+    $("btn-run-studio-replay")?.addEventListener("click", async () => {
+      await runReplayUi();
+      emitProgressEvent("shadow_replay", { source: "my_gate_studio_click" });
+    });
     $("btn-dl-policy-json")?.addEventListener("click", () => {
       const pol = readStudioPolicy();
       const blob = new Blob([JSON.stringify(pol, null, 2) + "\n"], { type: "application/json" });
@@ -952,6 +1082,7 @@ node toolkit/gate-cli.mjs dev`;
       a.download = "gate.policy.json";
       a.click();
       URL.revokeObjectURL(a.href);
+      emitProgressEvent("policy_saved", { mode: pol.mode, margin_floor_pct: String(pol.margin_floor_pct) });
     });
 
     // Auto-run studio preview when user opens the Studio tab or changes policy inputs

@@ -72,9 +72,32 @@ services:
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       RESEND_FROM: ${RESEND_FROM:-GATE by ONLY <noreply@mail.only.institute>}
       ONLYOS_ISSUER_KEY_PATH: /run/secrets/issuer-private.pem
+      PE_SERVER_URL: http://pe-server:8080
+      PE_API_TOKEN: ${PE_API_TOKEN:-gate_pe_internal_token}
     volumes:
       - ${KEYS_DIR:-/opt/only/keys}:/run/secrets:ro
       - medusa_static:/app/static
+    depends_on:
+      postgres:
+        condition: service_healthy
+      pe-server:
+        condition: service_started
+
+  pe-server:
+    build:
+      context: ${PE_SRC_DIR:-/opt/only/pe-src}
+      dockerfile: progress-entity/api/Dockerfile
+    restart: unless-stopped
+    environment:
+      PE_ADDR: 0.0.0.0:8080
+      PE_MODEL_DIR: /etc/pe/models
+      PE_MODEL: client-onboarding-v1
+      PE_RULES: main:live_paid=>servicing:account-servicing-v1
+      PE_TOKENS: ${PE_API_TOKEN:-gate_pe_internal_token}=medusa-backend:admin|ops|cfo|client
+      PE_TICK_SECS: "300"
+      DATABASE_URL: postgres://${POSTGRES_USER:-only_medusa}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-only_medusa}
+    volumes:
+      - ./pe-models:/etc/pe/models:ro
     depends_on:
       postgres:
         condition: service_healthy

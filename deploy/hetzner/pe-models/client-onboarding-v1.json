@@ -1,0 +1,147 @@
+{
+  "name": "client-onboarding-v1",
+  "version": 1,
+  "initial": "lead_captured",
+  "states": [
+    "lead_captured",
+    "email_verified",
+    "pilot_active",
+    "cogs_audited",
+    "shadow_replayed",
+    "live_paid"
+  ],
+  "transitions": [
+    {
+      "from": "lead_captured",
+      "to": "email_verified",
+      "trigger": "verify_email",
+      "cost": 1,
+      "requires": []
+    },
+    {
+      "from": "lead_captured",
+      "to": "pilot_active",
+      "trigger": "activate_pilot",
+      "cost": 1,
+      "requires": [
+        { "fact_equals": ["email_verified", "true"] }
+      ]
+    },
+    {
+      "from": "email_verified",
+      "to": "pilot_active",
+      "trigger": "activate_pilot",
+      "cost": 1,
+      "requires": []
+    },
+    {
+      "from": "pilot_active",
+      "to": "cogs_audited",
+      "trigger": "complete_cogs_doctor",
+      "cost": 2,
+      "requires": []
+    },
+    {
+      "from": "cogs_audited",
+      "to": "shadow_replayed",
+      "trigger": "complete_shadow_replay",
+      "cost": 2,
+      "requires": []
+    },
+    {
+      "from": "pilot_active",
+      "to": "shadow_replayed",
+      "trigger": "complete_shadow_replay",
+      "cost": 3,
+      "requires": []
+    },
+    {
+      "from": "shadow_replayed",
+      "to": "live_paid",
+      "trigger": "activate_paid_license",
+      "cost": 1,
+      "requires": []
+    },
+    {
+      "from": "cogs_audited",
+      "to": "live_paid",
+      "trigger": "activate_paid_license",
+      "cost": 2,
+      "requires": []
+    },
+    {
+      "from": "pilot_active",
+      "to": "live_paid",
+      "trigger": "activate_paid_license",
+      "cost": 2,
+      "requires": []
+    },
+    {
+      "from": "email_verified",
+      "to": "live_paid",
+      "trigger": "activate_paid_license",
+      "cost": 3,
+      "requires": []
+    },
+    {
+      "from": "lead_captured",
+      "to": "live_paid",
+      "trigger": "activate_paid_license",
+      "cost": 4,
+      "requires": []
+    }
+  ],
+  "evidence_rules": [
+    {
+      "id": "ev_lead_pdf",
+      "claim": "Prospect unlocked technical whitepaper or initiated checkout",
+      "state": "lead_captured",
+      "supports": [
+        { "obs": "pdf_unlocked", "weight": 0.65 },
+        { "obs": "checkout_started", "weight": 0.70 }
+      ]
+    },
+    {
+      "id": "ev_email_verified",
+      "claim": "Work email ownership verified via 6-digit Resend OTP",
+      "state": "email_verified",
+      "supports": [
+        { "obs": "email_otp_verified", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "ev_pilot_active",
+      "claim": "Offline 14-day Ed25519 pilot key minted or private plugin downloaded",
+      "state": "pilot_active",
+      "supports": [
+        { "obs": "pilot_key_minted", "weight": 0.85 },
+        { "obs": "bundle_downloaded", "weight": 0.65 }
+      ]
+    },
+    {
+      "id": "ev_cogs_audited",
+      "claim": "Catalog COGS hygiene checked in Policy Studio or gate doctor CLI",
+      "state": "cogs_audited",
+      "supports": [
+        { "obs": "cogs_doctor_run", "weight": 0.88 },
+        { "obs": "policy_saved", "weight": 0.60 }
+      ]
+    },
+    {
+      "id": "ev_shadow_replayed",
+      "claim": "Historical orders verified in shadow mode against 819-byte WASM kernel",
+      "state": "shadow_replayed",
+      "supports": [
+        { "obs": "shadow_replay_run", "weight": 0.92 }
+      ]
+    },
+    {
+      "id": "ev_live_paid",
+      "claim": "Commercial Stripe checkout settled and production Ed25519 license active",
+      "state": "live_paid",
+      "supports": [
+        { "obs": "stripe_payment_paid", "weight": 0.98 }
+      ]
+    }
+  ]
+}
