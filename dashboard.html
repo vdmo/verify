@@ -756,13 +756,18 @@ node toolkit/gate-cli.mjs dev`;
       try {
         const res = await fetch("/api/commerce/checkout", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + getSessionToken(),
+          },
           body: JSON.stringify({ tier: "PILOT_14D", company, email: currentData.email }),
         });
         const data = await res.json();
         if (data.ok) {
           isFreshWelcome = true;
           await loadWorkspace();
+        } else {
+          alert(data?.error || "Could not activate 14-day pilot.");
         }
       } finally {
         btn.disabled = false;

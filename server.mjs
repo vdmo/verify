@@ -185,13 +185,14 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Server-side Online 14-Day Pilot Ed25519 Key Minter (also syncs to Medusa when online)
+  // Server-side Verified 14-Day Pilot Ed25519 Key Minter (enforces real MX + 6-digit email OTP in Medusa)
   if (req.method === "POST" && urlPath === "/api/mint-pilot") {
     try {
       const raw = await readRawBody(req);
       const body = raw ? JSON.parse(raw) : {};
       const company = String(body.company || "").trim();
       const email = String(body.email || "").trim().toLowerCase();
+      const otpCode = String(body.otp_code || "").trim();
 
       if (company.length < 2 || company.length > 80) {
         return sendJson(res, 400, { ok: false, error: "Please enter a valid company or agency name." });
@@ -201,87 +202,55 @@ const server = http.createServer(async (req, res) => {
       }
       const domain = email.split("@")[1] || "";
       if (DISPOSABLE_DOMAINS.has(domain)) {
-        return sendJson(res, 400, { ok: false, error: "Please use a work or agency email address." });
+        return sendJson(res, 400, { ok: false, error: "Disposable email addresses cannot generate a GATE license." });
       }
 
-      // Try Medusa backend first so pilot licenses appear in Medusa Admin + Orders + CRM!
-      try {
-        const medusaResp = await fetch(`${MEDUSA_BACKEND_URL}/onlyos-commerce/checkout`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ tier: "PILOT_14D", company, email }),
-        });
-        if (medusaResp.ok) {
-          const mData = await medusaResp.json();
-          if (mData?.ok && mData?.license?.license_key) {
-            const lic = mData.license;
-            return sendJson(res, 200, {
-              ok: true,
-              synced_medusa: true,
-              session_token: mData.session_token || undefined,
-              token: lic.license_key,
-              payload: {
-                v: 1,
-                license_id: lic.id,
-                licensee: lic.company,
-                tier: lic.tier,
-                max_tenants: lic.max_tenants,
-                bound_wasm_sha256: lic.bound_wasm_sha256,
-                issued_at: lic.issued_at,
-                expires_at: lic.expires_at,
-              },
-            });
-          }
-        }
-      } catch {
-        // Fallback to local signing below if Medusa is offline
+      const fwdHeaders = { "Content-Type": "application/json" };
+      if (req.headers["authorization"]) {
+        fwdHeaders["authorization"] = String(req.headers["authorization"]);
       }
 
-      const privPem = loadPrivateKeyPem();
-      if (!privPem) {
-        return sendJson(res, 503, {
-          ok: false,
-          error: "Issuer signing key not configured on server.",
-        });
-      }
-
-      const issuedAt = new Date();
-      const expiresAt = new Date(issuedAt.getTime() + 14 * 86400 * 1000);
-      const payload = {
-        v: 1,
-        license_id: `LIC-PIL-${Date.now().toString(36).toUpperCase()}`,
-        licensee: company,
-        tier: "PILOT_14D",
-        max_tenants: 3,
-        features: [
-          "wasm_formal_gate",
-          "rfq_intake",
-          "erp_drift",
-          "mcp_endpoint",
-          "cfo_firewall",
-          "auditor_packet",
-        ],
-        bound_wasm_sha256: getWasmSha256(),
-        issued_at: issuedAt.toISOString(),
-        expires_at: expiresAt.toISOString(),
-      };
-
-      const payloadB64 = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
-      const sig = crypto.sign(null, Buffer.from(payloadB64, "utf8"), privPem);
-      const token = `onlyos_lic_${payloadB64}.${sig.toString("base64url")}`;
-
-      const leadLine = JSON.stringify({
-        ts: issuedAt.toISOString(),
-        company,
-        email,
-        license_id: payload.license_id,
-        tier: payload.tier,
+      const medusaResp = await fetch(`${MEDUSA_BACKEND_URL}/onlyos-commerce/checkout`, {
+        method: "POST",
+        headers: fwdHeaders,
+        body: JSON.stringify({
+          tier: "PILOT_14D",
+          company,
+          email,
+          ...(otpCode ? { otp_code: otpCode } : {}),
+          ...(body.session_token ? { session_token: body.session_token } : {}),
+        }),
       });
-      fs.appendFileSync(LEADS_LOG, leadLine + "\n", "utf8");
+      const mData = await medusaResp.json().catch(() => ({ ok: false, error: "Invalid backend response" }));
 
-      return sendJson(res, 200, { ok: true, token, payload });
+      if (!medusaResp.ok || !mData?.ok || !mData?.license?.license_key) {
+        return sendJson(res, medusaResp.status || 400, mData);
+      }
+
+      const lic = mData.license;
+      return sendJson(res, 200, {
+        ok: true,
+        synced_medusa: true,
+        already_active: Boolean(mData.already_active),
+        email_emailed: Boolean(mData.email_emailed),
+        session_token: mData.session_token || undefined,
+        token: lic.license_key,
+        payload: {
+          v: 1,
+          license_id: lic.id,
+          licensee: lic.company,
+          tier: lic.tier,
+          max_tenants: lic.max_tenants,
+          bound_wasm_sha256: lic.bound_wasm_sha256,
+          issued_at: lic.issued_at,
+          expires_at: lic.expires_at,
+        },
+      });
     } catch (err) {
-      return sendJson(res, 500, { ok: false, error: err?.message || "Minting failed" });
+      return sendJson(res, 503, {
+        ok: false,
+        error: `Verification service unavailable: ${err?.message || "offline"}`,
+      });
     }
   }
 

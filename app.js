@@ -273,6 +273,7 @@ function syncLicenseCopyGate() {
     emailBtn.style.display = "none";
     mintBtn.style.display = "none";
     $("mint-status").style.display = "none";
+    if ($("pilot-otp-wrap")) $("pilot-otp-wrap").style.display = "none";
     return;
   }
 
@@ -924,6 +925,8 @@ const refreshLicenseView = () => {
   mintedPilotToken = null;
   mintedPilotPayload = null;
   $("mint-status").style.display = "none";
+  if ($("pilot-otp-wrap")) $("pilot-otp-wrap").style.display = "none";
+  if ($("pilot-otp-input")) $("pilot-otp-input").value = "";
   if (activeStack === "license") {
     renderHighlightedInstallCode();
     syncLicenseCopyGate();
@@ -931,61 +934,194 @@ const refreshLicenseView = () => {
   }
 };
 $("license-company-input").addEventListener("input", refreshLicenseView);
+$("license-email-input")?.addEventListener("input", () => {
+  if ($("pilot-otp-wrap")) $("pilot-otp-wrap").style.display = "none";
+  if ($("pilot-otp-input")) $("pilot-otp-input").value = "";
+});
 $("license-tier-select").addEventListener("change", refreshLicenseView);
+
+function showMintStatus(kind, htmlMsg) {
+  const statusEl = $("mint-status");
+  statusEl.style.display = "block";
+  if (kind === "err") {
+    statusEl.style.borderColor = "var(--clay-border)";
+    statusEl.style.color = "#dfa1a6";
+  } else if (kind === "ok") {
+    statusEl.style.borderColor = "var(--sage-border)";
+    statusEl.style.color = "#9fd0b9";
+  } else {
+    statusEl.style.borderColor = "var(--border-strong)";
+    statusEl.style.color = "#d6dae4";
+  }
+  statusEl.innerHTML = htmlMsg;
+}
+
+function getStoredGateSession() {
+  try {
+    return localStorage.getItem("gate_verified_session_v1") || "";
+  } catch {
+    return "";
+  }
+}
+
+async function completeVerifiedPilotMint(company, email, otpCode = "") {
+  const headers = { "Content-Type": "application/json" };
+  const sess = getStoredGateSession();
+  if (sess && !otpCode) {
+    headers["Authorization"] = `Bearer ${sess}`;
+  }
+  const resp = await fetch("/api/mint-pilot", {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      company,
+      email,
+      ...(otpCode ? { otp_code: otpCode } : {}),
+    }),
+  });
+  const data = await resp.json().catch(() => ({ ok: false, error: "Invalid server response" }));
+  return { status: resp.status, ok: resp.ok && Boolean(data?.ok), data };
+}
+
+function handleMintedPilotSuccess(data) {
+  mintedPilotToken = data.token;
+  mintedPilotPayload = data.payload;
+  if ($("pilot-otp-wrap")) $("pilot-otp-wrap").style.display = "none";
+  if ($("pilot-otp-input")) $("pilot-otp-input").value = "";
+  if (data.session_token) {
+    try { localStorage.setItem("gate_verified_session_v1", data.session_token); } catch {}
+  }
+  const reusedNote = data.already_active ? " (existing active 14-day pilot restored)" : " (valid 14 days, Ed25519 signed & WASM SHA-256 bound)";
+  const emailedNote = data.email_emailed ? " · Copy sent to your inbox." : "";
+  showMintStatus(
+    "ok",
+    `✓ Issued <strong>${escHtml(data.payload.license_id)}</strong> for "${escHtml(data.payload.licensee)}"${reusedNote}${emailedNote} <a href="/dashboard.html?welcome=1" style="color:#ffffff; text-decoration:underline; margin-left:8px; font-weight:600;">Open My GATE Workspace &amp; Private Downloads →</a>`
+  );
+  renderHighlightedInstallCode();
+  syncLicenseCopyGate();
+  updateAiLinks();
+}
+
+async function sendPilotVerificationCode(company, email) {
+  const resp = await fetch("/api/commerce/auth/send-code", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, purpose: "pilot" }),
+  });
+  const data = await resp.json().catch(() => ({ ok: false, error: "Invalid server response" }));
+  if (!resp.ok || !data?.ok) {
+    showMintStatus("err", escHtml(data?.error || "Could not verify email address."));
+    return false;
+  }
+  if ($("pilot-otp-wrap")) $("pilot-otp-wrap").style.display = "block";
+  if (data.delivery === "preview_no_api_key" && data.preview_code) {
+    showMintStatus(
+      "info",
+      `Email verified as deliverable. Enter 6-digit code <strong style="color:#9fd0b9;">${escHtml(data.preview_code)}</strong> below to issue your 14-day pilot key (preview mode until Resend API key is enabled).`
+    );
+  } else {
+    showMintStatus(
+      "ok",
+      `✓ 6-digit verification code sent to <strong>${escHtml(email)}</strong>. Check your inbox and enter the code below to issue your 14-day pilot key.`
+    );
+  }
+  setTimeout(() => $("pilot-otp-input")?.focus(), 80);
+  return true;
+}
 
 $("btn-mint-online").addEventListener("click", async () => {
   const company = getLicenseCompany();
-  const email = ($("license-email-input")?.value || "").trim();
-  const statusEl = $("mint-status");
-  statusEl.style.display = "block";
+  const email = ($("license-email-input")?.value || "").trim().toLowerCase();
 
   if (company.length < 2) {
-    statusEl.style.borderColor = "var(--clay-border)";
-    statusEl.style.color = "#dfa1a6";
-    statusEl.textContent = "Please enter your company or agency name first.";
+    showMintStatus("err", "Please enter your company or agency name first.");
     $("license-company-input").focus();
     return;
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-    statusEl.style.borderColor = "var(--clay-border)";
-    statusEl.style.color = "#dfa1a6";
-    statusEl.textContent = "Please enter a valid work email address to mint your 14-day pilot key.";
+    showMintStatus("err", "Please enter a valid work email address to verify and mint your 14-day pilot key.");
     $("license-email-input").focus();
     return;
   }
 
   const mintLbl = $("btn-mint-online").querySelector(".btn-label") || $("btn-mint-online");
-  mintLbl.textContent = "Minting Ed25519 Key…";
+  mintLbl.textContent = "Checking Work Email…";
   try {
-    const resp = await fetch("/api/mint-pilot", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ company, email }),
-    });
-    const data = await resp.json();
-    if (!resp.ok || !data?.ok) {
-      statusEl.style.borderColor = "var(--clay-border)";
-      statusEl.style.color = "#dfa1a6";
-      statusEl.textContent = `Could not mint key: ${data?.error || "server error"}`;
-    } else {
-      mintedPilotToken = data.token;
-      mintedPilotPayload = data.payload;
-      if (data.session_token) {
-        try { localStorage.setItem("gate_verified_session_v1", data.session_token); } catch {}
+    // If browser already has a verified My GATE session for this email, mint directly
+    if (getStoredGateSession()) {
+      const direct = await completeVerifiedPilotMint(company, email);
+      if (direct.ok) {
+        handleMintedPilotSuccess(direct.data);
+        mintLbl.textContent = "Verify Email & Generate Key";
+        return;
       }
-      statusEl.style.borderColor = "var(--sage-border)";
-      statusEl.style.color = "#9fd0b9";
-      statusEl.innerHTML = `✓ Issued <strong>${escHtml(data.payload.license_id)}</strong> for "${escHtml(data.payload.licensee)}" (valid 14 days, Ed25519 signed &amp; WASM SHA-256 bound). <a href="/dashboard.html?welcome=1" style="color:#ffffff; text-decoration:underline; margin-left:8px; font-weight:600;">Open My GATE Workspace &amp; Private Downloads →</a>`;
-      renderHighlightedInstallCode();
-      syncLicenseCopyGate();
-      updateAiLinks();
+      // If email itself failed MX/disposable validation (400), show that error immediately
+      if (direct.status === 400 && !direct.data?.requires_email_verification) {
+        showMintStatus("err", escHtml(direct.data?.error || "Please enter a legitimate work email."));
+        mintLbl.textContent = "Verify Email & Generate Key";
+        return;
+      }
+    }
+
+    // Otherwise send a real 6-digit verification code to prove inbox ownership
+    mintLbl.textContent = "Sending Verification Code…";
+    await sendPilotVerificationCode(company, email);
+  } catch (err) {
+    showMintStatus("err", `Network error: ${escHtml(err?.message || "offline")}`);
+  }
+  mintLbl.textContent = "Verify Email & Generate Key";
+});
+
+async function submitPilotOtpAndMint() {
+  const company = getLicenseCompany();
+  const email = ($("license-email-input")?.value || "").trim().toLowerCase();
+  const code = ($("pilot-otp-input")?.value || "").replace(/\s+/g, "").trim();
+
+  if (!/^\d{6}$/.test(code)) {
+    showMintStatus("err", "Please enter the 6-digit verification code from your inbox.");
+    $("pilot-otp-input")?.focus();
+    return;
+  }
+
+  const btn = $("btn-pilot-verify-mint");
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "Verifying & Minting…";
+  }
+  try {
+    const res = await completeVerifiedPilotMint(company, email, code);
+    if (!res.ok) {
+      showMintStatus("err", escHtml(res.data?.error || "Invalid or expired verification code."));
+    } else {
+      handleMintedPilotSuccess(res.data);
     }
   } catch (err) {
-    statusEl.style.borderColor = "var(--clay-border)";
-    statusEl.style.color = "#dfa1a6";
-    statusEl.textContent = `Network error: ${err?.message || "offline"}`;
+    showMintStatus("err", `Network error: ${escHtml(err?.message || "offline")}`);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "Verify & Issue 14-Day Key ✓";
+    }
   }
-  mintLbl.textContent = "Generate 14-Day Pilot Key Online";
+}
+
+$("btn-pilot-verify-mint")?.addEventListener("click", submitPilotOtpAndMint);
+$("pilot-otp-input")?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    submitPilotOtpAndMint();
+  }
+});
+$("btn-pilot-resend")?.addEventListener("click", async () => {
+  const company = getLicenseCompany();
+  const email = ($("license-email-input")?.value || "").trim().toLowerCase();
+  const btn = $("btn-pilot-resend");
+  if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
+  try {
+    await sendPilotVerificationCode(company, email);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "Resend"; }
+  }
 });
 
 document.querySelectorAll("[data-pick-tier]").forEach((btn) => {
