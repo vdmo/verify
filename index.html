@@ -402,25 +402,17 @@
           </div>
         </details>
 
-        <!-- Compact Live Trust Receipt Strip -->
+        <!-- Member-Gated Cryptographic Proof Notice (Full receipt, .clvr source & Auditor Packet live inside My GATE) -->
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--border); padding-top:14px;">
           <div style="display:flex; flex-direction:column; gap:2px;">
             <strong style="font-size:13px;">Cryptographic Proof · <code>clever-trust-receipt/1</code></strong>
-            <span id="receipt-summary" style="font-family:var(--mono); font-size:11.5px; color:var(--ink-secondary);">Checking live SHA-256 digest…</span>
+            <span style="font-family:var(--mono); font-size:11.5px; color:var(--ink-secondary);">Formal receipt, <code>.clvr</code> law source, Auditor Packet (.json) &amp; binary packs are unlocked inside My GATE.</span>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a class="btn btn-sm btn-elevated" href="./assets/onlyos_margin_gate.clvr" target="_blank">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-              Read .clvr Source
+            <a class="btn btn-sm btn-sage" href="/dashboard.html?tab=vault">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Sign In to My GATE for Proof &amp; Files →
             </a>
-            <a class="btn btn-sm btn-elevated" href="./assets/receipt.json" target="_blank">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 15 11 17 15 13"/></svg>
-              Inspect receipt.json
-            </a>
-            <button id="btn-dl-packet" class="btn btn-sm btn-sage">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Download Auditor Packet (.json)
-            </button>
           </div>
         </div>
       </div>
@@ -1024,23 +1016,14 @@
           <strong style="font-size:15px;">Step-by-Step Offline Registration &amp; WASM Setup</strong>
           <div style="display:flex; flex-direction:column; gap:10px;">
             <div class="check-row" style="align-items:flex-start; flex-direction:column; gap:6px; font-family:var(--sans);">
-              <strong style="font-size:13px;">Step 1 · Download the 819-Byte WASM Kernel &amp; Receipt</strong>
+              <strong style="font-size:13px;">Step 1 · Access File Packs, 819-Byte Kernel &amp; Formal Proof in My GATE</strong>
               <span style="font-size:12.5px; color:var(--ink-secondary);">
-                Bundled inside your licensed <code>.tgz</code> digital downloads on <a href="/dashboard.html" style="color:#9ad3b7; text-decoration:underline;">My GATE Dashboard</a>, or download the raw 819-byte WASM kernel directly:
+                All release <code>.tgz</code> packs (MedusaJS v2, Vendure, 819B WASM SDK, Embeddable Widget) plus <code>receipt.json</code> and <code>.clvr</code> formal laws are delivered exclusively after sign-in inside <strong>My GATE</strong>:
               </span>
               <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;">
-                <a class="btn btn-sm btn-wasm" href="./assets/onlyos_margin_gate.wasm" download="onlyos_margin_gate.wasm">
+                <a class="btn btn-sm btn-wasm" href="/dashboard.html?tab=downloads">
                   <img src="./assets/wasm-icon.png" class="ico-wasm" alt="WebAssembly" />
-                  <span>onlyos_margin_gate.wasm (819 B)</span>
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                </a>
-                <a class="btn btn-sm btn-elevated" href="./assets/receipt.json" download="receipt.json">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 15 11 17 15 13"/></svg>
-                  receipt.json
-                </a>
-                <a class="btn btn-sm btn-elevated" href="./assets/onlyos_margin_gate.clvr" download="onlyos_margin_gate.clvr">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                  .clvr source
+                  <span>Open My GATE File Packs &amp; Proof Vault →</span>
                 </a>
                 <a class="btn btn-sm btn-doc-sage" href="./docs/ONLY-Custom-Conditions-WASM-Guide.pdf" target="_blank" data-pdf-doc="Custom Conditions & WASM Rules Guide">
                   <svg class="ico-pdf" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="3" y="12.5" width="14.5" height="7" rx="1.6" fill="currentColor"/><text x="10.2" y="17.8" text-anchor="middle" fill="#0d1713" font-family="Plus Jakarta Sans, sans-serif" font-size="5.6" font-weight="800">PDF</text></svg>

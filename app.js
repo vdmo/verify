@@ -677,8 +677,12 @@ async function boot() {
   $("hero-pill").innerHTML = `<span class="dot"></span> ${wasmBytes}-Byte WASM Active · ${
     verified ? "SHA-256 Verified" : "Mismatch"
   } · 6/6 Laws Proven · 0 Imports`;
-  $("receipt-summary").textContent = `${liveSha} · verdict=${receipt?.verdict} · verified=${verified}`;
-  $("footer-sha").textContent = `${liveSha.slice(0, 30)}… (${verified ? "verified" : "mismatch"})`;
+  if ($("receipt-summary")) {
+    $("receipt-summary").textContent = `${liveSha} · verdict=${receipt?.verdict} · verified=${verified}`;
+  }
+  if ($("footer-sha")) {
+    $("footer-sha").textContent = `${liveSha.slice(0, 30)}… (${verified ? "verified" : "mismatch"})`;
+  }
 
   setStandbyState();
   renderInstallTab("medusa");
@@ -994,7 +998,7 @@ document.querySelectorAll("[data-pick-tier]").forEach((btn) => {
   });
 });
 
-$("btn-dl-packet").addEventListener("click", () => {
+$("btn-dl-packet")?.addEventListener("click", () => {
   const pkt = {
     packet_version: "1.1.0",
     verified_at: new Date().toISOString(),

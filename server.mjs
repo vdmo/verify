@@ -285,6 +285,14 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+  // Gate .clvr source behind My GATE login (/api/commerce/download/clvr-source)
+  if (urlPath === "/assets/onlyos_margin_gate.clvr") {
+    return sendJson(res, 401, {
+      ok: false,
+      error: "Sign in to My GATE (https://gate.only.institute/dashboard.html) to view or download the .clvr formal law source.",
+    });
+  }
+
   const rel = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
   const filePath = path.resolve(__dirname, rel);
   if (!filePath.startsWith(__dirname) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
