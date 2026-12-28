@@ -69,6 +69,8 @@ services:
       COOKIE_SECRET: ${COOKIE_SECRET:?Set COOKIE_SECRET in .env}
       STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
       STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      RESEND_FROM: ${RESEND_FROM:-GATE by ONLY <noreply@mail.only.institute>}
       ONLYOS_ISSUER_KEY_PATH: /run/secrets/issuer-private.pem
     volumes:
       - ${KEYS_DIR:-/opt/only/keys}:/run/secrets:ro
