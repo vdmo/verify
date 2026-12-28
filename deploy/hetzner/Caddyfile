@@ -1,0 +1,30 @@
+{
+	email {$ACME_EMAIL}
+}
+
+# Main ONLY Storefront (Static + 797B WASM + Stripe Checkout Proxy + Client Portal)
+{$SITE_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	reverse_proxy storefront:8782
+}
+
+# MedusaJS v2 Backend + Admin Dashboard (/app) + MCP Endpoint
+{$API_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+
+	reverse_proxy medusa:9000
+}

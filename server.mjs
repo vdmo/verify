@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8782);
+const HOST = process.env.HOST || "0.0.0.0";
+const IS_PROD = process.env.NODE_ENV === "production";
 const MEDUSA_BACKEND_URL = (process.env.MEDUSA_BACKEND_URL || "http://127.0.0.1:9000").replace(/\/+$/, "");
 const LEADS_LOG = path.join(__dirname, "pilot-leads.jsonl");
 const PDF_LEADS_LOG = path.join(__dirname, "pdf-leads.jsonl");
@@ -55,7 +57,7 @@ function readRawBody(req) {
     let raw = "";
     req.on("data", (chunk) => {
       raw += chunk;
-      if (raw.length > 65_536) reject(new Error("Body too large"));
+      if (raw.length > 262_144) reject(new Error("Body too large"));
     });
     req.on("end", () => resolve(raw));
     req.on("error", reject);
@@ -72,15 +74,23 @@ function sendJson(res, status, obj) {
   res.end(JSON.stringify(obj));
 }
 
-async function proxyToMedusa(req, res, subPath) {
-  const targetUrl = `${MEDUSA_BACKEND_URL}/onlyos-commerce/${subPath}`;
-  const rawBody = req.method === "POST" || req.method === "PATCH" ? await readRawBody(req) : undefined;
+async function proxyToMedusa(req, res, subPathWithQuery) {
+  const targetUrl = `${MEDUSA_BACKEND_URL}/onlyos-commerce/${subPathWithQuery}`;
+  const subPath = subPathWithQuery.split("?")[0];
+  const rawBody = req.method === "POST" || req.method === "PATCH" || req.method === "PUT" ? await readRawBody(req) : undefined;
+  const forwardHeaders = {
+    "Content-Type": req.headers["content-type"] || "application/json",
+  };
+  if (req.headers["stripe-signature"]) {
+    forwardHeaders["stripe-signature"] = String(req.headers["stripe-signature"]);
+  }
+  if (req.headers["x-forwarded-for"]) {
+    forwardHeaders["x-forwarded-for"] = String(req.headers["x-forwarded-for"]);
+  }
   try {
     const resp = await fetch(targetUrl, {
       method: req.method,
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: forwardHeaders,
       body: rawBody || undefined,
     });
     const text = await resp.text();
@@ -134,12 +144,24 @@ async function proxyToMedusa(req, res, subPath) {
 }
 
 const server = http.createServer(async (req, res) => {
-  const urlPath = (req.url || "/").split("?")[0];
+  const fullUrl = req.url || "/";
+  const qIdx = fullUrl.indexOf("?");
+  const urlPath = qIdx >= 0 ? fullUrl.slice(0, qIdx) : fullUrl;
+  const queryString = qIdx >= 0 ? fullUrl.slice(qIdx) : "";
+
+  if (req.method === "GET" && urlPath === "/healthz") {
+    return sendJson(res, 200, {
+      ok: true,
+      service: "only-verify-storefront",
+      medusa_configured: Boolean(MEDUSA_BACKEND_URL),
+      ts: new Date().toISOString(),
+    });
+  }
 
   if (req.method === "OPTIONS") {
     res.writeHead(204, {
       "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Allow-Headers": "Content-Type, stripe-signature",
       "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
     });
     res.end();
@@ -148,7 +170,7 @@ const server = http.createServer(async (req, res) => {
 
   // Proxy /api/commerce/* -> MedusaJS v2 backend /onlyos-commerce/*
   if (urlPath.startsWith("/api/commerce/")) {
-    const subPath = urlPath.slice("/api/commerce/".length);
+    const subPath = urlPath.slice("/api/commerce/".length) + queryString;
     await proxyToMedusa(req, res, subPath);
     return;
   }
@@ -260,14 +282,24 @@ const server = http.createServer(async (req, res) => {
     return;
   }
   const ext = path.extname(filePath).toLowerCase();
+  const isImmutableAsset = [".wasm", ".png", ".svg", ".pdf"].includes(ext);
+  const cacheControl = IS_PROD
+    ? isImmutableAsset
+      ? "public, max-age=86400"
+      : "public, max-age=300, must-revalidate"
+    : "no-cache";
+
   res.writeHead(200, {
     "Content-Type": MIME[ext] || "text/plain",
     "Access-Control-Allow-Origin": "*",
-    "Cache-Control": "no-cache",
+    "Cache-Control": cacheControl,
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "SAMEORIGIN",
   });
   fs.createReadStream(filePath).pipe(res);
 });
 
-server.listen(PORT, "127.0.0.1", () => {
-  console.log(`ONLY WASM Storefront running at http://127.0.0.1:${PORT}/ -> Medusa: ${MEDUSA_BACKEND_URL}`);
+server.listen(PORT, HOST, () => {
+  console.log(`ONLY WASM Storefront running at http://${HOST}:${PORT}/ -> Medusa: ${MEDUSA_BACKEND_URL}`);
 });

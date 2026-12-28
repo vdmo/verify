@@ -1,0 +1,83 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN}
+      API_DOMAIN: ${API_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - storefront
+      - medusa
+
+  storefront:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 8782
+      MEDUSA_BACKEND_URL: http://medusa:9000
+      ONLYOS_ISSUER_KEY_PATH: /run/secrets/issuer-private.pem
+    volumes:
+      - ${KEYS_DIR:-/opt/only/keys}:/run/secrets:ro
+    depends_on:
+      medusa:
+        condition: service_started
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-only_medusa}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-only_medusa}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-only_medusa} -d ${POSTGRES_DB:-only_medusa}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  medusa:
+    build:
+      context: ${MEDUSA_BACKEND_DIR:-../../../medusa-onlyos/apps/backend}
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 9000
+      DATABASE_URL: postgres://${POSTGRES_USER:-only_medusa}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-only_medusa}
+      MEDUSA_BACKEND_URL: https://${API_DOMAIN}
+      ONLYOS_STOREFRONT_URL: https://${SITE_DOMAIN}/
+      STORE_CORS: https://${SITE_DOMAIN},https://www.${SITE_DOMAIN}
+      ADMIN_CORS: https://${API_DOMAIN},https://${SITE_DOMAIN}
+      AUTH_CORS: https://${API_DOMAIN},https://${SITE_DOMAIN}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      COOKIE_SECRET: ${COOKIE_SECRET:?Set COOKIE_SECRET in .env}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      ONLYOS_ISSUER_KEY_PATH: /run/secrets/issuer-private.pem
+    volumes:
+      - ${KEYS_DIR:-/opt/only/keys}:/run/secrets:ro
+      - medusa_static:/app/static
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  caddy_data:
+  caddy_config:
+  pg_data:
+  medusa_static:

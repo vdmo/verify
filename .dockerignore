@@ -1,0 +1,14 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.onlyos-keys
+pilot-leads.jsonl
+pdf-leads.jsonl
+*.log
+node_modules
+deploy
+README.md
