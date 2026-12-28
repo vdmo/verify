@@ -629,8 +629,11 @@ node toolkit/gate-cli.mjs dev`;
       };
       $("ws-proof-line").textContent = `${prf.wasm_sha256} · verdict=${prf.verdict} · ${prf.wasm_bytes} B · ${prf.laws_proven}/6 bitvector laws · ${prf.imports} imports`;
       const qTok = encodeURIComponent(tok);
+      const clvrBtn = d.has_paid_license
+        ? `<a class="btn btn-sm btn-elevated" href="/api/commerce/download/clvr-source?token=${qTok}&inline=1" target="_blank">Read .clvr Source</a>`
+        : `<a class="btn btn-sm btn-elevated" href="/index.html#pricing" title="Raw .clvr source unlocks for paid commercial tiers">🔒 .clvr Source (Paid Tiers Only →)</a>`;
       $("ws-proof-actions").innerHTML = `
-        <a class="btn btn-sm btn-elevated" href="/api/commerce/download/clvr-source?token=${qTok}&inline=1" target="_blank">Read .clvr Source</a>
+        ${clvrBtn}
         <a class="btn btn-sm btn-elevated" href="/api/commerce/download/receipt?token=${qTok}&inline=1" target="_blank">Inspect receipt.json</a>
         <a class="btn btn-sm btn-primary" href="/api/commerce/download/wasm-binary?token=${qTok}" download="onlyos_margin_gate.wasm">↓ onlyos_margin_gate.wasm (${prf.wasm_bytes} B)</a>
         <button type="button" id="ws-dl-auditor-packet" class="btn btn-sm btn-sage">↓ Download Auditor Packet (.json)</button>
