@@ -4,9 +4,9 @@ const PDF_KEY = "only_pdf_unlocked_v1";
 
 const PRODUCTS = {
   STARTER: { name: "797B WASM Kernel · Starter", monthly: 490, annual: 4900, meta: "1 production store · Full 797B WASM gate + Offline Ed25519 license" },
-  MEDUSA_V2_PLUGIN: { name: "ONLY for MedusaJS v2", monthly: 490, annual: 4900, meta: "1 production MedusaJS v2 store · Draft Orders, RFQ, CFO Firewall & Admin UI" },
+  MEDUSA_V2_PLUGIN: { name: "GATE for MedusaJS v2", monthly: 490, annual: 4900, meta: "1 production MedusaJS v2 store · Draft Orders, RFQ, CFO Firewall & Admin UI" },
   AGENCY_PARTNER: { name: "Agency Partner (10 Stores)", monthly: 690, annual: 6900, meta: "Up to 10 client stores · All adapters + Embeddable Widget + Resell Rights" },
-  VENDURE_PLUGIN: { name: "ONLY for Vendure v2 / v3", monthly: 490, annual: 4900, meta: "1 production Vendure v2/v3 store · Zero-sidecar wasmOnly OrderProcess" },
+  VENDURE_PLUGIN: { name: "GATE for Vendure v2 / v3", monthly: 490, annual: 4900, meta: "1 production Vendure v2/v3 store · Zero-sidecar wasmOnly OrderProcess" },
   EMBED_WIDGET: { name: "Embeddable Trust Widget", monthly: 99, annual: 990, meta: "Up to 10 domains · Shadow DOM live SHA-256 Trust Badge & Attack Sandbox" },
   ENTERPRISE_VPC: { name: "Enterprise VPC + ProgressEntity PCHI", monthly: 2000, annual: 20000, meta: "Unlimited air-gapped stores · PCHI State Triple, ERP Shadow-Drift & Rust 8.60 ns core" },
   CUSTOM_CLVR_KERNEL: { name: "Custom .clvr Formal Kernel", one_time: 2500, meta: "Bespoke 2^64 bitvector-proven WASM build + clever-trust-receipt/1" },
@@ -95,8 +95,8 @@ function injectModals() {
     <div class="only-modal">
       <div class="only-modal-head">
         <div>
-          <span class="tag tag-sage">ONLY Documentation Access · Unlock Once</span>
-          <h3 style="font-size:18px; color:#f4f5f8; margin-top:6px;">Unlock ONLY Documentation</h3>
+          <span class="tag tag-sage">GATE Documentation Access · Unlock Once</span>
+          <h3 style="font-size:18px; color:#f4f5f8; margin-top:6px;">Unlock GATE Documentation</h3>
           <p id="p-pdf-doc" style="font-size:12.5px; color:var(--ink-secondary);"></p>
         </div>
         <button type="button" class="only-modal-close" data-p-close="p-pdf-modal">✕</button>
@@ -171,7 +171,7 @@ function injectModals() {
           name,
           company,
           email,
-          success_url: `${window.location.origin}/`,
+          success_url: `${window.location.origin}/dashboard.html`,
           cancel_url: window.location.href,
         }),
       });
@@ -205,6 +205,11 @@ function injectModals() {
     });
     const d = await r.json();
     if (d?.ok && d?.license) {
+      if (d.session_token) {
+        try { localStorage.setItem("gate_verified_session_v1", d.session_token); } catch {}
+        window.location.href = `/dashboard.html?welcome=1&tier=${encodeURIComponent(d.license.tier || "")}&license_id=${encodeURIComponent(d.license.id || "")}`;
+        return;
+      }
       issuedKey = d.license.license_key;
       $("p-co-sandbox").style.display = "none";
       $("p-co-done").style.display = "flex";

@@ -218,6 +218,7 @@ const server = http.createServer(async (req, res) => {
             return sendJson(res, 200, {
               ok: true,
               synced_medusa: true,
+              session_token: mData.session_token || undefined,
               token: lic.license_key,
               payload: {
                 v: 1,

@@ -116,7 +116,7 @@ ONLYOS_LICENSE_KEY=${mintedPilotToken}
 # 2. Verify offline status (< 0.1 ms):
 curl -H "Authorization: Bearer <ADMIN_TOKEN>" http://localhost:9000/admin/onlyos-license`;
       }
-      return `# 1. ${t === "PILOT_14D" ? 'Click "Generate 14-Day Pilot Key Online" above for an instant signed key' : `Request your offline Ed25519 ${t} key from ONLY`}
+      return `# 1. ${t === "PILOT_14D" ? 'Click "Generate 14-Day Pilot Key Online" above for an instant signed key' : `Request your offline Ed25519 ${t} key from GATE`}
 #    Licensee: "${safe}" | Tier: ${t} | Max Tenants: ${tenants}
 #    Bound WASM: sha256:d5692f7601165b544728c7dca66ba7ae791f2d3b4c55d1718ffba608102d69bd
 
@@ -149,7 +149,7 @@ function buildAiPrompt() {
   const code = getActiveInstallCode();
   return [
     `Please respond in ${lang}.`,
-    `I am onboarding onto ONLY — a self-hosted deterministic verification and AI governance layer for B2B commerce (MedusaJS v2, Vendure v2/v3, RustCommerce).`,
+    `I am onboarding onto GATE — a self-hosted deterministic verification and AI governance layer for B2B commerce (MedusaJS v2, Vendure v2/v3, RustCommerce).`,
     `Core specs: 797-byte formally proven CleverLang WASM kernel (0 imports, 0 traps, 5/5 bitvector laws proven across all 2^64 inputs, 8.60 ns/order native C), ProgressEntity workflows, CFO Margin Firewall, Messy RFQ -> Draft Order intake, ERP Shadow-Drift reconciliation, MCP/UCP agent endpoint, EU AI Act / ISO 42001 / SOC 2 Auditor Packet, and offline Ed25519 licensing.`,
     `Currently viewing setup guide: "${g.title}".`,
     `Code snippet:\n${code}`,
@@ -959,9 +959,12 @@ $("btn-mint-online").addEventListener("click", async () => {
     } else {
       mintedPilotToken = data.token;
       mintedPilotPayload = data.payload;
+      if (data.session_token) {
+        try { localStorage.setItem("gate_verified_session_v1", data.session_token); } catch {}
+      }
       statusEl.style.borderColor = "var(--sage-border)";
       statusEl.style.color = "#9fd0b9";
-      statusEl.textContent = `✓ Issued ${data.payload.license_id} for "${data.payload.licensee}" (valid 14 days, Ed25519 signed & WASM SHA-256 bound).`;
+      statusEl.innerHTML = `✓ Issued <strong>${escHtml(data.payload.license_id)}</strong> for "${escHtml(data.payload.licensee)}" (valid 14 days, Ed25519 signed &amp; WASM SHA-256 bound). <a href="/dashboard.html?welcome=1" style="color:#ffffff; text-decoration:underline; margin-left:8px; font-weight:600;">Open My GATE Workspace &amp; Private Downloads →</a>`;
       renderHighlightedInstallCode();
       syncLicenseCopyGate();
       updateAiLinks();
@@ -1219,7 +1222,7 @@ function openCheckoutForTier(tierId) {
   $("co-subtitle").textContent = applyFounder50
     ? "FOUNDER50 applied (50% off lifetime) · Creates MedusaJS order & mints your Ed25519 key."
     : "Creates a MedusaJS order & mints your offline Ed25519 license key immediately.";
-  $("co-tier-name").textContent = `ONLY WASM — ${spec.name}`;
+  $("co-tier-name").textContent = `GATE — ${spec.name}`;
   $("co-price-display").textContent = applyFounder50
     ? `$${amt.toLocaleString()} ${suffix} (50% Off · was $${baseAmt.toLocaleString()})`
     : `$${amt.toLocaleString()} ${suffix}`;
@@ -1288,7 +1291,7 @@ $("btn-co-start").addEventListener("click", async () => {
         name,
         company,
         email,
-        success_url: `${window.location.origin}/`,
+        success_url: `${window.location.origin}/dashboard.html`,
         cancel_url: `${window.location.origin}/#pricing`,
       }),
     });
@@ -1304,6 +1307,11 @@ $("btn-co-start").addEventListener("click", async () => {
       $("co-step-form").style.display = "none";
       $("co-step-sandbox").style.display = "flex";
     } else if (data.license) {
+      if (data.session_token) {
+        try { localStorage.setItem("gate_verified_session_v1", data.session_token); } catch {}
+        window.location.href = `/dashboard.html?welcome=1&tier=${encodeURIComponent(data.license.tier || "")}&license_id=${encodeURIComponent(data.license.id || "")}`;
+        return;
+      }
       showCheckoutIssuedLicense(data.license);
     }
   } catch (err) {
