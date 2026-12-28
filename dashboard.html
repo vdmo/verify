@@ -815,6 +815,111 @@ node toolkit/gate-cli.mjs dev`;
       await handleCheckoutReturnIfPresent();
       await loadWorkspace();
     })();
+
+    function renderPchiProgress(pchi, workspace) {
+      const listEl = $("ws-checklist");
+      if (!listEl) return;
+      if (!pchi || !pchi.pe_live) {
+        $("pchi-pct-badge").textContent = workspace?.has_active_license ? "Pilot Active" : "Ready";
+        $("pchi-st-desired").textContent = "live_paid";
+        $("pchi-st-observed").textContent = workspace?.has_active_license ? "pilot_active" : "email_verified";
+        $("pchi-st-runtime").textContent = workspace?.has_active_license ? "pilot_active" : "email_verified";
+        $("pchi-progress-bar").style.width = workspace?.has_active_license ? "50%" : "25%";
+        listEl.innerHTML = `<div style="font-size:12.5px; color:var(--ink-secondary);">ProgressEntity engine connecting — use the Policy Studio or Private Downloads tab to continue setup.</div>`;
+        return;
+      }
+
+      const pct = Number(pchi.progress_pct || 0);
+      const triple = pchi.state_triple || {};
+      $("pchi-pct-badge").textContent = `${pct}% · ${pchi.event_count || 0} events`;
+      $("pchi-progress-bar").style.width = `${pct}%`;
+      $("pchi-eyebrow").textContent = `LIVE PROGRESSENTITY + PCHI · ${String(pchi.model || "client-onboarding-v1").toUpperCase()} · ${pchi.entity_id}`;
+      $("pchi-st-desired").textContent = triple.desired || "live_paid";
+      $("pchi-st-observed").textContent = triple.observed
+        ? `${triple.observed} (${Math.round((triple.observed_confidence || 0) * 100)}%)`
+        : "no obs yet";
+      $("pchi-st-runtime").textContent = triple.runtime || "lead_captured";
+
+      const disEl = $("pchi-disagreement-banner");
+      if (disEl) {
+        if (triple.disagreement) {
+          disEl.style.display = "block";
+          disEl.innerHTML = `<strong>⚠ PCHI Live Drift (${esc(triple.disagreement.kind)}):</strong> ${esc(triple.disagreement.message)}`;
+        } else {
+          disEl.style.display = "none";
+        }
+      }
+
+      const milestones = pchi.milestones || [];
+      listEl.innerHTML = milestones.map((m) => `
+        <div class="dash-step-item ${m.done ? "done" : ""}" style="${m.current ? "border-color:rgba(103,169,140,0.52); background:rgba(103,169,140,0.06);" : ""}">
+          <span class="dash-step-check">${m.done ? "✓" : m.step}</span>
+          <div style="flex:1; min-width:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong style="font-size:13.5px;">${esc(m.title)}</strong>
+              ${m.done
+                ? `<span class="tag tag-sage" style="font-size:10px; padding:1px 7px;">COMMITTED ✓</span>`
+                : m.current
+                ? `<button type="button" class="btn btn-sm btn-primary" style="padding:4px 10px; font-size:11.5px;" data-pchi-jump="${esc(m.ctaTab)}">${esc(m.ctaLabel)}</button>`
+                : `<span style="font-family:var(--mono); font-size:10.5px; color:var(--ink-muted);">PENDING</span>`
+              }
+            </div>
+            <div style="font-size:12px; color:var(--ink-secondary); margin-top:2px;">${esc(m.description)}</div>
+          </div>
+        </div>
+      `).join("");
+
+      listEl.querySelectorAll("[data-pchi-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const t = btn.getAttribute("data-pchi-jump");
+          if (t === "licenses" && !workspace?.has_paid_license) {
+            window.location.href = "/index.html#pricing";
+            return;
+          }
+          if (t) switchDashTab(t);
+        });
+      });
+
+      const nextStep = milestones.find((m) => !m.done);
+      const nextText = $("pchi-next-text");
+      const nextBtn = $("pchi-next-btn");
+      if (pchi.reached) {
+        if (nextText) nextText.textContent = "Production Active — Ongoing PCHI Account Servicing journey is running.";
+        if (nextBtn) {
+          nextBtn.textContent = "Open Proof Vault →";
+          nextBtn.setAttribute("data-jump-tab", "vault");
+        }
+      } else if (nextStep) {
+        if (nextText) nextText.textContent = `${nextStep.title} (${pchi.next_action?.trigger || nextStep.state})`;
+        if (nextBtn) {
+          nextBtn.textContent = nextStep.ctaLabel;
+          nextBtn.setAttribute("data-jump-tab", nextStep.ctaTab);
+        }
+      }
+    }
+
+    async function emitProgressEvent(action, facts = {}) {
+      const tok = getSessionToken();
+      if (!tok) return;
+      try {
+        const res = await fetch("/api/commerce/progress-event", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + tok,
+          },
+          body: JSON.stringify({ action, facts }),
+        });
+        const data = await res.json();
+        if (data?.ok && data?.pchi) {
+          if (currentData) currentData.pchi = data.pchi;
+          renderPchiProgress(data.pchi, currentData);
+        }
+      } catch {
+        // non-blocking
+      }
+    }
+    window.emitProgressEvent = emitProgressEvent;
   </script>
 
   <!-- Browser-Native Milestone 2 Engine: Real 819B v1.1 WASM + EU VAT Normalizer + COGS Doctor + Policy Studio -->
@@ -960,119 +1065,14 @@ node toolkit/gate-cli.mjs dev`;
       if ($("studio-replay-list")) $("studio-replay-list").innerHTML = rowsHtml;
     }
 
-    function renderPchiProgress(pchi, workspace) {
-      const listEl = $("ws-checklist");
-      if (!listEl) return;
-      if (!pchi || !pchi.pe_live) {
-        $("pchi-pct-badge").textContent = workspace?.has_active_license ? "Pilot Active" : "Ready";
-        $("pchi-st-desired").textContent = "live_paid";
-        $("pchi-st-observed").textContent = workspace?.has_active_license ? "pilot_active" : "email_verified";
-        $("pchi-st-runtime").textContent = workspace?.has_active_license ? "pilot_active" : "email_verified";
-        $("pchi-progress-bar").style.width = workspace?.has_active_license ? "50%" : "25%";
-        listEl.innerHTML = `<div style="font-size:12.5px; color:var(--ink-secondary);">ProgressEntity engine connecting — use the Policy Studio or Private Downloads tab to continue setup.</div>`;
-        return;
-      }
-
-      const pct = Number(pchi.progress_pct || 0);
-      const triple = pchi.state_triple || {};
-      $("pchi-pct-badge").textContent = `${pct}% · ${pchi.event_count || 0} events`;
-      $("pchi-progress-bar").style.width = `${pct}%`;
-      $("pchi-eyebrow").textContent = `LIVE PROGRESSENTITY + PCHI · ${String(pchi.model || "client-onboarding-v1").toUpperCase()} · ${pchi.entity_id}`;
-      $("pchi-st-desired").textContent = triple.desired || "live_paid";
-      $("pchi-st-observed").textContent = triple.observed
-        ? `${triple.observed} (${Math.round((triple.observed_confidence || 0) * 100)}%)`
-        : "no obs yet";
-      $("pchi-st-runtime").textContent = triple.runtime || "lead_captured";
-
-      const disEl = $("pchi-disagreement-banner");
-      if (disEl) {
-        if (triple.disagreement) {
-          disEl.style.display = "block";
-          disEl.innerHTML = `<strong>⚠ PCHI Live Drift (${esc(triple.disagreement.kind)}):</strong> ${esc(triple.disagreement.message)}`;
-        } else {
-          disEl.style.display = "none";
-        }
-      }
-
-      const milestones = pchi.milestones || [];
-      listEl.innerHTML = milestones.map((m) => `
-        <div class="dash-step-item ${m.done ? "done" : ""}" style="${m.current ? "border-color:rgba(103,169,140,0.52); background:rgba(103,169,140,0.06);" : ""}">
-          <span class="dash-step-check">${m.done ? "✓" : m.step}</span>
-          <div style="flex:1; min-width:0;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <strong style="font-size:13.5px;">${esc(m.title)}</strong>
-              ${m.done
-                ? `<span class="tag tag-sage" style="font-size:10px; padding:1px 7px;">COMMITTED ✓</span>`
-                : m.current
-                ? `<button type="button" class="btn btn-sm btn-primary" style="padding:4px 10px; font-size:11.5px;" data-pchi-jump="${esc(m.ctaTab)}">${esc(m.ctaLabel)}</button>`
-                : `<span style="font-family:var(--mono); font-size:10.5px; color:var(--ink-muted);">PENDING</span>`
-              }
-            </div>
-            <div style="font-size:12px; color:var(--ink-secondary); margin-top:2px;">${esc(m.description)}</div>
-          </div>
-        </div>
-      `).join("");
-
-      listEl.querySelectorAll("[data-pchi-jump]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const t = btn.getAttribute("data-pchi-jump");
-          if (t === "licenses" && !workspace?.has_paid_license) {
-            window.location.href = "/index.html#pricing";
-            return;
-          }
-          if (t) switchDashTab(t);
-        });
-      });
-
-      // Next recommended action from Rust Navigator
-      const nextStep = milestones.find((m) => !m.done);
-      const nextText = $("pchi-next-text");
-      const nextBtn = $("pchi-next-btn");
-      if (pchi.reached) {
-        if (nextText) nextText.textContent = "Production Active — Ongoing PCHI Account Servicing journey is running.";
-        if (nextBtn) {
-          nextBtn.textContent = "Open Proof Vault →";
-          nextBtn.setAttribute("data-jump-tab", "vault");
-        }
-      } else if (nextStep) {
-        if (nextText) nextText.textContent = `${nextStep.title} (${pchi.next_action?.trigger || nextStep.state})`;
-        if (nextBtn) {
-          nextBtn.textContent = nextStep.ctaLabel;
-          nextBtn.setAttribute("data-jump-tab", nextStep.ctaTab);
-        }
-      }
-    }
-
-    async function emitProgressEvent(action, facts = {}) {
-      const tok = getSessionToken();
-      if (!tok) return;
-      try {
-        const res = await fetch("/api/commerce/progress-event", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: "Bearer " + tok,
-          },
-          body: JSON.stringify({ action, facts }),
-        });
-        const data = await res.json();
-        if (data?.ok && data?.pchi) {
-          if (currentData) currentData.pchi = data.pchi;
-          renderPchiProgress(data.pchi, currentData);
-        }
-      } catch {
-        // non-blocking
-      }
-    }
-
     if ($("doctor-csv-input")) $("doctor-csv-input").value = SAMPLE_CATALOG_CSV.trim();
     $("btn-run-cogs-doctor")?.addEventListener("click", () => {
       runDoctorUi();
-      emitProgressEvent("cogs_doctor", { source: "my_gate_studio_click" });
+      window.emitProgressEvent?.("cogs_doctor", { source: "my_gate_studio_click" });
     });
     $("btn-run-studio-replay")?.addEventListener("click", async () => {
       await runReplayUi();
-      emitProgressEvent("shadow_replay", { source: "my_gate_studio_click" });
+      window.emitProgressEvent?.("shadow_replay", { source: "my_gate_studio_click" });
     });
     $("btn-dl-policy-json")?.addEventListener("click", () => {
       const pol = readStudioPolicy();
@@ -1082,7 +1082,7 @@ node toolkit/gate-cli.mjs dev`;
       a.download = "gate.policy.json";
       a.click();
       URL.revokeObjectURL(a.href);
-      emitProgressEvent("policy_saved", { mode: pol.mode, margin_floor_pct: String(pol.margin_floor_pct) });
+      window.emitProgressEvent?.("policy_saved", { mode: pol.mode, margin_floor_pct: String(pol.margin_floor_pct) });
     });
 
     // Auto-run studio preview when user opens the Studio tab or changes policy inputs
