@@ -845,6 +845,7 @@ $("btn-bench")?.addEventListener("click", () => {
       if (wasm.gateOrder(sub, tax, disc, tot, cost, 25n, 20n) === 1) passed++;
     }
     const ms = performance.now() - t0;
+    const blocked = N - passed;
     const mops = (N / (ms / 1000) / 1e6).toFixed(2);
     const nsPerOrder = ((ms * 1e6) / N).toFixed(0);
 
@@ -855,8 +856,12 @@ $("btn-bench")?.addEventListener("click", () => {
       setTimeout(() => card.classList.remove("is-rippling"), 1500);
     }
     if (bar) bar.style.width = "100%";
-    if ($("bench-orders")) $("bench-orders").textContent = `${passed.toLocaleString()} / 1,000,000`;
-    if ($("bench-time")) $("bench-time").textContent = `${ms.toFixed(1)} ms (${nsPerOrder} ns/order)`;
+    if ($("bench-orders")) $("bench-orders").textContent = `${N.toLocaleString()} Checked`;
+    if ($("bench-breakdown")) {
+      $("bench-breakdown").innerHTML = `<span style="color:#9ad3b7;">✓ ${passed.toLocaleString()} approved</span> · <span style="color:#e2a5aa;">✕ ${blocked.toLocaleString()} margin-breaches blocked</span>`;
+    }
+    if ($("bench-time")) $("bench-time").textContent = `${ms.toFixed(1)} ms`;
+    if ($("bench-ns")) $("bench-ns").textContent = `${nsPerOrder} ns per order (live WASM)`;
     if ($("bench-mops")) {
       $("bench-mops").textContent = `${mops}M orders/sec`;
       $("bench-mops").style.color = "#9ad3b7";

@@ -442,16 +442,19 @@
         </div>
         <div class="bench-stats">
           <div class="bench-stat">
-            <span class="bench-stat-label">Orders Verified</span>
-            <span id="bench-orders" class="bench-stat-val">0 / 1,000,000</span>
+            <span class="bench-stat-label">Orders Inspected</span>
+            <span id="bench-orders" class="bench-stat-val">1,000,000 Ready</span>
+            <span id="bench-breakdown" style="font-family:var(--mono); font-size:11px; color:var(--ink-muted);">Includes 6.25% injected bad orders to catch</span>
           </div>
           <div class="bench-stat">
             <span class="bench-stat-label">Total Elapsed</span>
             <span id="bench-time" class="bench-stat-val">— ms</span>
+            <span id="bench-ns" style="font-family:var(--mono); font-size:11px; color:var(--ink-muted);">Per-order WASM latency</span>
           </div>
           <div class="bench-stat">
             <span class="bench-stat-label">Throughput</span>
             <span id="bench-mops" class="bench-stat-val">Ready</span>
+            <span style="font-family:var(--mono); font-size:11px; color:var(--ink-muted);">0 server calls · 100% local</span>
           </div>
         </div>
         <div class="bench-bar-track">
