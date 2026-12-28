@@ -72,6 +72,7 @@ services:
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       RESEND_FROM: ${RESEND_FROM:-GATE by ONLY <noreply@mail.only.institute>}
       ONLYOS_ISSUER_KEY_PATH: /run/secrets/issuer-private.pem
+      ONLYOS_GATE_BASE_URL: http://only-core:8771
       PE_SERVER_URL: http://pe-server:8080
       PE_API_TOKEN: ${PE_API_TOKEN:-gate_pe_internal_token}
     volumes:
@@ -82,6 +83,18 @@ services:
         condition: service_healthy
       pe-server:
         condition: service_started
+      only-core:
+        condition: service_started
+
+  only-core:
+    build:
+      context: ${ONLY_CORE_SRC_DIR:-/opt/only/only-core-src}
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      ONLY_DB_PATH: /data/store.db
+    volumes:
+      - only_core_data:/data
 
   pe-server:
     build:
@@ -107,3 +120,4 @@ volumes:
   caddy_config:
   pg_data:
   medusa_static:
+  only_core_data:

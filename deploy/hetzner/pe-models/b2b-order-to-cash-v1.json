@@ -1,0 +1,142 @@
+{
+  "name": "b2b-order-to-cash-v1",
+  "version": 1,
+  "initial": "rfq_received",
+  "states": [
+    "rfq_received",
+    "gate_verified",
+    "cfo_approved",
+    "medusa_order_created",
+    "erp_synced",
+    "dispatched",
+    "settled",
+    "blocked_drift"
+  ],
+  "transitions": [
+    {
+      "from": "rfq_received",
+      "to": "gate_verified",
+      "trigger": "pass_wasm_gate",
+      "cost": 1,
+      "requires": [
+        { "fact_equals": ["wasm_gate", "pass"] }
+      ]
+    },
+    {
+      "from": "gate_verified",
+      "to": "cfo_approved",
+      "trigger": "approve_cfo",
+      "cost": 1,
+      "requires": [
+        { "approval": "cfo" }
+      ]
+    },
+    {
+      "from": "gate_verified",
+      "to": "medusa_order_created",
+      "trigger": "create_medusa_order",
+      "cost": 1,
+      "requires": [
+        { "fact_cmp": { "key": "order_total_usd", "op": "<=", "value": 50000 } }
+      ]
+    },
+    {
+      "from": "cfo_approved",
+      "to": "medusa_order_created",
+      "trigger": "create_medusa_order",
+      "cost": 1,
+      "requires": []
+    },
+    {
+      "from": "medusa_order_created",
+      "to": "erp_synced",
+      "trigger": "sync_erp",
+      "cost": 2,
+      "requires": [
+        { "fact_equals": ["erp_drift", "none"] }
+      ]
+    },
+    {
+      "from": "medusa_order_created",
+      "to": "blocked_drift",
+      "trigger": "freeze_on_drift",
+      "cost": 1,
+      "requires": []
+    },
+    {
+      "from": "blocked_drift",
+      "to": "erp_synced",
+      "trigger": "reconcile_erp_drift",
+      "cost": 2,
+      "requires": [
+        { "approval": "cfo" },
+        { "fact_equals": ["erp_drift", "none"] }
+      ]
+    },
+    {
+      "from": "erp_synced",
+      "to": "dispatched",
+      "trigger": "dispatch_shipment",
+      "cost": 2,
+      "requires": []
+    },
+    {
+      "from": "dispatched",
+      "to": "settled",
+      "trigger": "settle_invoice",
+      "cost": 1,
+      "requires": []
+    }
+  ],
+  "evidence_rules": [
+    {
+      "id": "ev_b2b_rfq",
+      "claim": "Unstructured B2B email/CSV RFQ parsed",
+      "state": "rfq_received",
+      "supports": [
+        { "obs": "rfq_email_received", "weight": 0.70 }
+      ]
+    },
+    {
+      "id": "ev_b2b_gate",
+      "claim": "819-byte WASM kernel verified pre-tax margin and equilibrium",
+      "state": "gate_verified",
+      "supports": [
+        { "obs": "wasm_gate_passed", "weight": 0.90 }
+      ]
+    },
+    {
+      "id": "ev_b2b_cfo",
+      "claim": "CFO or buyer PO confirmation observed",
+      "state": "cfo_approved",
+      "supports": [
+        { "obs": "cfo_email_approved", "weight": 0.80 },
+        { "obs": "buyer_po_pdf_received", "weight": 0.75 }
+      ]
+    },
+    {
+      "id": "ev_b2b_erp",
+      "claim": "ERP webhook (SAP/NetSuite/Odoo) confirmed order sync",
+      "state": "erp_synced",
+      "supports": [
+        { "obs": "erp_webhook_synced", "weight": 0.92 }
+      ]
+    },
+    {
+      "id": "ev_b2b_dispatched",
+      "claim": "Warehouse or carrier scan confirmed goods dispatched",
+      "state": "dispatched",
+      "supports": [
+        { "obs": "carrier_pickup_scan", "weight": 0.95 }
+      ]
+    },
+    {
+      "id": "ev_b2b_settled",
+      "claim": "Wire/Stripe settlement received against invoice",
+      "state": "settled",
+      "supports": [
+        { "obs": "payment_settled", "weight": 0.98 }
+      ]
+    }
+  ]
+}

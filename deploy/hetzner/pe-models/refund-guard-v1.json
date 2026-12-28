@@ -1,0 +1,92 @@
+{
+  "name": "refund-guard-v1",
+  "version": 1,
+  "initial": "refund_requested",
+  "states": [
+    "refund_requested",
+    "return_verified",
+    "finance_approved",
+    "refund_issued",
+    "refund_denied"
+  ],
+  "transitions": [
+    {
+      "from": "refund_requested",
+      "to": "return_verified",
+      "trigger": "confirm_return_evidence",
+      "cost": 1,
+      "requires": [
+        { "belief": { "state": "return_verified", "min": 0.75 } }
+      ]
+    },
+    {
+      "from": "return_verified",
+      "to": "refund_issued",
+      "trigger": "issue_refund",
+      "cost": 1,
+      "requires": [
+        { "fact_equals": ["wasm_gate", "pass"] },
+        { "fact_cmp": { "key": "refund_usd", "op": "<=", "value": 500 } }
+      ]
+    },
+    {
+      "from": "return_verified",
+      "to": "finance_approved",
+      "trigger": "approve_high_value_refund",
+      "cost": 1,
+      "requires": [
+        { "approval": "finance" }
+      ]
+    },
+    {
+      "from": "finance_approved",
+      "to": "refund_issued",
+      "trigger": "issue_refund",
+      "cost": 1,
+      "requires": [
+        { "fact_equals": ["wasm_gate", "pass"] }
+      ]
+    },
+    {
+      "from": "refund_requested",
+      "to": "refund_denied",
+      "trigger": "deny_refund",
+      "cost": 1,
+      "requires": []
+    },
+    {
+      "from": "return_verified",
+      "to": "refund_denied",
+      "trigger": "deny_refund",
+      "cost": 1,
+      "requires": []
+    }
+  ],
+  "evidence_rules": [
+    {
+      "id": "ev_refund_ticket",
+      "claim": "Customer or AI support agent opened refund request",
+      "state": "refund_requested",
+      "supports": [
+        { "obs": "support_refund_ticket", "weight": 0.70 }
+      ]
+    },
+    {
+      "id": "ev_return_physical",
+      "claim": "Carrier return scan or warehouse RMA intake verified physical return",
+      "state": "return_verified",
+      "supports": [
+        { "obs": "carrier_return_delivered", "weight": 0.85 },
+        { "obs": "warehouse_rma_received", "weight": 0.90 }
+      ]
+    },
+    {
+      "id": "ev_refund_settled",
+      "claim": "Stripe/PSP refund receipt settled",
+      "state": "refund_issued",
+      "supports": [
+        { "obs": "stripe_refund_succeeded", "weight": 0.98 }
+      ]
+    }
+  ]
+}
