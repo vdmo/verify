@@ -120,23 +120,32 @@
 
   <section class="band band-smoke">
     <div class="container">
-      <div class="card" style="margin-bottom:20px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
-          <strong style="font-size:15px;">Live Shadow DOM Preview (Running Real 797-Byte WASM Right Now)</strong>
-          <span class="tag tag-sage">&lt;onlyos-gate-widget mode="badge"&gt;</span>
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:15px;">1. Compact Verification Badge (Pinned SHA-256)</strong>
+            <span class="tag tag-sage">&lt;onlyos-gate-widget mode="badge"&gt;</span>
+          </div>
+          <onlyos-gate-widget mode="badge" base-url=".."></onlyos-gate-widget>
         </div>
-        <onlyos-gate-widget mode="badge" base-url=".."></onlyos-gate-widget>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:15px;">2. Interactive Sandbox (Presets + Custom Values)</strong>
+            <span class="tag">&lt;onlyos-gate-widget mode="attack"&gt;</span>
+          </div>
+          <onlyos-gate-widget mode="attack" base-url=".."></onlyos-gate-widget>
+        </div>
       </div>
 
       <div class="grid-2">
         <div class="card">
-          <span class="step-num">WHAT'S INCLUDED</span>
-          <h3>Zero CSS Clash · Zero Backend Needed</h3>
+          <span class="step-num">SECURITY-AUDITED ARCHITECTURE</span>
+          <h3>Pinned SHA-256 · Fail-Closed · Zero XSS</h3>
           <ul class="spec-list" style="margin-top:12px;">
-            <li><strong>Two built-in modes:</strong> compact <code>mode="badge"</code> (live SHA-256 verified trust strip) and interactive <code>mode="attack"</code> (let visitors test coupon exploits live!).</li>
-            <li><strong>Shadow DOM isolation:</strong> Never conflicts with Tailwind, Bootstrap, Shopify Liquid, or Webflow styles.</li>
-            <li><strong>Up to 10 branded domains</strong> included in the <code>$49/mo</code> Founding plan.</li>
-            <li><strong>Included free</strong> inside Agency Partner (<code>$345/mo</code> Founding) and Enterprise VPC.</li>
+            <li><strong>Hard-pinned kernel hash:</strong> Verifies exact byte size (<code>797 B</code>), pinned SHA-256 digest, <code>0</code> WASM imports, and all 4 exports <em>before</em> instantiation—aborts fail-closed on any mismatch.</li>
+            <li><strong>Two built-in modes:</strong> compact <code>mode="badge"</code> (client-side kernel hash verification) and interactive <code>mode="attack"</code> (presets + custom subtotal/tax/discount/cost inputs, including strict pre-tax margin check).</li>
+            <li><strong>Zero <code>innerHTML</code> injection surface:</strong> All DOM text is built via <code>textContent</code> inside an isolated Shadow DOM.</li>
+            <li><strong>Honest trust boundary:</strong> Client-side proof &amp; interactive demo only—actual checkout enforcement always runs server-side inside your Medusa, Vendure, or SDK backend.</li>
           </ul>
         </div>
         <div class="card">
