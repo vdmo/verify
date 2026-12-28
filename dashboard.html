@@ -142,12 +142,13 @@
           </div>
         </div>
 
-        <!-- Clean 4-Tab Workspace Navigation -->
+        <!-- Clean 5-Tab Workspace Navigation -->
         <div class="dash-tabs" role="tablist">
           <button type="button" class="dash-tab active" data-dtab="start">1 · Quick Start</button>
-          <button type="button" class="dash-tab" data-dtab="downloads">2 · Private Downloads (.tgz)</button>
-          <button type="button" class="dash-tab" data-dtab="licenses">3 · Licenses &amp; Orders</button>
-          <button type="button" class="dash-tab" data-dtab="vault">4 · Proof &amp; PDF Vault</button>
+          <button type="button" class="dash-tab" data-dtab="studio">2 · Policy Studio &amp; Shadow Replay</button>
+          <button type="button" class="dash-tab" data-dtab="downloads">3 · Private Downloads (.tgz)</button>
+          <button type="button" class="dash-tab" data-dtab="licenses">4 · Licenses &amp; Orders</button>
+          <button type="button" class="dash-tab" data-dtab="vault">5 · Proof &amp; PDF Vault</button>
         </div>
 
         <!-- TAB 1: Guided 3-Step Quick Start -->
@@ -183,20 +184,119 @@
                 </div>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
-                <button type="button" class="btn btn-sm btn-primary" data-jump-tab="downloads">Go to Private Downloads →</button>
-                <button type="button" class="btn btn-sm btn-elevated" data-jump-tab="licenses">View License Key</button>
+                <button type="button" class="btn btn-sm btn-primary" data-jump-tab="studio">Configure Policy &amp; Run Shadow Replay →</button>
+                <button type="button" class="btn btn-sm btn-elevated" data-jump-tab="downloads">Private Downloads (.tgz)</button>
                 <a class="btn btn-sm btn-elevated" href="/docs.html?tab=readiness">CTO &amp; Dev Readiness Guide →</a>
               </div>
             </div>
 
             <div class="card">
-              <span class="step-num">PRE-WIRED FOR YOUR ACCOUNT</span>
-              <h3 style="margin:6px 0 8px; font-size:17px;">One-Paste Terminal Install (MedusaJS v2)</h3>
+              <span class="step-num">PRE-WIRED FOR YOUR ACCOUNT · ZERO DEPENDENCIES</span>
+              <h3 style="margin:6px 0 8px; font-size:17px;">60-Second Local Setup &amp; Live Monitor</h3>
               <p style="font-size:12.5px; color:var(--ink-secondary); margin:0 0 12px;">
-                Uses your active Ed25519 key to pull your private release directly from <code>gate.only.institute</code>:
+                Uses your active Ed25519 key to pull your private release + built-in <code>gate-cli.mjs</code> (COGS Doctor, EU VAT normalizer, Shadow Replay &amp; local monitor at <code>localhost:4310</code>):
               </p>
               <pre id="ws-cli-snippet" class="code" style="font-size:11.5px; background:#090b0f; border:1px solid var(--border-strong); border-radius:9px; padding:13px; overflow-x:auto;"></pre>
-              <button id="ws-copy-cli" type="button" class="btn btn-sm btn-sage" style="margin-top:12px;">Copy Install Commands</button>
+              <button id="ws-copy-cli" type="button" class="btn btn-sm btn-sage" style="margin-top:12px;">Copy Local Setup Commands</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Interactive Policy Studio, COGS Hygiene Doctor & Live Shadow Replay -->
+        <div id="dpanel-studio" class="dash-panel">
+          <div class="dash-grid">
+            <!-- LEFT: Visual gate.policy.json Builder -->
+            <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+              <div>
+                <span class="step-num">BUILT-IN TOOLING · NO CUSTOM BOILERPLATE</span>
+                <h2 style="font-size:19px; margin:4px 0 4px;">Configure Your <code>gate.policy.json</code></h2>
+                <p style="font-size:12.5px; color:var(--ink-secondary); margin:0;">
+                  Tune your CFO margin floor, EU multi-rate VAT normalization, missing-COGS fallback, Dual CFO approval threshold, and hazmat SKU blocks—then test live on the right and download your ready-to-run file.
+                </p>
+              </div>
+
+              <div class="grid-2" style="gap:10px;">
+                <div class="field">
+                  <label for="pol-mode">Rollout Mode</label>
+                  <select id="pol-mode">
+                    <option value="shadow">Shadow (Observe &amp; Log Safely)</option>
+                    <option value="enforce" selected>Enforce (Fail-Closed Blocking)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pol-tax-mode">Tax &amp; VAT Mode</label>
+                  <select id="pol-tax-mode">
+                    <option value="exclusive" selected>Tax-Exclusive (US / B2B Net)</option>
+                    <option value="inclusive">EU / UK Multi-Rate VAT-Inclusive</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pol-margin">Pre-Tax Margin Floor (%)</label>
+                  <input id="pol-margin" type="number" min="0" max="95" value="25" />
+                </div>
+                <div class="field">
+                  <label for="pol-disc">Max Autonomous Discount (%)</label>
+                  <input id="pol-disc" type="number" min="0" max="100" value="20" />
+                </div>
+                <div class="field">
+                  <label for="pol-cogs-action">Missing ($0) COGS Action</label>
+                  <select id="pol-cogs-action">
+                    <option value="fallback_ratio" selected>Apply Safe Fallback Ratio</option>
+                    <option value="escalate_cfo">Escalate to CFO Review</option>
+                    <option value="halt">Fail-Closed Halt</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pol-cogs-ratio">Fallback COGS Ratio (%)</label>
+                  <input id="pol-cogs-ratio" type="number" min="10" max="95" value="62" />
+                </div>
+                <div class="field">
+                  <label for="pol-cfo-cap">Dual CFO Approval Above ($)</label>
+                  <input id="pol-cfo-cap" type="number" min="0" step="1000" value="50000" />
+                </div>
+                <div class="field">
+                  <label for="pol-credit">Net-60 Credit Ceiling ($)</label>
+                  <input id="pol-credit" type="number" min="0" step="5000" value="100000" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="pol-blocked-skus">Blocked / Hazmat SKUs (comma-separated)</label>
+                <input id="pol-blocked-skus" type="text" value="HAZMAT-LITHIUM-BULK, RESTRICTED-EXPORT-01" />
+              </div>
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" id="btn-run-studio-replay" class="btn btn-sm btn-primary">▶ Run Live 819B WASM Shadow Replay</button>
+                <button type="button" id="btn-dl-policy-json" class="btn btn-sm btn-sage">↓ Download gate.policy.json</button>
+              </div>
+            </div>
+
+            <!-- RIGHT: Live Browser COGS Doctor + Shadow Replay Output -->
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <div>
+                    <span class="step-num">GATE DOCTOR · CATALOG COGS HYGIENE</span>
+                    <h3 style="margin:4px 0 0; font-size:16px;">Paste Your SKU CSV (Or Test Sample)</h3>
+                  </div>
+                  <button type="button" id="btn-run-cogs-doctor" class="btn btn-sm btn-elevated">Scan COGS Hygiene</button>
+                </div>
+                <textarea id="doctor-csv-input" rows="5" style="width:100%; background:#090b0f; border:1px solid var(--border-strong); color:#d8e1ec; border-radius:8px; padding:9px 11px; font-family:var(--mono); font-size:11px; box-sizing:border-box;"></textarea>
+                <div id="doctor-result" style="font-family:var(--mono); font-size:11.5px; background:#090b0f; border:1px solid var(--border); border-radius:8px; padding:11px 12px; color:var(--ink-secondary); line-height:1.55;">
+                  Click "Scan COGS Hygiene" to detect $0 cost SKUs, negative margins, and stale costs.
+                </div>
+              </div>
+
+              <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <div>
+                    <span class="step-num">LIVE 819B WASM + EU VAT + POLICY ENGINE</span>
+                    <h3 style="margin:4px 0 0; font-size:16px;">Shadow Replay Results (8 Real-World B2B Cases)</h3>
+                  </div>
+                  <span id="studio-replay-meta" class="tag">Ready</span>
+                </div>
+                <div id="studio-replay-list" style="display:flex; flex-direction:column; gap:7px; max-height:360px; overflow-y:auto;"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -484,22 +584,23 @@
         });
       }
 
-      // 3. Personalized CLI Install
+      // 3. Personalized CLI Install + Local gate-cli Toolkit
       const activeKey = (activeLic && activeLic.license_key) || "onlyos_lic_<activate_your_key_first>";
       const origin = window.location.origin;
       $("ws-cli-snippet").textContent =
 `# 1. Export your offline Ed25519 license key
 export ONLYOS_LICENSE_KEY="${activeKey}"
 
-# 2. Download your private MedusaJS v2 plugin release (.tgz)
+# 2. Download your private MedusaJS v2 + GATE CLI release (.tgz)
 curl -fsSL -H "x-only-license: $ONLYOS_LICENSE_KEY" \\
   ${origin}/api/commerce/download/medusa-plugin \\
   -o only-medusa-v2-plugin-v1.0.tgz
-
-# 3. Drop into your MedusaJS v2 backend & launch
 tar -xzf only-medusa-v2-plugin-v1.0.tgz
-cp -r only-medusa-v2-plugin/src/* ./src/
-npm run dev`;
+
+# 3. Verify 819B WASM, scan COGS hygiene & launch local dev UI (localhost:4310)
+cd only-medusa-v2-plugin
+node toolkit/gate-cli.mjs init
+node toolkit/gate-cli.mjs dev`;
 
       // 4. Orders & Billing
       const orders = d.orders || [];
@@ -687,6 +788,172 @@ npm run dev`;
       await handleCheckoutReturnIfPresent();
       await loadWorkspace();
     })();
+  </script>
+
+  <!-- Browser-Native Milestone 2 Engine: Real 819B v1.1 WASM + EU VAT Normalizer + COGS Doctor + Policy Studio -->
+  <script type="module">
+    import { normalizeBasketForGate } from "/assets/toolkit/vat-normalizer.mjs";
+    import { parseCsvRecords, resolveOrderCostCents, scanCatalogCogs } from "/assets/toolkit/cogs-hygiene.mjs";
+    import { SAMPLE_CATALOG_CSV, SAMPLE_REPLAY_ORDERS } from "/assets/toolkit/sample-fixtures.mjs";
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+    let browserWasm = null;
+    async function getBrowserWasm() {
+      if (browserWasm) return browserWasm;
+      const resp = await fetch("/assets/onlyos_margin_gate.wasm");
+      const buf = await resp.arrayBuffer();
+      const { instance } = await WebAssembly.instantiate(buf, {});
+      browserWasm = instance.exports;
+      return browserWasm;
+    }
+
+    function readStudioPolicy() {
+      const blocked = ($("pol-blocked-skus")?.value || "")
+        .split(",")
+        .map((s) => s.trim().toUpperCase())
+        .filter(Boolean);
+      return {
+        version: "1.1",
+        mode: $("pol-mode")?.value || "enforce",
+        margin_floor_pct: Number($("pol-margin")?.value || 25),
+        max_discount_pct: Number($("pol-disc")?.value || 20),
+        tax: {
+          default_tax_mode: $("pol-tax-mode")?.value || "exclusive",
+          isolate_freight_from_margin: true,
+          max_rounding_tolerance_cents: 1,
+        },
+        cogs: {
+          missing_cost_action: $("pol-cogs-action")?.value || "fallback_ratio",
+          default_cogs_ratio: Math.min(0.95, Math.max(0.1, Number($("pol-cogs-ratio")?.value || 62) / 100)),
+          category_ratios: {},
+        },
+        domain_rules: {
+          max_auto_approve_usd: Number($("pol-cfo-cap")?.value || 50000),
+          default_net60_credit_ceiling_usd: Number($("pol-credit")?.value || 100000),
+          blocked_skus: blocked,
+        },
+      };
+    }
+
+    function runDoctorUi() {
+      const csv = $("doctor-csv-input")?.value || "";
+      const margin = Number($("pol-margin")?.value || 25);
+      const report = scanCatalogCogs(parseCsvRecords(csv), { min_margin_pct: margin });
+      const el = $("doctor-result");
+      if (!el) return;
+      el.innerHTML = `
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+          <strong style="color:${report.ready_for_enforce ? "#9ad3b7" : "#e5c390"};">
+            ${report.ready_for_enforce ? "✓ ENFORCE-READY" : "⚠ REVIEW BEFORE ENFORCE"} · ${report.coverage_pct}% COGS Coverage (${report.valid_cost_skus}/${report.total_skus} SKUs)
+          </strong>
+          <span>Missing ($0): ${report.missing_cost_count} · Negative Margin: ${report.negative_margin_count} · Stale: ${report.stale_cost_count}</span>
+        </div>
+        <div style="color:var(--ink-secondary);">${esc(report.recommendation)}</div>
+      `;
+    }
+
+    async function runReplayUi() {
+      const w = await getBrowserWasm();
+      const policy = readStudioPolicy();
+      const blockedSet = new Set(policy.domain_rules.blocked_skus);
+      const t0 = performance.now();
+      let permits = 0, escalates = 0, halts = 0;
+
+      const rowsHtml = SAMPLE_REPLAY_ORDERS.map((raw) => {
+        const order = { tax_mode: policy.tax.default_tax_mode, ...raw };
+        const norm = normalizeBasketForGate(order);
+        const cogs = resolveOrderCostCents(order, norm, policy);
+        const absDelta = Math.abs(norm.rounding_delta_cents);
+        const totForWasm = norm.tax_mode === "inclusive" && absDelta <= 1 ? norm.expected_product_total_cents : norm.product_submitted_total_cents;
+
+        const s = BigInt(Math.max(0, norm.subtotal_cents));
+        const t = BigInt(Math.max(0, norm.tax_cents));
+        const d = BigInt(Math.max(0, norm.discount_cents));
+        const tot = BigInt(Math.max(0, totForWasm));
+        const c = BigInt(Math.max(0, cogs.cost_cents));
+        const mf = BigInt(Math.max(0, Math.round(policy.margin_floor_pct)));
+        const md = BigInt(Math.max(0, Math.round(policy.max_discount_pct)));
+
+        const wasmPass = w.gateOrder(s, t, d, tot, c, mf, md) === 1;
+        const reasons = [];
+        if (w.verifyEquilibrium(s, t, d, tot) !== 1) reasons.push("EQUILIBRIUM");
+        if (w.verifyMarginFloor(c, s >= d ? s - d : 0n, mf) !== 1) reasons.push("PRE_TAX_MARGIN");
+        if (w.verifyDiscountCap(s, d, md) !== 1) reasons.push("DISCOUNT_CAP");
+
+        const escalations = [];
+        for (const l of order.lines || []) {
+          const sku = String(l.sku || "").toUpperCase();
+          if (blockedSet.has(sku)) reasons.push("BLOCKED_SKU:" + sku);
+        }
+        if (cogs.action_override === "HALT") reasons.push("MISSING_COGS_HALT");
+        else if (cogs.action_override === "ESCALATE_CFO") escalations.push("MISSING_COGS_CFO");
+
+        const grandUsd = norm.grand_total_cents / 100;
+        if (policy.domain_rules.max_auto_approve_usd > 0 && grandUsd > policy.domain_rules.max_auto_approve_usd) {
+          escalations.push("DUAL_CFO_APPROVAL");
+        }
+        const credLimit = Number(order.customer_credit_limit_usd ?? policy.domain_rules.default_net60_credit_ceiling_usd);
+        const openBal = Number(order.customer_open_balance_usd ?? 0);
+        if (String(order.payment_terms || "").toUpperCase().startsWith("NET") && credLimit > 0 && openBal + grandUsd > credLimit) {
+          escalations.push("NET_CREDIT_CEILING");
+        }
+
+        let hard = "PERMIT";
+        if (!wasmPass || reasons.length) hard = "HALT";
+        else if (escalations.length) hard = "ESCALATE_CFO";
+
+        if (hard === "PERMIT") permits++;
+        else if (hard === "ESCALATE_CFO") escalates++;
+        else halts++;
+
+        const shown = policy.mode === "shadow" && hard !== "PERMIT" ? `SHADOW_${hard}` : hard;
+        const marginPct = norm.net_revenue_cents > 0 ? (((norm.net_revenue_cents - cogs.cost_cents) / norm.net_revenue_cents) * 100).toFixed(1) : "0.0";
+        const pillCls = hard === "PERMIT" ? "tag-sage" : hard === "ESCALATE_CFO" ? "tag-sand" : "tag-clay";
+        const notes = [...reasons, ...escalations].join(" · ");
+
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--border); border-radius:9px; background:#0b0c10; flex-wrap:wrap;">
+            <div style="min-width:0;">
+              <div style="font-size:12.5px; font-weight:600;"><code>${esc(raw.id)}</code> · ${esc(raw.label)}</div>
+              <div style="font-family:var(--mono); font-size:11px; color:var(--ink-muted); margin-top:2px;">
+                Pre-tax margin: ${marginPct}%${cogs.used_fallback ? " (COGS fallback)" : ""}${notes ? " · " + esc(notes) : ""}
+              </div>
+            </div>
+            <span class="tag ${pillCls}" style="font-size:10.5px;">${esc(shown)}</span>
+          </div>
+        `;
+      }).join("");
+
+      const dt = (performance.now() - t0).toFixed(2);
+      if ($("studio-replay-meta")) {
+        $("studio-replay-meta").textContent = `${permits} PERMIT · ${escalates} CFO · ${halts} HALT (${dt} ms)`;
+      }
+      if ($("studio-replay-list")) $("studio-replay-list").innerHTML = rowsHtml;
+    }
+
+    if ($("doctor-csv-input")) $("doctor-csv-input").value = SAMPLE_CATALOG_CSV.trim();
+    $("btn-run-cogs-doctor")?.addEventListener("click", runDoctorUi);
+    $("btn-run-studio-replay")?.addEventListener("click", runReplayUi);
+    $("btn-dl-policy-json")?.addEventListener("click", () => {
+      const pol = readStudioPolicy();
+      const blob = new Blob([JSON.stringify(pol, null, 2) + "\n"], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "gate.policy.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    // Auto-run studio preview when user opens the Studio tab or changes policy inputs
+    document.querySelector('[data-dtab="studio"]')?.addEventListener("click", () => {
+      runDoctorUi();
+      runReplayUi();
+    });
+    ["pol-mode", "pol-tax-mode", "pol-margin", "pol-disc", "pol-cogs-action", "pol-cogs-ratio", "pol-cfo-cap", "pol-credit", "pol-blocked-skus"].forEach((id) => {
+      $(id)?.addEventListener("change", () => { runDoctorUi(); runReplayUi(); });
+    });
   </script>
 </body>
 </html>
