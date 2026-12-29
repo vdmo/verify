@@ -1,3 +1,5 @@
+import "/pdf-gate.js";
+
 // Shared interactive Stripe Checkout (with FOUNDER50 lifetime discount) + PDF Lead Gate for /products/*.html
 const $ = (id) => document.getElementById(id);
 const PDF_KEY = "only_pdf_unlocked_v1";

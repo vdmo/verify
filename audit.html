@@ -135,7 +135,7 @@
       </nav>
       <div style="display:flex; gap:8px; align-items:center;">
         <a class="btn btn-sm btn-elevated" href="/dashboard.html">My GATE</a>
-        <a class="btn btn-sm btn-primary" href="/#quick-start">Start Free Pilot</a>
+        <a class="btn btn-sm btn-primary nav-cta-pilot" href="/#quick-start">Start Free Pilot</a>
       </div>
     </div>
   </header>
@@ -261,7 +261,11 @@
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <input id="aud-email" type="email" required placeholder="you@company.com" style="flex:1; min-width:190px; padding:9px 12px; border-radius:7px; border:1px solid var(--border-strong); background:#0f0f13; color:var(--ink); font-size:13px;" />
-            <button type="submit" class="btn btn-primary">Unlock Report &amp; Pilot →</button>
+            <button type="submit" id="aud-send-btn" class="btn btn-primary">Send 6-Digit Code →</button>
+          </div>
+          <div id="aud-otp-row" style="display:none; gap:8px; flex-wrap:wrap;">
+            <input id="aud-otp" type="text" inputmode="numeric" maxlength="7" placeholder="Enter 6-digit code" style="flex:1; min-width:160px; padding:9px 12px; border-radius:7px; border:1px solid var(--sage-border); background:#0f0f13; color:var(--ink); font-family:var(--mono); letter-spacing:0.2em; text-align:center;" />
+            <button type="button" id="aud-verify-btn" class="btn btn-sage">Verify &amp; Unlock PDFs ✓</button>
           </div>
           <div id="aud-lead-msg" style="font-family:var(--mono); font-size:12px; display:none;"></div>
         </form>
@@ -491,33 +495,83 @@
     document.getElementById("aud-lead-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const msg = document.getElementById("aud-lead-msg");
+      const sendBtn = document.getElementById("aud-send-btn");
       msg.style.display = "block";
       msg.style.color = "var(--ink-secondary)";
-      msg.textContent = "Verifying work email & unlocking audit pack…";
+      msg.textContent = "Verifying work email & sending 6-digit code…";
+      sendBtn.disabled = true;
       try {
-        const res = await fetch(`${GATE_API}/onlyos-commerce/leads/pdf`, {
+        const res = await fetch("/api/commerce/auth/send-code", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             name: document.getElementById("aud-name").value.trim(),
             company: document.getElementById("aud-company").value.trim(),
             email: document.getElementById("aud-email").value.trim(),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          msg.style.color = "#dfa1a6";
+          msg.textContent = data.error || "Please enter a legitimate work email.";
+          return;
+        }
+        document.getElementById("aud-otp-row").style.display = "flex";
+        document.getElementById("aud-otp").focus();
+        msg.style.color = "#9ad3b7";
+        msg.textContent = "✓ 6-digit verification code sent! Enter it below to unlock all 5 ONLY PDFs.";
+        sendBtn.textContent = "Resend Code";
+      } catch {
+        msg.style.color = "#dfa1a6";
+        msg.textContent = "Could not reach ONLY backend — please try again.";
+      } finally {
+        sendBtn.disabled = false;
+      }
+    });
+
+    document.getElementById("aud-verify-btn").addEventListener("click", async () => {
+      const msg = document.getElementById("aud-lead-msg");
+      const vBtn = document.getElementById("aud-verify-btn");
+      const otp_code = document.getElementById("aud-otp").value.replace(/\s+/g, "").trim();
+      if (otp_code.length < 6) {
+        msg.style.color = "#dfa1a6";
+        msg.textContent = "Enter the 6-digit code sent to your inbox.";
+        return;
+      }
+      vBtn.disabled = true;
+      vBtn.textContent = "Verifying…";
+      try {
+        const res = await fetch("/api/commerce/leads/pdf", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: document.getElementById("aud-name").value.trim(),
+            company: document.getElementById("aud-company").value.trim(),
+            email: document.getElementById("aud-email").value.trim(),
+            otp_code,
             stack: "Browser 100-Order Margin Audit",
             document: "CFO/CISO Executive Brief + Medusa PCHI Report",
             source: "gate-100-order-audit",
           }),
         });
         const data = await res.json();
-        if (!data.ok) {
+        if (!res.ok || !data.ok) {
           msg.style.color = "#dfa1a6";
-          msg.textContent = data.error || "Please enter a valid work email.";
+          msg.textContent = data.error || "Invalid or expired 6-digit code.";
           return;
         }
+        if (data.session_token) {
+          localStorage.setItem("onlyos_gate_session", data.session_token);
+          localStorage.setItem("onlyos_gate_email", document.getElementById("aud-email").value.trim().toLowerCase());
+        }
         msg.style.color = "#9ad3b7";
-        msg.innerHTML = `✓ Unlocked! <a href="/docs/ONLY-CFO-CISO-Executive-One-Pager.pdf" target="_blank" style="text-decoration:underline;">Open 1-Page CFO/CISO Brief (PDF)</a> · <a href="/dashboard.html" style="text-decoration:underline;">Open My GATE 14-Day Pilot →</a>`;
+        msg.innerHTML = `✓ Verified! All 5 ONLY PDFs unlocked for 30 days: <a href="/docs/ONLY-CFO-CISO-Executive-One-Pager.pdf" target="_blank" style="text-decoration:underline; color:#fff;">Open 1-Page CFO/CISO Brief</a> · <a href="/dashboard.html" style="text-decoration:underline; color:#fff;">Open My GATE →</a>`;
       } catch {
         msg.style.color = "#dfa1a6";
-        msg.textContent = "Could not connect to ONLY backend — try opening My GATE directly.";
+        msg.textContent = "Network error verifying code.";
+      } finally {
+        vBtn.disabled = false;
+        vBtn.textContent = "Verify & Unlock PDFs ✓";
       }
     });
 
@@ -525,5 +579,6 @@
     currentRows = generateSample100();
     runAudit();
   </script>
+  <script type="module" src="./pdf-gate.js"></script>
 </body>
 </html>

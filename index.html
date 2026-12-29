@@ -76,6 +76,14 @@
                   <span class="nav-dd-tile" style="color:#dc8f96;"><svg viewBox="0 0 24 24" fill="none"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="12.5" width="14.5" height="7" rx="1.6" fill="currentColor"/><text x="10.2" y="17.8" text-anchor="middle" fill="#101116" font-family="Plus Jakarta Sans, sans-serif" font-size="5.6" font-weight="800">PDF</text></svg></span>
                   <span class="nav-dd-copy"><strong>Formal Proof Whitepaper <span class="dd-arr">→</span></strong><span>2⁶⁴ bitvector proofs &amp; 8.60 ns benchmarks</span></span>
                 </a>
+                <a class="nav-dd-item" href="/docs/ONLY-Medusa-ProgressEntity-PCHI-Report.pdf" target="_blank" data-pdf-doc="ONLY Medusa + ProgressEntity (PCHI) Architecture Report">
+                  <span class="nav-dd-tile" style="color:#9ad3b7;"><svg viewBox="0 0 24 24" fill="none"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="12.5" width="14.5" height="7" rx="1.6" fill="currentColor"/><text x="10.2" y="17.8" text-anchor="middle" fill="#0d1713" font-family="Plus Jakarta Sans, sans-serif" font-size="5.6" font-weight="800">PDF</text></svg></span>
+                  <span class="nav-dd-copy"><strong>Medusa + PCHI Report <span class="dd-arr">→</span></strong><span>5-page stack, 4 live models &amp; 1.365M/s proofs</span></span>
+                </a>
+                <a class="nav-dd-item" href="/docs/ONLY-CFO-CISO-Executive-One-Pager.pdf" target="_blank" data-pdf-doc="ONLY 1-Page Executive Decision Brief (CFO/CISO)">
+                  <span class="nav-dd-tile" style="color:#dfbe89;"><svg viewBox="0 0 24 24" fill="none"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="12.5" width="14.5" height="7" rx="1.6" fill="currentColor"/><text x="10.2" y="17.8" text-anchor="middle" fill="#18130a" font-family="Plus Jakarta Sans, sans-serif" font-size="5.6" font-weight="800">PDF</text></svg></span>
+                  <span class="nav-dd-copy"><strong>1-Page CFO / CISO Brief <span class="dd-arr">→</span></strong><span>Forwardable 1-page executive ROI &amp; audit summary</span></span>
+                </a>
                 <a class="nav-dd-item" href="/docs/ONLY-Custom-Conditions-WASM-Guide.pdf" target="_blank" data-pdf-doc="GATE Custom Rules Engineering Guide">
                   <span class="nav-dd-tile" style="color:#9ad3b7;"><svg viewBox="0 0 24 24" fill="none"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="12.5" width="14.5" height="7" rx="1.6" fill="currentColor"/><text x="10.2" y="17.8" text-anchor="middle" fill="#0d1713" font-family="Plus Jakarta Sans, sans-serif" font-size="5.6" font-weight="800">PDF</text></svg></span>
                   <span class="nav-dd-copy"><strong>Custom Rules Guide <span class="dd-arr">→</span></strong><span>Add your own conditions &amp; custom .clvr laws</span></span>
@@ -1287,6 +1295,7 @@
     </div>
   </div>
 
+  <script type="module" src="./pdf-gate.js"></script>
   <script type="module" src="./app.js"></script>
   <script type="module">
     import { mountRefundSimulator } from "./refund-sim.js";
@@ -1323,7 +1332,7 @@
         qsSendBtn.textContent = "Sending code…";
         setQsStatus("Verifying email domain & sending 6-digit code…", "info");
         try {
-          const res = await fetch(`${API_BASE}/onlyos-commerce/auth/send-code`, {
+          const res = await fetch("/api/commerce/auth/send-code", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email, company }),
@@ -1358,7 +1367,7 @@
         qsVerifyBtn.disabled = true;
         qsVerifyBtn.textContent = "Minting key…";
         try {
-          const res = await fetch(`${API_BASE}/onlyos-commerce/checkout`, {
+          const res = await fetch("/api/commerce/checkout", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ tier: "PILOT_14D", company, email, otp_code }),
