@@ -2,14 +2,284 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0; url=/docs.html" />
-  <title>Redirecting to ONLY Documentation…</title>
-  <script>
-    const qs = window.location.search || "";
-    window.location.replace("/docs.html" + qs);
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5 Silent Failures Blocking Enterprise AI Worldwide — ONLY Insights</title>
+  <meta name="description" content="Why probabilistic LLM guardrails cannot stop margin leaks, prompt-injected refunds, ERP shadow-drift, audit blockers, or corrupted records — and how GATE, ProgressEntity, and INTEGRITY solve all five deterministically." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .art-hero {
+      padding: 64px 0 42px;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(50% 60% at 78% 20%, rgba(103, 169, 140, 0.08), transparent 70%),
+        var(--bg);
+    }
+    .art-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .art-hero h1 {
+      font-size: clamp(32px, 4.5vw, 50px);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin: 16px 0 16px;
+    }
+    .art-hero h1 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: #b8d8c8;
+      font-size: 1.08em;
+    }
+    .art-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 18px;
+    }
+    .art-body {
+      padding: 52px 0 72px;
+    }
+    .art-body p.prose {
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: #c8c8d2;
+      margin-bottom: 20px;
+    }
+    .pain-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      padding: 24px 26px;
+      margin: 22px 0;
+    }
+    .pain-card.is-integrity {
+      border-color: rgba(103, 169, 140, 0.36);
+      background: linear-gradient(180deg, rgba(103, 169, 140, 0.07), #141418 75%);
+    }
+    .pain-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9ad3b7;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    .pain-card h2 {
+      font-size: 21px;
+      font-weight: 600;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    .pain-card p {
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--ink-secondary);
+      margin: 0 0 12px;
+    }
+    .pain-solve {
+      padding: 13px 15px;
+      border-radius: 8px;
+      background: rgba(12, 12, 14, 0.65);
+      border: 1px solid var(--border-strong);
+      font-size: 13.8px;
+      line-height: 1.62;
+      color: #e4e4ec;
+    }
+    .pain-solve strong { color: #b8d8c8; }
+    .art-quote {
+      border-left: 3px solid var(--sage);
+      background: #111115;
+      border-radius: 0 10px 10px 0;
+      padding: 22px 24px;
+      margin: 34px 0;
+    }
+    .art-quote p {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 23px;
+      line-height: 1.38;
+      color: #f4f4f7;
+      margin: 0 0 8px;
+    }
+    .art-cta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+  </style>
 </head>
-<body style="background:#0c0c0e; color:#ededf0; font-family:sans-serif; padding:40px;">
-  Redirecting to <a href="/docs.html" style="color:#9ad3b7;">ONLY Documentation</a>…
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <svg width="26" height="20" viewBox="0 0 40 31" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ONLY Logo">
+          <g transform="matrix(1.0154,0.00530994,-0.00530994,1.0154,-89.8239,-37.2964)">
+            <path d="M88.729,51.05C88.73,48.27 90.079,45.811 92.142,44.324C93.376,43.338 95.055,42.561 97.341,42.29C105.702,41.302 108.2,36.165 108.2,36.165C108.2,36.165 110.699,41.302 119.059,42.29C121.345,42.561 123.025,43.338 124.259,44.324C126.321,45.811 127.671,48.27 127.672,51.05L127.672,51.053C127.672,53.869 126.287,56.357 124.179,57.837C122.953,58.794 121.296,59.544 119.059,59.809C110.699,60.798 108.2,65.934 108.2,65.934C108.2,65.934 105.702,60.798 97.341,59.809C95.104,59.544 93.448,58.794 92.221,57.837C90.113,56.357 88.729,53.869 88.729,51.053L88.729,51.05Z" fill="#ffffff"/>
+          </g>
+        </svg>
+        <span>GATE</span>
+        <span class="brand-by">by ONLY</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/#verify">Live Demo</a>
+        <a href="/audit.html">100-Order Audit</a>
+        <a href="/partners.html">Agencies</a>
+        <a href="/docs.html">Docs</a>
+        <a href="https://integrity.only.institute" target="_blank" rel="noopener">INTEGRITY ↗</a>
+      </nav>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <a class="btn btn-sm btn-elevated" href="/dashboard.html">My GATE</a>
+        <a class="btn btn-sm btn-primary" href="/#quick-start">Start Free Pilot</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="art-hero">
+    <div class="container">
+      <div class="art-wrap">
+        <span class="tag tag-sage"><span class="dot"></span> ONLY Engineering Essay · Worldwide Enterprise AI</span>
+        <h1>5 Silent Failures Blocking Enterprise AI — And Why <em>“Another AI Guardrail”</em> Can’t Fix Them.</h1>
+        <p class="lead" style="font-size:16.5px; color:var(--ink-secondary); max-width:none;">
+          Across Europe, North America, and APAC, engineering teams want AI to automate B2B quoting, refunds, ERP sync, and document workflows. Yet CFOs, CISOs, and legal teams hit the brakes—because probabilistic prompt rules cannot give mathematical guarantees.
+        </p>
+        <div class="art-meta">
+          <span>Published by ONLY Engineering</span>
+          <span>·</span>
+          <span>4 min read</span>
+          <span>·</span>
+          <span>Covers GATE, ProgressEntity (PCHI) &amp; INTEGRITY</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="art-body">
+    <div class="container">
+      <div class="art-wrap">
+        <p class="prose">
+          Most companies try to make AI safe by putting a <em>second</em> AI in front of the first one. That adds 400–800 ms of latency, sends confidential unit costs and customer data to third-party cloud APIs, and still fails whenever an edge case or prompt injection slips through.
+        </p>
+        <p class="prose">
+          Here are the five concrete operational failures we see blocking real-world deployments worldwide—and how we built the <strong>ONLY</strong> suite (<code>gate.only.institute</code> + <code>integrity.only.institute</code>) to eliminate each one deterministically.
+        </p>
+
+        <article class="pain-card">
+          <span class="pain-num">Failure 01 · Pricing &amp; Margin Governance</span>
+          <h2>CFOs &amp; Legal Blocking AI Commerce Agents</h2>
+          <p>
+            One hallucinated promo stack, miscalculated VAT tier, or below-cost wholesale quote can wipe out an entire quarter's margin. Paper MSA clauses and sampled unit tests cover less than 0.0001% of possible inputs—so finance simply refuses to turn autonomous quoting on.
+          </p>
+          <div class="pain-solve">
+            <strong>How GATE solves it:</strong> An <strong>819-byte formally proven WebAssembly kernel</strong> with zero imports and zero runtime traps—mathematically proven across all 2<sup>64</sup> inputs (6/6 conservation &amp; strict pre-tax margin laws). Every cart, B2B quote, and MCP agent action is verified fail-closed in nanoseconds before a single cent commits.
+          </div>
+        </article>
+
+        <article class="pain-card">
+          <span class="pain-num">Failure 02 · Support &amp; Returns Security</span>
+          <h2>Prompt-Injected AI Refund Fraud</h2>
+          <p>
+            Customer support agents hooked up to Stripe or Medusa are routinely social-engineered into issuing refunds on merchandise that was never shipped back—or double-refunding orders when webhooks retry.
+          </p>
+          <div class="pain-solve">
+            <strong>How ProgressEntity (PCHI) solves it:</strong> Our live <code>refund-guard-v1</code> model separates <em>Observed Evidence</em> from <em>Committed State</em>. Even if the LLM chatbot is completely jailbroken, the ledger physically cannot release a refund until independent carrier or warehouse RMA scans cross <strong>75% calibrated Noisy-OR belief</strong>—plus role-based Finance approval above $500.
+            <div style="margin-top:10px;">
+              <a class="btn btn-sm btn-sage" href="/products/enterprise-pchi.html#refund-sim">Try the Live Prompt-Injection Simulator →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pain-card">
+          <span class="pain-num">Failure 03 · Multi-Day Operations</span>
+          <h2>ERP vs. Storefront Shadow-Drift</h2>
+          <p>
+            Your storefront quotes an item at $120 showing stock available. Meanwhile, SAP, NetSuite, or Odoo updated wholesale cost to $135 or allocated that stock to another warehouse. Finance discovers the discrepancy 30 days later during month-end close.
+          </p>
+          <div class="pain-solve">
+            <strong>How GATE + PCHI solves it:</strong> Every B2B order tracks a live <strong>Desired / Observed / Committed</strong> state triple. Whenever reality disagrees with the database (<code>evidence_ahead</code>, <code>record_ahead</code>, or <code>diverged</code>), drifted orders freeze automatically inside Medusa Admin Mission Control—backed by our Rust <code>only-core</code> engine verified live at <strong>1,365,436 verifications/sec</strong> (<code>max_residual = 0</code>).
+          </div>
+        </article>
+
+        <article class="pain-card">
+          <span class="pain-num">Failure 04 · Global Compliance &amp; Cost</span>
+          <h2>EU AI Act, ISO 42001, SOC 2 &amp; Cloud GMV Taxes</h2>
+          <p>
+            Regulated buyers across the EU, UK, DACH, Singapore, and Australia cannot transmit unit costs, supplier margins, or customer contracts to US guardrail SaaS—nor accept 0.25%–0.5% GMV taxes just to enforce their own rules.
+          </p>
+          <div class="pain-solve">
+            <strong>How ONLY solves it:</strong> <strong>100% self-hosted or air-gapped VPC</strong>, offline Ed25519 licensing, PostgreSQL Row-Level Security (<code>pe_events_tenant_rls</code>), SHA-256 rotated tenant tokens, <strong>0-day cloud retention</strong>, <strong>$0 GMV tax</strong>, and a 1-click cryptographic EU AI Act / SOC 2 Auditor Packet.
+          </div>
+        </article>
+
+        <article class="pain-card is-integrity">
+          <span class="pain-num">Failure 05 · Evidence, Archives &amp; Telemetry · integrity.only.institute</span>
+          <h2>One Corrupted Byte Destroying Critical Records or Data Links</h2>
+          <p>
+            Traditional integrity tools—hashes, cryptographic signatures, and C2PA manifests—only prove that a file broke, then stop. One flipped byte invalidates a court exhibit, kills an insurance claims file, or forces expensive $25–$60 provenance re-inspections and radio retransmissions.
+          </p>
+          <div class="pain-solve">
+            <strong>How INTEGRITY by ONLY solves it:</strong> Built on Prime Integer Relations error correction (PIR ECC), every payload becomes its own self-repairing code. <strong>INTEGRITY</strong> detects, localizes, and repairs corrupted bytes in place at <strong>$0.002 per document</strong> with zero key management—and mathematically proves <code>no_solution</code> when damage exceeds repair bounds so you never trust a guess.
+            <div style="margin-top:10px;">
+              <a class="btn btn-sm btn-primary" href="https://integrity.only.institute" target="_blank" rel="noopener">Explore INTEGRITY by ONLY ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="art-quote">
+          <p>“Others put another AI in front of your AI and hope it catches mistakes. ONLY puts formally proven math on every transaction, calibrated physical evidence across every multi-day workflow, and self-repairing integrity underneath your records.”</p>
+          <span style="font-family:var(--mono); font-size:11px; color:#9ad3b7; letter-spacing:0.08em; text-transform:uppercase;">ONLY · Deterministic Commerce &amp; Integrity Suite</span>
+        </div>
+
+        <div class="art-cta-grid">
+          <div class="card card-ix" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div>
+              <span class="tag tag-sage" style="margin-bottom:8px;">Free Browser Tool</span>
+              <h3 style="font-size:15.5px; margin-bottom:5px;">100-Order Margin &amp; VAT Audit</h3>
+              <p style="font-size:12.5px; color:var(--ink-secondary);">Run our 819-byte WASM gate client-side on sample or CSV orders—zero data uploaded.</p>
+            </div>
+            <a class="btn btn-sm btn-sage" href="/audit.html">Run 30-Second Audit →</a>
+          </div>
+          <div class="card card-ix" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div>
+              <span class="tag" style="margin-bottom:8px;">5-Page Branded PDF</span>
+              <h3 style="font-size:15.5px; margin-bottom:5px;">Medusa + PCHI Architecture Report</h3>
+              <p style="font-size:12.5px; color:var(--ink-secondary);">Share the complete 6-container architecture, live benchmarks, and PCHI models with your CTO.</p>
+            </div>
+            <a class="btn btn-sm btn-doc" href="/docs/ONLY-Medusa-ProgressEntity-PCHI-Report.pdf" target="_blank">Open Branded PDF →</a>
+          </div>
+          <div class="card card-ix" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div>
+              <span class="tag tag-sand" style="margin-bottom:8px;">For Agencies</span>
+              <h3 style="font-size:15.5px; margin-bottom:5px;">Medusa &amp; Vendure Partner Kit</h3>
+              <p style="font-size:12.5px; color:var(--ink-secondary);">Deploy across 10 client stores from $34.50/store and resell AI governance at 3–5× margin.</p>
+            </div>
+            <a class="btn btn-sm btn-elevated" href="/partners.html">View Partner Economics →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
+      <span style="font-size:12.5px; color:var(--ink-muted);">GATE by ONLY · gate.only.institute · integrity.only.institute</span>
+      <div style="display:flex; gap:16px; font-size:12.5px; color:var(--ink-secondary);">
+        <a href="/">Home</a>
+        <a href="/audit.html">100-Order Audit</a>
+        <a href="/partners.html">Agencies</a>
+        <a href="/docs.html">Docs</a>
+        <a href="https://integrity.only.institute" target="_blank" rel="noopener">INTEGRITY ↗</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

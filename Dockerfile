@@ -6,7 +6,7 @@ ENV NODE_ENV=production
 ENV HOST=0.0.0.0
 ENV PORT=8782
 
-COPY package.json server.mjs index.html docs.html dashboard.html insights.html styles.css app.js flow-canvas.js ./
+COPY package.json server.mjs index.html docs.html dashboard.html insights.html audit.html partners.html styles.css app.js flow-canvas.js refund-sim.js ./
 COPY assets ./assets
 COPY docs ./docs
 COPY embed ./embed

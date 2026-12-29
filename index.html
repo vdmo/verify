@@ -89,14 +89,16 @@
           </div>
         </div>
         <a href="#pricing">Pricing</a>
-        <a href="#adopt">Install</a>
+        <a href="/audit.html">100-Order Audit</a>
+        <a href="/partners.html">Agencies</a>
+        <a href="/insights.html">Insights</a>
       </nav>
       <div style="display:flex; gap:8px; align-items:center;">
         <a class="btn btn-sm btn-elevated" href="/dashboard.html">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           My GATE
         </a>
-        <a class="btn btn-sm btn-primary nav-cta-pilot" href="#pricing">
+        <a class="btn btn-sm btn-primary nav-cta-pilot" href="#quick-start">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           Start Free Pilot
         </a>
@@ -118,74 +120,108 @@
       </div>
       <h1>Mathematically Verified<span id="hero-word" class="word-rotator">Commerce.</span><span class="hero-subline">Fail-Closed Control. Zero Guesswork.</span></h1>
       <p class="lead">
-        At the heart of GATE is a <strong>819-byte formally proven WebAssembly module</strong>—zero imports, zero runtime
-        traps, mathematically proven across all <strong>2<sup>64</sup> inputs</strong>. Drop it into
-        <strong>commerce engines</strong> (MedusaJS v2, Vendure, RustCommerce), <strong>ERP &amp; procurement pipelines</strong>
-        (SAP, NetSuite, Odoo), <strong>CFO refund &amp; margin firewalls</strong>, or <strong>autonomous AI / MCP agent endpoints</strong>
-        to verify pricing, quotes, tax sync, and settlements fail-closed in nanoseconds.
+        Stop AI agents, stacked promos, and ERP drift from leaking margin or issuing fake refunds.
+        Drop our <strong>819-byte mathematically proven gate</strong> into MedusaJS v2, Vendure, or any backend—<strong>100% self-hosted, zero GMV tax, verified in nanoseconds</strong>.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#verify">
+        <a class="btn btn-primary" href="#quick-start">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Start Free 14-Day Pilot →
+        </a>
+        <a class="btn btn-elevated" href="#verify">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-          Try Live Verification ↓
+          Try Live Demo ↓
         </a>
-        <a class="btn btn-elevated" href="#adopt">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-          Installation &amp; AI Guide
-        </a>
-        <a class="btn btn-doc" href="./docs/ONLYOS-Formal-Verification-WASM-Kernel-Brief.pdf" target="_blank" data-pdf-doc="GATE Formal Proof Whitepaper">
-          <svg class="ico-pdf" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="3" y="12.5" width="14.5" height="7" rx="1.6" fill="currentColor"/><text x="10.2" y="17.8" text-anchor="middle" fill="#101116" font-family="Plus Jakarta Sans, sans-serif" font-size="5.6" font-weight="800">PDF</text></svg>
-          Formal Proof Whitepaper
+        <a class="btn btn-doc-sage" href="/audit.html">
+          100-Order Risk Audit (Free) →
         </a>
       </div>
 
-      <!-- Interactive Live 3D Background Flow Controller -->
-      <div class="flow-control-bar">
-        <div class="flow-control-top">
-          <div class="flow-pills" id="flow-scenario-pills">
-            <button class="flow-pill active" data-flow-idx="0" data-tone="sage">1. Verified Settlement</button>
-            <button class="flow-pill" data-flow-idx="1" data-tone="clay">2. Exploit Deflected</button>
-            <button class="flow-pill" data-flow-idx="2" data-tone="sand">3. RFQ → CFO Queue</button>
-            <button class="flow-pill" data-flow-idx="3" data-tone="sand">4. ERP Drift Lock</button>
+      <!-- Quiet Collapsible 3D Flow Controls (Keeps Hero Calm for First-Time Visitors) -->
+      <details class="flow-details" style="margin-top:18px; pointer-events:auto;">
+        <summary>
+          <span id="flow-verdict-tag" class="tag tag-sage" style="padding:1px 7px; font-size:10px;">PERMIT · R = 0.000000</span>
+          <span>3D Architecture Controls (Click to explore scenarios &amp; camera)</span>
+        </summary>
+        <div class="flow-control-bar" style="margin-top:10px;">
+          <div class="flow-control-top">
+            <div class="flow-pills" id="flow-scenario-pills">
+              <button class="flow-pill active" data-flow-idx="0" data-tone="sage">1. Verified Settlement</button>
+              <button class="flow-pill" data-flow-idx="1" data-tone="clay">2. Exploit Deflected</button>
+              <button class="flow-pill" data-flow-idx="2" data-tone="sand">3. RFQ → CFO Queue</button>
+              <button class="flow-pill" data-flow-idx="3" data-tone="sand">4. ERP Drift Lock</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button id="flow-auto-toggle" class="flow-pill">Auto-Flow: ON</button>
+            </div>
           </div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span id="flow-verdict-tag" class="tag tag-sage">PERMIT · R = 0.000000</span>
-            <button id="flow-auto-toggle" class="flow-pill">Auto-Flow: ON</button>
+          <div class="flow-telemetry">
+            <span id="flow-summary-text">Storefronts + AI/MCP quotes pass all 6 bitvector laws in 8.60 ns → Live Settlement + SHA-256 Auditor Packet.</span>
+            <div class="cam-controls">
+              <span class="cam-label">Camera</span>
+              <button class="flow-pill active" data-cam-preset="wide">Wide</button>
+              <button class="flow-pill" data-cam-preset="iso">Isometric</button>
+              <button class="flow-pill" data-cam-preset="core">Core Zoom</button>
+              <button class="flow-pill" id="cam-zoom-in" title="Zoom into 3D space">+</button>
+              <button class="flow-pill" id="cam-zoom-out" title="Zoom out of 3D space">−</button>
+            </div>
           </div>
         </div>
-        <div class="flow-telemetry">
-          <span id="flow-summary-text">Storefronts + AI/MCP quotes pass all 6 bitvector laws in 8.60 ns → Live Settlement + SHA-256 Auditor Packet.</span>
-          <div class="cam-controls">
-            <span class="cam-label">Camera</span>
-            <button class="flow-pill active" data-cam-preset="wide">Wide</button>
-            <button class="flow-pill" data-cam-preset="iso">Isometric</button>
-            <button class="flow-pill" data-cam-preset="core">Core Zoom</button>
-            <button class="flow-pill" id="cam-zoom-in" title="Zoom into 3D space">+</button>
-            <button class="flow-pill" id="cam-zoom-out" title="Zoom out of 3D space">−</button>
-          </div>
-        </div>
-      </div>
+      </details>
 
       <div class="metrics-bar">
         <div class="metric-cell">
-          <div class="k">Single-Core Speed</div>
-          <div class="v">8.60 ns</div>
-          <div class="s">116.30M orders/sec (-O3 C)</div>
-        </div>
-        <div class="metric-cell">
           <div class="k">WASM Footprint</div>
           <div class="v">819 Bytes</div>
-          <div class="s">0 imports · 0 heap · 0 traps</div>
+          <div class="s">6/6 formal laws · 0 imports · 0 traps</div>
         </div>
         <div class="metric-cell">
-          <div class="k">Formal Proofs</div>
-          <div class="v">6 / 6 Laws</div>
-          <div class="s">Bitvector-proven for all 64-bit bitvector inputs</div>
+          <div class="k">Live Rust Core</div>
+          <div class="v">1.365M / s</div>
+          <div class="s">0.732 µs/order · max residual 0.0</div>
+        </div>
+        <div class="metric-cell">
+          <div class="k">Commercial Cost</div>
+          <div class="v">$0 GMV Tax</div>
+          <div class="s">Flat self-hosted license · no token fees</div>
         </div>
         <div class="metric-cell">
           <div class="k">Data Sovereignty</div>
           <div class="v">0-Day Cap</div>
-          <div class="s">100% self-hosted · Offline Ed25519</div>
+          <div class="s">Air-gap VPC · Offline Ed25519 keys</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scannable 5-Second Plain-English Value Strip + Sister INTEGRITY Link -->
+  <section class="stop-strip">
+    <div class="container">
+      <div class="stop-grid">
+        <div class="stop-card">
+          <span class="tag tag-sage" style="width:fit-content;">01 · Margin &amp; Promo Shield</span>
+          <strong>Stops below-cost AI quotes &amp; stacked coupons</strong>
+          <p>Enforces exact pre-tax margin floors, discount caps, and VAT/cent equilibrium before checkout or Medusa Draft Orders commit.</p>
+        </div>
+        <div class="stop-card">
+          <span class="tag tag-clay" style="width:fit-content;">02 · AI Refund Firewall (PCHI)</span>
+          <strong>Blocks prompt-injected refunds without RMA proof</strong>
+          <p>Even if a support bot is jailbroken, ProgressEntity blocks refund payout until physical carrier/warehouse evidence crosses 75% belief.</p>
+        </div>
+        <div class="stop-card">
+          <span class="tag tag-sand" style="width:fit-content;">03 · ERP Drift &amp; EU AI Act Ready</span>
+          <strong>Freezes SAP / NetSuite drift + 1-click Audit Packet</strong>
+          <p>Separates observed reality from committed state and exports signed EU AI Act, ISO 42001, and SOC 2 evidence inside your own VPC.</p>
+        </div>
+      </div>
+      <div class="sister-bar">
+        <div>
+          <strong>Also need self-repairing legal records, archives, or drone/IoT telemetry?</strong>
+          <span> Meet our sister platform <strong>INTEGRITY by ONLY</strong> ($0.002/doc byte repair) — or read why probabilistic guardrails fail worldwide.</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn btn-sm btn-elevated" href="/insights.html">Read: 5 Silent AI Failures →</a>
+          <a class="btn btn-sm btn-doc-sage" href="https://integrity.only.institute" target="_blank" rel="noopener">INTEGRITY by ONLY ↗</a>
         </div>
       </div>
     </div>
@@ -563,81 +599,22 @@
         </div>
       </div>
 
-      <!-- Standalone Stack Plugin & Widget Products -->
-      <div style="margin-top:24px;">
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
-          <span class="eyebrow" style="margin-bottom:0;">Dedicated Stack Products &amp; Product Pages</span>
-          <span style="font-size:12px; color:var(--ink-muted);">Click any product to inspect full architecture, specifications &amp; benchmarks</span>
+      <!-- Interactive Prompt-Injection AI Refund Firewall Demo (PCHI refund-guard-v1) -->
+      <div id="home-refund-sim" style="margin-top:26px;"></div>
+
+      <!-- Compact Standalone Adapter & Partner Directory (Replaces Cluttered Duplicate Buy Grid) -->
+      <div class="sister-bar" style="margin-top:22px;">
+        <div>
+          <strong>Looking for a dedicated adapter page, Agency Resale Kit, or Executive Brief?</strong>
+          <span> Explore stack-specific architecture and pricing below.</span>
         </div>
-        <div class="grid-3">
-          <div class="card card-ix" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
-            <div>
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-                <span class="tag" style="color:#a8b4e8; border-color:rgba(168,180,232,0.34); background:rgba(168,180,232,0.08);">
-                  <svg class="ico" style="width:14px; height:14px;" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M51.9831 12.5499L38.9403 5.04596C34.6728 2.58468 29.4436 2.58468 25.1761 5.04596L12.0731 12.5499C7.86574 15.0111 5.2211 19.5735 5.2211 24.4361V39.5039C5.2211 44.4265 7.86574 48.9288 12.0731 51.3901L25.116 58.954C29.3835 61.4153 34.6127 61.4153 38.8802 58.954L51.923 51.3901C56.1905 48.9288 58.7751 44.4265 58.7751 39.5039V24.4361C58.8953 19.5735 56.2506 15.0111 51.9831 12.5499ZM32.0281 45.387C24.6352 45.387 18.6246 39.3838 18.6246 32C18.6246 24.6161 24.6352 18.613 32.0281 18.613C39.4211 18.613 45.4918 24.6161 45.4918 32C45.4918 39.3838 39.4812 45.387 32.0281 45.387Z" fill="currentColor"/></svg>
-                  MedusaJS v2
-                </span>
-                <span style="font-family:var(--mono); font-size:15px; font-weight:700;">
-                  <span class="price-strike" data-strike-tier="MEDUSA_V2_PLUGIN">$490</span><span class="price-live" data-price-tier="MEDUSA_V2_PLUGIN">$245</span><span data-period-label style="font-size:11px; color:var(--ink-muted); font-weight:400;">/mo</span>
-                </span>
-              </div>
-              <h3>GATE for MedusaJS v2</h3>
-              <p style="font-size:12.5px;">Skip 6 weeks of custom glue: native Draft Orders, verified Promotions, Email/CSV RFQ intake, CFO Firewall &amp; Admin UI ready in 5 minutes.</p>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:7px;">
-              <button class="btn btn-sm btn-elevated" data-buy-tier="MEDUSA_V2_PLUGIN">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-                Buy MedusaJS v2 Plugin →
-              </button>
-              <a class="product-details-link" href="/products/medusa.html">View MedusaJS v2 product page →</a>
-            </div>
-          </div>
-
-          <div class="card card-ix" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
-            <div>
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-                <span class="tag" style="color:#7fb7dc; border-color:rgba(127,183,220,0.34); background:rgba(127,183,220,0.08);">
-                  <svg class="ico" style="width:16px; height:12px;" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10.746 12.685v9.263c0 .166.093.323.237.405l8.407 4.762c.302.17.671.17.973 0l8.407-4.762a.466.466 0 0 0 .237-.405v-9.263a.476.476 0 0 0-.714-.404l-7.93 4.49a.996.996 0 0 1-.973 0l-7.93-4.49a.476.476 0 0 0-.714.404Z" fill="currentColor"/><path d="M8.893.75.486 5.51A.948.948 0 0 0 0 6.333v9.522c0 .167.092.324.237.405l8.176 4.633a.476.476 0 0 0 .714-.405v-8.982c0-.34.185-.655.487-.824l7.93-4.491a.463.463 0 0 0 0-.81L9.366.75a.48.48 0 0 0-.477 0h.003ZM30.86.74l8.407 4.76c.301.17.486.487.486.825v9.522a.47.47 0 0 1-.237.405l-8.176 4.633a.476.476 0 0 1-.714-.405v-8.982a.945.945 0 0 0-.486-.824l-7.93-4.491a.463.463 0 0 1 0-.81L30.386.742a.48.48 0 0 1 .477 0h-.003Z" fill="currentColor"/></svg>
-                  Vendure v2 / v3
-                </span>
-                <span style="font-family:var(--mono); font-size:15px; font-weight:700;">
-                  <span class="price-strike" data-strike-tier="VENDURE_PLUGIN">$490</span><span class="price-live" data-price-tier="VENDURE_PLUGIN">$245</span><span data-period-label style="font-size:11px; color:var(--ink-muted); font-weight:400;">/mo</span>
-                </span>
-              </div>
-              <h3>GATE for Vendure v2 / v3</h3>
-              <p style="font-size:12.5px;">Zero-sidecar <code>vendure-plugin-onlyos</code> (<code>wasmOnly: true</code>) running our 819B WASM OrderProcess &amp; NestJS GovernanceService in-process.</p>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:7px;">
-              <button class="btn btn-sm btn-elevated" data-buy-tier="VENDURE_PLUGIN">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-                Buy Vendure Plugin →
-              </button>
-              <a class="product-details-link" href="/products/vendure.html">View Vendure v2/v3 product page →</a>
-            </div>
-          </div>
-
-          <div class="card card-ix" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
-            <div>
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-                <span class="tag" style="color:#c2ade6; border-color:rgba(194,173,230,0.34); background:rgba(194,173,230,0.08);">
-                  <svg class="ico" style="width:13px; height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 10L7 12l2.5 2"/><path d="M14.5 10L17 12l-2.5 2"/><path d="M12.8 9.2l-1.6 5.6"/></svg>
-                  Embeddable Widget
-                </span>
-                <span style="font-family:var(--mono); font-size:15px; font-weight:700;">
-                  <span class="price-strike" data-strike-tier="EMBED_WIDGET">$99</span><span class="price-live" data-price-tier="EMBED_WIDGET">$49.50</span><span data-period-label style="font-size:11px; color:var(--ink-muted); font-weight:400;">/mo</span>
-                </span>
-              </div>
-              <h3>Embeddable Trust Widget</h3>
-              <p style="font-size:12.5px;">2-line Shadow DOM <code>&lt;onlyos-gate-widget&gt;</code> live SHA-256 Trust Badge &amp; Attack Sandbox for up to 10 storefronts or agency sites.</p>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:7px;">
-              <button class="btn btn-sm btn-elevated" data-buy-tier="EMBED_WIDGET">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-                Buy Embeddable Widget →
-              </button>
-              <a class="product-details-link" href="/products/widget.html">View Embeddable Widget product page →</a>
-            </div>
-          </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn btn-sm btn-elevated" href="/products/medusa.html">MedusaJS v2 →</a>
+          <a class="btn btn-sm btn-elevated" href="/products/vendure.html">Vendure v2/v3 →</a>
+          <a class="btn btn-sm btn-elevated" href="/products/widget.html">Trust Widget →</a>
+          <a class="btn btn-sm btn-elevated" href="/products/enterprise-pchi.html">Enterprise PCHI →</a>
+          <a class="btn btn-sm btn-doc-sage" href="/partners.html">Agency Partner Kit →</a>
+          <a class="btn btn-sm btn-doc" href="/docs/ONLY-CFO-CISO-Executive-One-Pager.pdf" target="_blank">1-Page CFO/CISO PDF →</a>
         </div>
       </div>
 
@@ -835,15 +812,43 @@
     </div>
   </section>
 
-  <!-- 6. Adoption, Clear Installation & AI Translation / Setup Links -->
+  <!-- 6. Dead-Simple 60-Second Onboarding + Developer Install Tabs -->
   <section id="adopt" class="band band-smoke">
     <div class="container">
-      <div class="band-head">
+      <!-- Dead-Simple 60-Second Pilot Onboarding Card -->
+      <div id="quick-start" class="qs-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <div class="eyebrow" style="margin-bottom:3px;">03 · Zero-Friction Start · No Sales Call Required</div>
+            <h2 style="font-size:24px; margin:0;">Start Your Free 14-Day Pilot in 60 Seconds</h2>
+          </div>
+          <span class="tag tag-sage">100% Free · 3 Staging Stores · Offline Ed25519 Key</span>
+        </div>
+
+        <div class="qs-steps">
+          <div class="qs-step"><strong>1. Verify Work Email</strong>Enter your company &amp; work email to receive a 6-digit Resend code.</div>
+          <div class="qs-step"><strong>2. Mint Offline Key</strong>Confirm the code to issue your 14-day Ed25519 key bound to the 819B WASM hash.</div>
+          <div class="qs-step"><strong>3. Open My GATE</strong>Download your Medusa/Vendure pack, run COGS Doctor, and watch PCHI track progress live.</div>
+        </div>
+
+        <form id="qs-pilot-form" class="qs-form">
+          <input id="qs-company" type="text" required placeholder="Company or agency name (e.g. Acme B2B)" autocomplete="organization" />
+          <input id="qs-email" type="email" required placeholder="Work email (you@company.com)" autocomplete="email" />
+          <button type="submit" id="qs-send-btn" class="btn btn-primary">Send 6-Digit Code →</button>
+        </form>
+        <div id="qs-otp-row" class="qs-form" style="display:none; margin-top:10px;">
+          <input id="qs-otp" type="text" inputmode="numeric" maxlength="7" placeholder="Enter 6-digit code from inbox" style="max-width:260px; font-family:var(--mono); letter-spacing:0.18em; text-align:center;" />
+          <button type="button" id="qs-verify-btn" class="btn btn-sage">Verify &amp; Open My GATE ✓</button>
+        </div>
+        <div id="qs-status" style="display:none; margin-top:10px; font-family:var(--mono); font-size:12px;"></div>
+      </div>
+
+      <div class="band-head" style="margin-bottom:16px;">
         <div>
-          <div class="eyebrow">03 · Adopt &amp; Install in 5 Minutes</div>
-          <h2>Clear Step-by-Step Adoption Guide</h2>
+          <div class="eyebrow">Developer Reference · 5-Minute Drop-In Code</div>
+          <h2 style="font-size:22px;">Inspect Your Stack Integration</h2>
           <p>
-            Pick your stack below to inspect the drop-in integration, or verify your work email to mint an offline 14-day Ed25519 pilot key.
+            Already have your pilot key? Pick your stack below to view the exact drop-in integration.
           </p>
         </div>
       </div>
@@ -1283,5 +1288,102 @@
   </div>
 
   <script type="module" src="./app.js"></script>
+  <script type="module">
+    import { mountRefundSimulator } from "./refund-sim.js";
+    mountRefundSimulator(document.getElementById("home-refund-sim"));
+
+    const qsForm = document.getElementById("qs-pilot-form");
+    const qsOtpRow = document.getElementById("qs-otp-row");
+    const qsStatus = document.getElementById("qs-status");
+    const qsCompany = document.getElementById("qs-company");
+    const qsEmail = document.getElementById("qs-email");
+    const qsOtp = document.getElementById("qs-otp");
+    const qsSendBtn = document.getElementById("qs-send-btn");
+    const qsVerifyBtn = document.getElementById("qs-verify-btn");
+    const API_BASE = (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost")
+      ? "https://gate.only.institute"
+      : window.location.origin;
+
+    function setQsStatus(html, tone) {
+      qsStatus.style.display = "block";
+      qsStatus.style.color = tone === "err" ? "#dfa1a6" : tone === "ok" ? "#9ad3b7" : "var(--ink-secondary)";
+      qsStatus.innerHTML = html;
+    }
+
+    if (qsForm) {
+      qsForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const company = qsCompany.value.trim();
+        const email = qsEmail.value.trim();
+        if (company.length < 2 || !email.includes("@")) {
+          setQsStatus("Please enter your company name and a valid work email.", "err");
+          return;
+        }
+        qsSendBtn.disabled = true;
+        qsSendBtn.textContent = "Sending code…";
+        setQsStatus("Verifying email domain & sending 6-digit code…", "info");
+        try {
+          const res = await fetch(`${API_BASE}/onlyos-commerce/auth/send-code`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, company }),
+          });
+          const data = await res.json();
+          if (!data.ok) {
+            setQsStatus(data.error || "Could not send verification code.", "err");
+            qsSendBtn.disabled = false;
+            qsSendBtn.textContent = "Send 6-Digit Code →";
+            return;
+          }
+          qsOtpRow.style.display = "flex";
+          qsOtp.focus();
+          setQsStatus(`✓ 6-digit code sent to <strong>${email}</strong>. Enter it below to mint your offline 14-day Ed25519 key &amp; open My GATE.`, "ok");
+          qsSendBtn.disabled = false;
+          qsSendBtn.textContent = "Resend Code";
+        } catch {
+          setQsStatus("Network error contacting GATE backend. Please try again.", "err");
+          qsSendBtn.disabled = false;
+          qsSendBtn.textContent = "Send 6-Digit Code →";
+        }
+      });
+
+      qsVerifyBtn?.addEventListener("click", async () => {
+        const company = qsCompany.value.trim();
+        const email = qsEmail.value.trim();
+        const otp_code = qsOtp.value.replace(/\s+/g, "").trim();
+        if (otp_code.length < 6) {
+          setQsStatus("Enter the 6-digit code sent to your inbox.", "err");
+          return;
+        }
+        qsVerifyBtn.disabled = true;
+        qsVerifyBtn.textContent = "Minting key…";
+        try {
+          const res = await fetch(`${API_BASE}/onlyos-commerce/checkout`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ tier: "PILOT_14D", company, email, otp_code }),
+          });
+          const data = await res.json();
+          if (!data.ok) {
+            setQsStatus(data.error || "Invalid or expired code.", "err");
+            qsVerifyBtn.disabled = false;
+            qsVerifyBtn.textContent = "Verify & Open My GATE ✓";
+            return;
+          }
+          if (data.session_token) {
+            localStorage.setItem("onlyos_gate_session", data.session_token);
+            localStorage.setItem("onlyos_gate_email", email);
+          }
+          const licId = data.license?.id || "PILOT-14D";
+          setQsStatus(`✓ Offline Ed25519 Pilot Key <strong>${licId}</strong> issued &amp; emailed! <a href="/dashboard.html" style="text-decoration:underline; color:#ffffff; font-weight:600;">Open My GATE Workspace →</a>`, "ok");
+          qsVerifyBtn.textContent = "Key Issued ✓";
+        } catch {
+          setQsStatus("Network error issuing pilot key. Please try again.", "err");
+          qsVerifyBtn.disabled = false;
+          qsVerifyBtn.textContent = "Verify & Open My GATE ✓";
+        }
+      });
+    }
+  </script>
 </body>
 </html>

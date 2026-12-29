@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100-Order Margin &amp; AI Risk Audit (100% Browser-Only WASM) — GATE by ONLY</title>
+  <meta name="description" content="Audit 100+ B2B orders for margin leaks, stacked discount exploits, VAT drift, and missing COGS in under 1 millisecond—100% client-side in WebAssembly. Zero data uploaded." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .aud-hero {
+      padding: 54px 0 34px;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(50% 60% at 80% 15%, rgba(103, 169, 140, 0.09), transparent 70%),
+        var(--bg);
+    }
+    .aud-hero h1 {
+      font-size: clamp(30px, 4.2vw, 46px);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin: 14px 0 12px;
+    }
+    .aud-hero h1 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: #b8d8c8;
+      font-size: 1.08em;
+    }
+    .drop-zone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 12px;
+      background: var(--surface);
+      padding: 26px 24px;
+      text-align: center;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .drop-zone.dragover {
+      border-color: var(--sage);
+      background: rgba(103, 169, 140, 0.08);
+    }
+    .aud-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .aud-kpi {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 15px 16px;
+    }
+    .aud-kpi .k {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+    .aud-kpi .v {
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 600;
+      margin: 5px 0 3px;
+      color: var(--ink);
+    }
+    .aud-kpi .s {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+    .aud-table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      overflow-x: auto;
+    }
+    .aud-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 720px;
+    }
+    .aud-table th {
+      text-align: left;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border);
+      background: rgba(12, 12, 14, 0.6);
+    }
+    .aud-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #1d1d23;
+      color: #d6d6de;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .aud-table td.reason {
+      font-family: var(--sans);
+      font-size: 12.5px;
+    }
+    .aud-table tr:last-child td { border-bottom: 0; }
+    @media print {
+      .nav, .no-print { display: none !important; }
+      body { background: #ffffff; color: #111; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <svg width="26" height="20" viewBox="0 0 40 31" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ONLY Logo">
+          <g transform="matrix(1.0154,0.00530994,-0.00530994,1.0154,-89.8239,-37.2964)">
+            <path d="M88.729,51.05C88.73,48.27 90.079,45.811 92.142,44.324C93.376,43.338 95.055,42.561 97.341,42.29C105.702,41.302 108.2,36.165 108.2,36.165C108.2,36.165 110.699,41.302 119.059,42.29C121.345,42.561 123.025,43.338 124.259,44.324C126.321,45.811 127.671,48.27 127.672,51.05L127.672,51.053C127.672,53.869 126.287,56.357 124.179,57.837C122.953,58.794 121.296,59.544 119.059,59.809C110.699,60.798 108.2,65.934 108.2,65.934C108.2,65.934 105.702,60.798 97.341,59.809C95.104,59.544 93.448,58.794 92.221,57.837C90.113,56.357 88.729,53.869 88.729,51.053L88.729,51.05Z" fill="#ffffff"/>
+          </g>
+        </svg>
+        <span>GATE</span>
+        <span class="brand-by">by ONLY</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/#verify">Live Demo</a>
+        <a href="/partners.html">Agencies</a>
+        <a href="/insights.html">Insights</a>
+        <a href="/docs.html">Docs</a>
+        <a href="https://integrity.only.institute" target="_blank" rel="noopener">INTEGRITY ↗</a>
+      </nav>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <a class="btn btn-sm btn-elevated" href="/dashboard.html">My GATE</a>
+        <a class="btn btn-sm btn-primary" href="/#quick-start">Start Free Pilot</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="aud-hero">
+    <div class="container">
+      <div id="wasm-status-pill" class="tag tag-sage"><span class="dot"></span> Loading real 819-byte WASM kernel in your browser…</div>
+      <h1>100-Order Margin &amp; AI Risk <em>Scorecard.</em></h1>
+      <p class="lead" style="max-width:720px; font-size:15.5px; color:var(--ink-secondary);">
+        Test your historical orders—or our realistic 100-order B2B wholesale sample—against GATE's real <strong>819-byte formally proven WebAssembly kernel</strong>. Runs <strong>100% inside your browser</strong>: zero order data is ever uploaded to any server.
+      </p>
+    </div>
+  </section>
+
+  <main class="band">
+    <div class="container">
+      <div class="grid-2 no-print" style="align-items:stretch; gap:18px;">
+        <div id="drop-zone" class="drop-zone">
+          <div style="font-family:var(--mono); font-size:11px; color:#9ad3b7; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:6px;">Zero-Upload Client-Side WASM Engine</div>
+          <strong style="font-size:15.5px; display:block; margin-bottom:6px;">Drop a CSV of orders or run the 100-order B2B sample</strong>
+          <p style="font-size:12.5px; color:var(--ink-secondary); margin-bottom:16px;">
+            CSV columns: <code>order_id, subtotal, tax, discount, total, cost</code> (in dollars or euros).
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+            <button type="button" id="btn-run-sample" class="btn btn-primary">▶ Run 100-Order B2B Sample</button>
+            <label class="btn btn-elevated" style="cursor:pointer;">
+              Upload Your CSV…
+              <input id="csv-input" type="file" accept=".csv,text/csv" style="display:none;" />
+            </label>
+            <button type="button" id="btn-dl-template" class="btn btn-sm">Download Sample CSV</button>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <div>
+            <strong style="font-size:14.5px; display:block; margin-bottom:4px;">Your CFO Policy Guardrails</strong>
+            <p style="font-size:12.5px; color:var(--ink-secondary); margin-bottom:14px;">Adjust thresholds to re-verify every order in under 1 millisecond via 819B WASM.</p>
+            <div class="grid-2" style="gap:12px;">
+              <div class="field">
+                <label for="aud-floor">Minimum Pre-Tax Margin Floor (%)</label>
+                <input id="aud-floor" type="number" min="0" max="90" value="22" />
+              </div>
+              <div class="field">
+                <label for="aud-cap">Maximum Discount Cap (%)</label>
+                <input id="aud-cap" type="number" min="0" max="90" value="20" />
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; border-top:1px solid var(--border); padding-top:12px;">
+            <span id="aud-timing" style="font-family:var(--mono); font-size:11.5px; color:#9ad3b7;">Ready · 0 bytes leave browser</span>
+            <button type="button" id="btn-print-report" class="btn btn-sm btn-doc">Print / Save PDF Scorecard</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Scorecard -->
+      <div class="aud-kpis">
+        <div class="aud-kpi">
+          <div class="k">Orders Audited</div>
+          <div class="v" id="kpi-total">—</div>
+          <div class="s" id="kpi-speed">Run sample or drop CSV</div>
+        </div>
+        <div class="aud-kpi" style="border-color:rgba(197,113,120,0.36);">
+          <div class="k">Blocked by 819B Gate</div>
+          <div class="v" id="kpi-blocked" style="color:#dfa1a6;">—</div>
+          <div class="s" id="kpi-blocked-sub">Margin, discount cap &amp; VAT math</div>
+        </div>
+        <div class="aud-kpi" style="border-color:rgba(197,160,101,0.36);">
+          <div class="k">Missing $0 COGS SKUs</div>
+          <div class="v" id="kpi-cogs" style="color:#dfbe89;">—</div>
+          <div class="s">Flagged by <code>gate doctor</code> hygiene</div>
+        </div>
+        <div class="aud-kpi" style="border-color:rgba(103,169,140,0.4);">
+          <div class="k">Margin At Risk (Est. Annualized)</div>
+          <div class="v" id="kpi-saved" style="color:#9ad3b7;">—</div>
+          <div class="s">Based on 12× batch exposure</div>
+        </div>
+      </div>
+
+      <!-- Filter Bar + Flagged Table -->
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="flow-pill active" data-filter="flagged">Flagged Risks Only</button>
+          <button type="button" class="flow-pill" data-filter="all">All Audited Orders</button>
+        </div>
+        <span id="aud-summary-line" style="font-family:var(--mono); font-size:11.5px; color:var(--ink-secondary);"></span>
+      </div>
+
+      <div class="aud-table-wrap">
+        <table class="aud-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Subtotal</th>
+              <th>Tax</th>
+              <th>Discount</th>
+              <th>Total</th>
+              <th>COGS</th>
+              <th>Net Margin</th>
+              <th>Verdict</th>
+              <th>Why Flagged</th>
+            </tr>
+          </thead>
+          <tbody id="aud-tbody">
+            <tr><td colspan="9" style="text-align:center; padding:28px; color:var(--ink-muted);">Click <strong>Run 100-Order B2B Sample</strong> above to execute the 819-byte WASM audit live in your browser.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Save & Start 14-Day Pilot CTA -->
+      <div class="card card-ix no-print" style="margin-top:24px; border-color:rgba(103,169,140,0.38); display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; align-items:center;">
+        <div>
+          <span class="tag tag-sage" style="margin-bottom:8px;">Turn This Audit Into Live Enforcement</span>
+          <h3 style="font-size:18px; margin-bottom:6px;">Get Your Full Audit Pack + Free 14-Day Pilot Key</h3>
+          <p style="font-size:13px; color:var(--ink-secondary);">
+            Enter your work email to unlock the complete GATE architectural dossier (including our 1-page CFO/CISO brief &amp; 5-page Medusa + PCHI report) and jump straight into <strong>My GATE</strong>.
+          </p>
+        </div>
+        <form id="aud-lead-form" style="display:grid; gap:10px;">
+          <div class="grid-2" style="gap:10px;">
+            <input id="aud-name" type="text" required placeholder="Your name" style="padding:9px 12px; border-radius:7px; border:1px solid var(--border-strong); background:#0f0f13; color:var(--ink); font-size:13px;" />
+            <input id="aud-company" type="text" required placeholder="Company / Agency" style="padding:9px 12px; border-radius:7px; border:1px solid var(--border-strong); background:#0f0f13; color:var(--ink); font-size:13px;" />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input id="aud-email" type="email" required placeholder="you@company.com" style="flex:1; min-width:190px; padding:9px 12px; border-radius:7px; border:1px solid var(--border-strong); background:#0f0f13; color:var(--ink); font-size:13px;" />
+            <button type="submit" class="btn btn-primary">Unlock Report &amp; Pilot →</button>
+          </div>
+          <div id="aud-lead-msg" style="font-family:var(--mono); font-size:12px; display:none;"></div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    const GATE_API = (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost")
+      ? "https://gate.only.institute"
+      : window.location.origin;
+
+    let wasmGate = null;
+    let currentRows = [];
+    let currentFilter = "flagged";
+
+    const toCents = (v) => BigInt(Math.max(0, Math.round((Number(v) || 0) * 100)));
+    const fmt = (n) => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    async function loadWasm() {
+      try {
+        const res = await fetch("./assets/onlyos_margin_gate.wasm");
+        const bytes = await res.arrayBuffer();
+        const hashBuf = await crypto.subtle.digest("SHA-256", bytes);
+        const sha = Array.from(new Uint8Array(hashBuf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        const { instance } = await WebAssembly.instantiate(bytes, {});
+        wasmGate = instance.exports.gateOrder;
+        document.getElementById("wasm-status-pill").innerHTML =
+          `<span class="dot"></span> 819-Byte WASM Active · sha256:${sha.slice(0, 12)}… · 100% Client-Side`;
+      } catch (e) {
+        document.getElementById("wasm-status-pill").textContent = "WASM load note: " + e.message;
+      }
+    }
+
+    function generateSample100() {
+      const rows = [];
+      for (let i = 1; i <= 100; i++) {
+        const id = "B2B-" + String(1000 + i);
+        const subtotal = 400 + ((i * 73) % 3600);
+        const tax = Math.round(subtotal * 0.1 * 100) / 100;
+        let discount = Math.round(subtotal * ((i % 4) * 0.04) * 100) / 100;
+        let cost = Math.round(subtotal * 0.58 * 100) / 100;
+        let total = Math.round((subtotal + tax - discount) * 100) / 100;
+
+        // Inject realistic enterprise failure modes across ~14% of orders
+        if (i === 7 || i === 31 || i === 64) {
+          // Stacked promo / AI discount breach (32%)
+          discount = Math.round(subtotal * 0.32 * 100) / 100;
+          total = Math.round((subtotal + tax - discount) * 100) / 100;
+        } else if (i === 14 || i === 42 || i === 77 || i === 91) {
+          // Below-margin wholesale quote (COGS jumped in ERP)
+          cost = Math.round(subtotal * 0.81 * 100) / 100;
+        } else if (i === 19 || i === 53 || i === 85) {
+          // Missing $0 COGS SKU in catalog
+          cost = 0;
+        } else if (i === 28 || i === 72) {
+          // VAT / rounding equilibrium drift ($1.40 off)
+          total = Math.round((subtotal + tax - discount - 1.4) * 100) / 100;
+        }
+        rows.push({ order_id: id, subtotal, tax, discount, total, cost });
+      }
+      return rows;
+    }
+
+    function parseCsv(text) {
+      const lines = text.trim().split(/\r?\n/).filter(Boolean);
+      if (lines.length < 2) return [];
+      const headers = lines[0].split(",").map((h) => h.trim().toLowerCase());
+      const idx = (names) => headers.findIndex((h) => names.includes(h));
+      const iId = idx(["order_id", "id", "order"]);
+      const iSub = idx(["subtotal", "sub_total", "net"]);
+      const iTax = idx(["tax", "vat"]);
+      const iDisc = idx(["discount", "promo"]);
+      const iTot = idx(["total", "grand_total"]);
+      const iCost = idx(["cost", "cogs", "unit_cost"]);
+      return lines.slice(1).map((line, n) => {
+        const cols = line.split(",").map((c) => c.trim());
+        const subtotal = Number(cols[iSub] ?? 0) || 0;
+        const tax = Number(cols[iTax] ?? 0) || 0;
+        const discount = Number(cols[iDisc] ?? 0) || 0;
+        const total = iTot >= 0 ? (Number(cols[iTot]) || 0) : Math.round((subtotal + tax - discount) * 100) / 100;
+        const cost = Number(cols[iCost] ?? 0) || 0;
+        return { order_id: cols[iId] || `ROW-${n + 1}`, subtotal, tax, discount, total, cost };
+      }).filter((r) => r.subtotal > 0);
+    }
+
+    function runAudit() {
+      if (!currentRows.length || !wasmGate) return;
+      const floorPct = Math.max(0, Math.min(90, Number(document.getElementById("aud-floor").value) || 22));
+      const capPct = Math.max(0, Math.min(90, Number(document.getElementById("aud-cap").value) || 20));
+
+      const t0 = performance.now();
+      let blockedCount = 0;
+      let missingCogsCount = 0;
+      let exposureUsd = 0;
+
+      const evaluated = currentRows.map((r) => {
+        const subC = toCents(r.subtotal);
+        const taxC = toCents(r.tax);
+        const discC = toCents(r.discount);
+        const totC = toCents(r.total);
+        const costC = toCents(r.cost);
+
+        const ok = Number(wasmGate(subC, taxC, discC, totC, costC, BigInt(floorPct), BigInt(capPct))) === 1;
+        const netRev = Math.max(0, r.subtotal - r.discount);
+        const marginPct = netRev > 0 ? ((netRev - r.cost) / netRev) * 100 : 0;
+        const discPct = r.subtotal > 0 ? (r.discount / r.subtotal) * 100 : 0;
+        const expectedTotal = Math.round((r.subtotal + r.tax - r.discount) * 100);
+        const actualTotal = Math.round(r.total * 100);
+
+        const reasons = [];
+        let cogsFlag = false;
+        if (r.cost <= 0) {
+          cogsFlag = true;
+          missingCogsCount++;
+          reasons.push("Missing $0 COGS (gate doctor fallback required)");
+        }
+        if (expectedTotal !== actualTotal) {
+          reasons.push(`Cent/VAT drift (${fmt((actualTotal - expectedTotal) / 100)})`);
+        }
+        if (discPct > capPct + 0.001) {
+          reasons.push(`Discount ${discPct.toFixed(1)}% > ${capPct}% cap`);
+        }
+        if (!cogsFlag && marginPct < floorPct - 0.01) {
+          reasons.push(`Pre-tax margin ${marginPct.toFixed(1)}% < ${floorPct}% floor`);
+        }
+
+        if (!ok) {
+          blockedCount++;
+          const targetMarginUsd = netRev * (floorPct / 100);
+          const actualMarginUsd = netRev - r.cost;
+          const delta = Math.max(0, targetMarginUsd - actualMarginUsd) + Math.abs(actualTotal - expectedTotal) / 100;
+          exposureUsd += delta > 0 ? delta : r.discount * 0.5;
+        }
+
+        return { ...r, ok, cogsFlag, marginPct, reasons };
+      });
+      const elapsedMs = performance.now() - t0;
+
+      document.getElementById("kpi-total").textContent = evaluated.length.toLocaleString();
+      document.getElementById("kpi-speed").textContent = `Verified in ${elapsedMs.toFixed(2)} ms in browser`;
+      document.getElementById("kpi-blocked").textContent = `${blockedCount} (${((blockedCount / evaluated.length) * 100).toFixed(1)}%)`;
+      document.getElementById("kpi-cogs").textContent = String(missingCogsCount);
+      document.getElementById("kpi-saved").textContent = fmt(exposureUsd * 12);
+      document.getElementById("aud-timing").textContent = `819B WASM · ${evaluated.length} orders audited in ${elapsedMs.toFixed(2)} ms · 0 bytes uploaded`;
+
+      const shown = currentFilter === "flagged"
+        ? evaluated.filter((r) => !r.ok || r.cogsFlag)
+        : evaluated;
+
+      document.getElementById("aud-summary-line").textContent =
+        `Showing ${shown.length} of ${evaluated.length} orders (${blockedCount} fail-closed blocks · ${missingCogsCount} COGS hygiene warnings)`;
+
+      const tbody = document.getElementById("aud-tbody");
+      if (!shown.length) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:24px; color:#9ad3b7;">✓ All ${evaluated.length} orders passed all 6 bitvector laws and COGS hygiene checks!</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = shown.map((r) => {
+        const badge = !r.ok
+          ? `<span class="tag tag-clay">BLOCKED</span>`
+          : r.cogsFlag
+            ? `<span class="tag tag-sand">COGS $0</span>`
+            : `<span class="tag tag-sage">PASS</span>`;
+        return `<tr>
+          <td>${r.order_id}</td>
+          <td>${fmt(r.subtotal)}</td>
+          <td>${fmt(r.tax)}</td>
+          <td>${fmt(r.discount)}</td>
+          <td>${fmt(r.total)}</td>
+          <td>${r.cost > 0 ? fmt(r.cost) : '<span style="color:#dfbe89;">$0.00</span>'}</td>
+          <td>${r.cogsFlag ? "—" : r.marginPct.toFixed(1) + "%"}</td>
+          <td>${badge}</td>
+          <td class="reason">${r.reasons.length ? r.reasons.join(" · ") : "6/6 WASM laws verified"}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    document.getElementById("btn-run-sample").addEventListener("click", () => {
+      currentRows = generateSample100();
+      runAudit();
+    });
+
+    document.getElementById("btn-dl-template").addEventListener("click", () => {
+      const sample = generateSample100().slice(0, 15);
+      const csv = "order_id,subtotal,tax,discount,total,cost\n" +
+        sample.map((r) => `${r.order_id},${r.subtotal},${r.tax},${r.discount},${r.total},${r.cost}`).join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "gate-sample-orders.csv";
+      a.click();
+    });
+
+    document.getElementById("csv-input").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      currentRows = parseCsv(await file.text());
+      runAudit();
+    });
+
+    const dz = document.getElementById("drop-zone");
+    dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+    dz.addEventListener("drop", async (e) => {
+      e.preventDefault();
+      dz.classList.remove("dragover");
+      const file = e.dataTransfer?.files?.[0];
+      if (!file) return;
+      currentRows = parseCsv(await file.text());
+      runAudit();
+    });
+
+    document.getElementById("aud-floor").addEventListener("input", runAudit);
+    document.getElementById("aud-cap").addEventListener("input", runAudit);
+    document.getElementById("btn-print-report").addEventListener("click", () => window.print());
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+        runAudit();
+      });
+    });
+
+    document.getElementById("aud-lead-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("aud-lead-msg");
+      msg.style.display = "block";
+      msg.style.color = "var(--ink-secondary)";
+      msg.textContent = "Verifying work email & unlocking audit pack…";
+      try {
+        const res = await fetch(`${GATE_API}/onlyos-commerce/leads/pdf`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: document.getElementById("aud-name").value.trim(),
+            company: document.getElementById("aud-company").value.trim(),
+            email: document.getElementById("aud-email").value.trim(),
+            stack: "Browser 100-Order Margin Audit",
+            document: "CFO/CISO Executive Brief + Medusa PCHI Report",
+            source: "gate-100-order-audit",
+          }),
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          msg.style.color = "#dfa1a6";
+          msg.textContent = data.error || "Please enter a valid work email.";
+          return;
+        }
+        msg.style.color = "#9ad3b7";
+        msg.innerHTML = `✓ Unlocked! <a href="/docs/ONLY-CFO-CISO-Executive-One-Pager.pdf" target="_blank" style="text-decoration:underline;">Open 1-Page CFO/CISO Brief (PDF)</a> · <a href="/dashboard.html" style="text-decoration:underline;">Open My GATE 14-Day Pilot →</a>`;
+      } catch {
+        msg.style.color = "#dfa1a6";
+        msg.textContent = "Could not connect to ONLY backend — try opening My GATE directly.";
+      }
+    });
+
+    await loadWasm();
+    currentRows = generateSample100();
+    runAudit();
+  </script>
+</body>
+</html>

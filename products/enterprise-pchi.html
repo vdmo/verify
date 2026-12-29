@@ -119,6 +119,13 @@
     </div>
   </section>
 
+  <!-- Live Interactive Prompt-Injection AI Refund Firewall Simulator -->
+  <section id="refund-sim" class="band" style="padding-bottom:16px;">
+    <div class="container">
+      <div id="pchi-refund-sim-mount"></div>
+    </div>
+  </section>
+
   <!-- The PCHI Runtime Law & State Triple -->
   <section class="band band-smoke">
     <div class="container">
@@ -177,6 +184,11 @@
       <a href="../index.html#pricing" style="color:var(--ink-secondary);">← Back to Full Pricing &amp; Comparison Tables</a>
     </div>
   </footer>
-  <script type="module">import { initProductPage } from "./product-page.js"; initProductPage();</script>
+  <script type="module">
+    import { initProductPage } from "./product-page.js";
+    import { mountRefundSimulator } from "../refund-sim.js";
+    initProductPage();
+    mountRefundSimulator(document.getElementById("pchi-refund-sim-mount"));
+  </script>
 </body>
 </html>

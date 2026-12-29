@@ -1546,7 +1546,7 @@ $("btn-co-copy-key").addEventListener("click", async () => {
 })();
 
 // 4. Customer License Management Portal
-$("btn-open-portal").addEventListener("click", () => {
+$("btn-open-portal")?.addEventListener("click", () => {
   const saved = getSavedPdfLead();
   if (saved?.email && !$("portal-email-input").value) {
     $("portal-email-input").value = saved.email;
@@ -1556,7 +1556,7 @@ $("btn-open-portal").addEventListener("click", () => {
   setTimeout(() => $("portal-email-input").focus(), 100);
 });
 
-$("btn-portal-lookup").addEventListener("click", async () => {
+$("btn-portal-lookup")?.addEventListener("click", async () => {
   const email = ($("portal-email-input").value || "").trim();
   const errEl = $("portal-err");
   const listEl = $("portal-results");
