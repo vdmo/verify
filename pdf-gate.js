@@ -242,6 +242,16 @@ function injectModal() {
 }
 
 function openOtpGate(href, docName) {
+  // Close mobile nav drawer cleanly if open underneath the modal
+  const drawer = document.getElementById("only-mobile-drawer");
+  const burger = document.getElementById("only-mobile-burger");
+  if (drawer?.classList.contains("open")) {
+    drawer.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+    burger?.classList.remove("open");
+    burger?.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("mobile-drawer-locked");
+  }
   injectModal();
   pendingTarget = { href, docName };
   document.getElementById("only-otp-pdf-doc").textContent = `Requested PDF: ${docName}`;
