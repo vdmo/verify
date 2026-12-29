@@ -1,10 +1,10 @@
-# ONLY Verify — 797-Byte Formally Proven WASM Storefront
+# GATE Verify — 819-Byte Formally Proven WASM Storefront
 
-The standalone dark smoky Swiss-editorial storefront and interactive verification hub for **ONLY** — powered by a **MedusaJS v2** backend, **Stripe Checkout** (with instant local Sandbox fallback), **Offline Ed25519 WASM License Management**, and a **once-per-visitor PDF Lead-Capture Gate** synced directly to Medusa CRM.
+The standalone dark smoky Swiss-editorial storefront and interactive verification hub for **GATE by ONLY** — powered by a **MedusaJS v2** backend, **Stripe Checkout**, **ProgressEntity + PCHI**, **Offline Ed25519 WASM License Management**, and a **once-per-visitor PDF Lead-Capture Gate** synced directly to Medusa Customers & CRM.
 
 ## Key Features
 
-- **797-Byte Formally Proven WASM Kernel Live in Browser:** Zero imports, zero heap, zero traps, `5/5` bitvector laws proven across all `2^64` inputs (`clever-trust-receipt/1` SHA-256 verified live at boot).
+- **819-Byte Formally Proven WASM Kernel Live in Browser:** Zero imports, zero heap, zero traps, `6/6` bitvector laws proven across all 64-bit unsigned inputs (`clever-trust-receipt/1` SHA-256 verified live at boot).
 - **Interactive Three.js 3D Verification Hero:** Glowing 8-bit byte nucleus inside a precision cube & geodesic sphere with live flowing messages across 4 operational scenarios.
 - **Human-First Live Order Gate (`#verify`):** Animated 3-checkpoint SVG track, interactive sliders, Profit Floor meter with digital ripple 1,000,000-order speed test, and 1-click Auditor Packet export.
 - **WASM License Storefront (`#pricing`):** Monthly / Annual billing toggle (`14-Day Pilot`, `Starter`, `Agency Partner`, `Enterprise VPC`, plus `Custom .clvr Formal Kernel`), backed by MedusaJS v2 + Stripe Checkout + automatic Ed25519 key fulfillment.

@@ -1,5 +1,5 @@
 /**
- * GATE by ONLY — Hardened 797-Byte WASM Verification Web Component (v1.1)
+ * GATE by ONLY — Hardened 819-Byte WASM Verification Web Component (v1.1)
  *
  * Security model:
  *  - Pins the audited WASM SHA-256 hash and exact byte length inside this script

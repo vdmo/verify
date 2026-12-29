@@ -1,6 +1,6 @@
 # ONLY — Hetzner Cloud Production Deployment Guide
 
-Deploy the complete **ONLY** stack (797B WASM Storefront + MedusaJS v2 Backend + PostgreSQL 16 + Automatic HTTPS via Caddy) on a single **Hetzner Cloud CX22** (~€4.50/mo) in Germany or Finland.
+Deploy the complete **GATE by ONLY** stack (819B WASM Storefront + MedusaJS v2 Backend + Rust `pe-server` PCHI + Rust `only-core` + PostgreSQL 16 + Automatic HTTPS via Caddy) on a single **Hetzner Cloud CPX22** in Finland or Germany.
 
 ---
 

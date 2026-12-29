@@ -127,7 +127,7 @@
           <h3>Engineered for Zero-Trust Verification</h3>
           <ul class="spec-list" style="margin-top:12px;">
             <li><strong>819-byte compiled binary</strong> (<code>onlyos_margin_gate.wasm</code>) with zero host imports—physically incapable of leaking data or making network calls.</li>
-            <li><strong>5 bitvector-proven laws</strong> verified across all 64-bit bitvector inputs: Exact Accounting Equilibrium (<code>R == 0.0</code>), Hard Gross Margin Floor, Max Discount Ceiling, Zero Overflow/Underflow, and Fail-Closed Composite Gate.</li>
+            <li><strong>6 bitvector-proven laws</strong> verified across all 64-bit unsigned integer inputs: Exact Accounting Equilibrium (<code>R == 0.0</code>), Pre-Tax Net-Revenue Margin Floor, Hard Discount Ceiling (<code>gateNeverAllowsDiscountOverCap</code>), Loss Rejection, Zero-Price Rejection, and Fail-Closed Composite Gate.</li>
             <li><strong>Signed <code>clever-trust-receipt/1</code></strong> cryptographically linking source `.clvr`, compiler version, proofs, and live WASM SHA-256 digest.</li>
             <li><strong>Offline Ed25519 License Key</strong> verified in &lt; 0.1 ms with zero phone-home—safe for air-gapped VPCs.</li>
             <li><strong>3 ways to add your own conditions:</strong> live runtime parameters (Level 1), host-layer rule composition (Level 2A), or bespoke formally proven <code>.clvr</code> kernels (Level 2B).</li>

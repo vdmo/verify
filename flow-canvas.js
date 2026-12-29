@@ -14,7 +14,7 @@ export const FLOW_SCENARIOS = [
     verdict: "PERMIT · R = 0.000000",
     tone: "sage",
     colorHex: 0x67a98c,
-    summary: "Storefronts + AI/MCP quotes pass all 5 bitvector laws in 8.60 ns → Live Settlement + SHA-256 Auditor Packet.",
+    summary: "Storefronts + AI/MCP quotes pass all 6 bitvector laws in 8.60 ns → Live Settlement + SHA-256 Auditor Packet.",
     inNodes: [0, 3],
     outNodes: [0, 3],
     deflect: false,
